@@ -13,6 +13,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
+  <script src="dashboard.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -41,6 +42,7 @@
         <a href="#overview">项目概览</a>
         <a href="#demo">采摘 Demo</a>
         <a href="#pipeline">技术路线</a>
+        <a href="#data">数据看板</a>
         <a href="#research">研究方向</a>
         <a href="#open-source">开放平台</a>
       </nav>
@@ -257,10 +259,79 @@
       </div>
     </section>
 
+    <section id="data" class="section data-section" aria-labelledby="data-heading">
+      <div class="container split-heading reveal">
+        <div>
+          <span class="section-index">04 · DATA</span>
+          <h2 id="data-heading">每一条示范，<br>都在长成可训练的数据。</h2>
+        </div>
+        <div class="section-intro">
+          <p>
+            看板读取实验室数据平台生成的公开快照，追踪一批TRON2荔枝采摘示范从采集、校验、标注到训练评测的进度。
+          </p>
+          <p class="data-meta" data-stat-meta>正在读取数据快照…</p>
+        </div>
+      </div>
+
+      <div class="container data-console reveal" data-dashboard>
+        <div class="console-bar">
+          <span class="console-live"><span class="live-dot"></span>DATA SNAPSHOT</span>
+          <span data-stat-task>—</span>
+          <span data-stat-updated>—</span>
+        </div>
+
+        <div class="kpi-grid" data-kpis aria-live="polite"></div>
+
+        <div class="console-block">
+          <div class="block-head">
+            <span>DATA FLOW</span>
+            <strong>数据流向</strong>
+            <em data-flow-frontier></em>
+          </div>
+          <ol class="flow" data-flow></ol>
+        </div>
+
+        <div class="console-block">
+          <div class="block-head">
+            <span>COLLECTION TIMELINE</span>
+            <strong>采集时间轴</strong>
+            <em data-ribbon-range></em>
+          </div>
+          <div class="ribbon-wrap">
+            <div class="ribbon" data-ribbon role="img" aria-label="示范录像按录制时间排列，柱高表示时长"></div>
+            <div class="ribbon-axis" data-ribbon-axis aria-hidden="true"></div>
+            <div class="ribbon-tooltip" data-ribbon-tooltip hidden></div>
+          </div>
+          <ul class="subtask-legend" data-legend></ul>
+        </div>
+
+        <div class="console-split">
+          <div class="console-block">
+            <div class="block-head">
+              <span>TRAINING RUNS</span>
+              <strong>平台训练记录</strong>
+              <em data-runs-summary></em>
+            </div>
+            <ul class="run-list" data-runs></ul>
+            <p class="block-note" data-runs-note></p>
+          </div>
+          <div class="console-block">
+            <div class="block-head">
+              <span>EVALUATION</span>
+              <strong>真机评测</strong>
+            </div>
+            <div data-eval></div>
+          </div>
+        </div>
+
+        <p class="console-foot" data-stat-foot></p>
+      </div>
+    </section>
+
     <section id="research" class="section research-section">
       <div class="container research-layout">
         <div class="research-heading reveal">
-          <span class="section-index light">04 · RESEARCH</span>
+          <span class="section-index light">05 · RESEARCH</span>
           <h2>研究方向</h2>
           <p>围绕真实果园中的感知不确定性、动作执行和任务反馈，建设可持续迭代的具身智能研究平台。</p>
         </div>
@@ -305,7 +376,7 @@
     <section id="open-source" class="section open-section">
       <div class="container open-panel reveal">
         <div class="open-copy">
-          <span class="section-index">05 · OPEN PLATFORM</span>
+          <span class="section-index">06 · OPEN PLATFORM</span>
           <h2>从一个项目，走向实验室开放平台。</h2>
           <p>
             我们正在建立统一的代码、数据和实验管理框架。VLA、SLAM与Learning方向将通过独立仓库协作，
@@ -362,6 +433,7 @@
         <a href="#overview">项目概览</a>
         <a href="#demo">采摘Demo</a>
         <a href="#pipeline">技术路线</a>
+        <a href="#data">数据看板</a>
         <a href="#research">研究方向</a>
       </div>
       <div class="footer-links">

@@ -1,0 +1,1539 @@
+{
+ "schema": "lab402-stats-v1",
+ "generated_at": "2026-11-29T00:44:20+08:00",
+ "task": {
+  "name": "荔枝采摘 · 标注任务 #333",
+  "robot": "TRON2",
+  "policy": "π0.5"
+ },
+ "totals": {
+  "recordings": 96,
+  "verified": 96,
+  "reviewed": 0,
+  "trainable": 0,
+  "duration_s": 2119.9,
+  "size_gb": 30.5,
+  "duration_min_s": 15.0,
+  "duration_max_s": 60.3,
+  "cameras": 3
+ },
+ "pipeline": [
+  {
+   "key": "collected",
+   "label": "遥操作采集",
+   "en": "COLLECTED",
+   "value": 96
+  },
+  {
+   "key": "verified",
+   "label": "完整性校验",
+   "en": "VERIFIED",
+   "value": 96
+  },
+  {
+   "key": "reviewed",
+   "label": "人工标注审核",
+   "en": "REVIEWED",
+   "value": 0
+  },
+  {
+   "key": "trainable",
+   "label": "可训练片段",
+   "en": "TRAINABLE",
+   "value": 0
+  },
+  {
+   "key": "trained",
+   "label": "策略训练",
+   "en": "TRAINED",
+   "value": 0
+  },
+  {
+   "key": "deployed",
+   "label": "真机评测",
+   "en": "EVALUATED",
+   "value": 0
+  }
+ ],
+ "subtasks": [
+  {
+   "id": "approach",
+   "label": "接近"
+  },
+  {
+   "id": "grasp",
+   "label": "抓取"
+  },
+  {
+   "id": "detach",
+   "label": "摘取"
+  },
+  {
+   "id": "transfer",
+   "label": "搬运"
+  },
+  {
+   "id": "place",
+   "label": "放置"
+  },
+  {
+   "id": "recovery",
+   "label": "调整恢复"
+  }
+ ],
+ "episodes": [
+  {
+   "name": "2026-11-26_16-46-40",
+   "recorded_at": "2026-11-26T16:46:40+08:00",
+   "duration_s": 21.917,
+   "size_mb": 310.9,
+   "camera_hz": {
+    "head": 29.06,
+    "left_wrist": 29.75,
+    "right_wrist": 29.79
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_16-47-14",
+   "recorded_at": "2026-11-26T16:47:14+08:00",
+   "duration_s": 21.889,
+   "size_mb": 319.2,
+   "camera_hz": {
+    "head": 30.01,
+    "left_wrist": 30.15,
+    "right_wrist": 30.11
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_16-47-51",
+   "recorded_at": "2026-11-26T16:47:51+08:00",
+   "duration_s": 20.344,
+   "size_mb": 290.3,
+   "camera_hz": {
+    "head": 29.98,
+    "left_wrist": 29.79,
+    "right_wrist": 29.98
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_16-48-27",
+   "recorded_at": "2026-11-26T16:48:27+08:00",
+   "duration_s": 24.805,
+   "size_mb": 365.4,
+   "camera_hz": {
+    "head": 29.79,
+    "left_wrist": 29.95,
+    "right_wrist": 30.03
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_16-49-55",
+   "recorded_at": "2026-11-26T16:49:55+08:00",
+   "duration_s": 26.315,
+   "size_mb": 380.2,
+   "camera_hz": {
+    "head": 30.02,
+    "left_wrist": 29.87,
+    "right_wrist": 29.87
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_16-50-40",
+   "recorded_at": "2026-11-26T16:50:40+08:00",
+   "duration_s": 19.147,
+   "size_mb": 296.4,
+   "camera_hz": {
+    "head": 29.77,
+    "left_wrist": 30.19,
+    "right_wrist": 30.19
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_16-51-23",
+   "recorded_at": "2026-11-26T16:51:23+08:00",
+   "duration_s": 21.327,
+   "size_mb": 332.9,
+   "camera_hz": {
+    "head": 29.91,
+    "left_wrist": 30.01,
+    "right_wrist": 30.01
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_16-52-11",
+   "recorded_at": "2026-11-26T16:52:11+08:00",
+   "duration_s": 22.378,
+   "size_mb": 324.8,
+   "camera_hz": {
+    "head": 30.03,
+    "left_wrist": 29.85,
+    "right_wrist": 30.07
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_16-52-49",
+   "recorded_at": "2026-11-26T16:52:49+08:00",
+   "duration_s": 20.01,
+   "size_mb": 306.7,
+   "camera_hz": {
+    "head": 30.03,
+    "left_wrist": 29.88,
+    "right_wrist": 30.03
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_16-53-25",
+   "recorded_at": "2026-11-26T16:53:25+08:00",
+   "duration_s": 22.963,
+   "size_mb": 331.9,
+   "camera_hz": {
+    "head": 30.0,
+    "left_wrist": 30.0,
+    "right_wrist": 30.0
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_16-54-00",
+   "recorded_at": "2026-11-26T16:54:00+08:00",
+   "duration_s": 18.478,
+   "size_mb": 277.7,
+   "camera_hz": {
+    "head": 29.87,
+    "left_wrist": 29.93,
+    "right_wrist": 29.93
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_16-54-34",
+   "recorded_at": "2026-11-26T16:54:34+08:00",
+   "duration_s": 19.238,
+   "size_mb": 287.1,
+   "camera_hz": {
+    "head": 29.99,
+    "left_wrist": 29.79,
+    "right_wrist": 29.73
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_16-55-03",
+   "recorded_at": "2026-11-26T16:55:03+08:00",
+   "duration_s": 19.426,
+   "size_mb": 296.8,
+   "camera_hz": {
+    "head": 30.01,
+    "left_wrist": 29.75,
+    "right_wrist": 29.86
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_16-55-34",
+   "recorded_at": "2026-11-26T16:55:34+08:00",
+   "duration_s": 21.919,
+   "size_mb": 322.9,
+   "camera_hz": {
+    "head": 30.02,
+    "left_wrist": 30.11,
+    "right_wrist": 30.06
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_16-56-06",
+   "recorded_at": "2026-11-26T16:56:06+08:00",
+   "duration_s": 22.077,
+   "size_mb": 322.9,
+   "camera_hz": {
+    "head": 29.94,
+    "left_wrist": 29.81,
+    "right_wrist": 29.99
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_16-56-47",
+   "recorded_at": "2026-11-26T16:56:47+08:00",
+   "duration_s": 20.424,
+   "size_mb": 311.9,
+   "camera_hz": {
+    "head": 30.01,
+    "left_wrist": 29.87,
+    "right_wrist": 30.16
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_16-57-23",
+   "recorded_at": "2026-11-26T16:57:23+08:00",
+   "duration_s": 22.017,
+   "size_mb": 333.0,
+   "camera_hz": {
+    "head": 30.02,
+    "left_wrist": 30.02,
+    "right_wrist": 29.89
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_16-58-24",
+   "recorded_at": "2026-11-26T16:58:24+08:00",
+   "duration_s": 23.036,
+   "size_mb": 352.7,
+   "camera_hz": {
+    "head": 30.0,
+    "left_wrist": 30.04,
+    "right_wrist": 29.95
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_16-59-05",
+   "recorded_at": "2026-11-26T16:59:05+08:00",
+   "duration_s": 19.978,
+   "size_mb": 306.5,
+   "camera_hz": {
+    "head": 29.98,
+    "left_wrist": 30.03,
+    "right_wrist": 30.18
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_16-59-38",
+   "recorded_at": "2026-11-26T16:59:38+08:00",
+   "duration_s": 21.699,
+   "size_mb": 325.3,
+   "camera_hz": {
+    "head": 30.0,
+    "left_wrist": 29.86,
+    "right_wrist": 30.0
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_17-00-57",
+   "recorded_at": "2026-11-26T17:00:57+08:00",
+   "duration_s": 20.882,
+   "size_mb": 306.4,
+   "camera_hz": {
+    "head": 29.93,
+    "left_wrist": 29.93,
+    "right_wrist": 29.98
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_17-02-15",
+   "recorded_at": "2026-11-26T17:02:15+08:00",
+   "duration_s": 20.995,
+   "size_mb": 314.6,
+   "camera_hz": {
+    "head": 30.01,
+    "left_wrist": 29.91,
+    "right_wrist": 30.1
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_17-03-38",
+   "recorded_at": "2026-11-26T17:03:38+08:00",
+   "duration_s": 19.349,
+   "size_mb": 283.2,
+   "camera_hz": {
+    "head": 30.03,
+    "left_wrist": 29.82,
+    "right_wrist": 29.98
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_17-04-26",
+   "recorded_at": "2026-11-26T17:04:26+08:00",
+   "duration_s": 20.094,
+   "size_mb": 293.6,
+   "camera_hz": {
+    "head": 30.01,
+    "left_wrist": 29.76,
+    "right_wrist": 29.81
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_17-12-28",
+   "recorded_at": "2026-11-26T17:12:28+08:00",
+   "duration_s": 22.411,
+   "size_mb": 329.8,
+   "camera_hz": {
+    "head": 30.03,
+    "left_wrist": 30.03,
+    "right_wrist": 30.03
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_17-13-35",
+   "recorded_at": "2026-11-26T17:13:35+08:00",
+   "duration_s": 26.452,
+   "size_mb": 381.9,
+   "camera_hz": {
+    "head": 29.98,
+    "left_wrist": 29.83,
+    "right_wrist": 29.94
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_17-14-53",
+   "recorded_at": "2026-11-26T17:14:53+08:00",
+   "duration_s": 20.517,
+   "size_mb": 309.1,
+   "camera_hz": {
+    "head": 30.02,
+    "left_wrist": 30.07,
+    "right_wrist": 30.02
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_17-15-37",
+   "recorded_at": "2026-11-26T17:15:37+08:00",
+   "duration_s": 24.78,
+   "size_mb": 361.9,
+   "camera_hz": {
+    "head": 29.9,
+    "left_wrist": 30.06,
+    "right_wrist": 30.1
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_17-16-21",
+   "recorded_at": "2026-11-26T17:16:21+08:00",
+   "duration_s": 14.952,
+   "size_mb": 220.1,
+   "camera_hz": {
+    "head": 29.76,
+    "left_wrist": 29.83,
+    "right_wrist": 30.03
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_17-16-54",
+   "recorded_at": "2026-11-26T17:16:54+08:00",
+   "duration_s": 25.872,
+   "size_mb": 350.4,
+   "camera_hz": {
+    "head": 29.99,
+    "left_wrist": 30.03,
+    "right_wrist": 29.99
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_19-40-41",
+   "recorded_at": "2026-11-26T19:40:41+08:00",
+   "duration_s": 18.853,
+   "size_mb": 285.7,
+   "camera_hz": {
+    "head": 30.02,
+    "left_wrist": 30.02,
+    "right_wrist": 29.97
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_19-41-22",
+   "recorded_at": "2026-11-26T19:41:22+08:00",
+   "duration_s": 18.142,
+   "size_mb": 272.0,
+   "camera_hz": {
+    "head": 29.99,
+    "left_wrist": 29.93,
+    "right_wrist": 29.82
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_19-41-58",
+   "recorded_at": "2026-11-26T19:41:58+08:00",
+   "duration_s": 18.964,
+   "size_mb": 282.8,
+   "camera_hz": {
+    "head": 29.79,
+    "left_wrist": 30.0,
+    "right_wrist": 29.79
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_19-43-01",
+   "recorded_at": "2026-11-26T19:43:01+08:00",
+   "duration_s": 21.584,
+   "size_mb": 313.1,
+   "camera_hz": {
+    "head": 30.02,
+    "left_wrist": 29.98,
+    "right_wrist": 29.65
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_19-43-35",
+   "recorded_at": "2026-11-26T19:43:35+08:00",
+   "duration_s": 17.636,
+   "size_mb": 249.0,
+   "camera_hz": {
+    "head": 29.99,
+    "left_wrist": 30.05,
+    "right_wrist": 29.48
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_19-44-06",
+   "recorded_at": "2026-11-26T19:44:06+08:00",
+   "duration_s": 19.993,
+   "size_mb": 282.6,
+   "camera_hz": {
+    "head": 29.81,
+    "left_wrist": 30.01,
+    "right_wrist": 29.61
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_19-44-39",
+   "recorded_at": "2026-11-26T19:44:39+08:00",
+   "duration_s": 18.872,
+   "size_mb": 270.7,
+   "camera_hz": {
+    "head": 29.99,
+    "left_wrist": 29.89,
+    "right_wrist": 30.1
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_19-45-13",
+   "recorded_at": "2026-11-26T19:45:13+08:00",
+   "duration_s": 20.359,
+   "size_mb": 303.6,
+   "camera_hz": {
+    "head": 30.01,
+    "left_wrist": 30.01,
+    "right_wrist": 30.01
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_19-45-54",
+   "recorded_at": "2026-11-26T19:45:54+08:00",
+   "duration_s": 21.457,
+   "size_mb": 298.8,
+   "camera_hz": {
+    "head": 30.01,
+    "left_wrist": 29.83,
+    "right_wrist": 29.87
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_19-54-28",
+   "recorded_at": "2026-11-26T19:54:28+08:00",
+   "duration_s": 21.684,
+   "size_mb": 310.1,
+   "camera_hz": {
+    "head": 30.02,
+    "left_wrist": 29.93,
+    "right_wrist": 29.79
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_19-55-49",
+   "recorded_at": "2026-11-26T19:55:49+08:00",
+   "duration_s": 23.766,
+   "size_mb": 333.0,
+   "camera_hz": {
+    "head": 30.0,
+    "left_wrist": 30.04,
+    "right_wrist": 30.13
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_19-56-26",
+   "recorded_at": "2026-11-26T19:56:26+08:00",
+   "duration_s": 23.044,
+   "size_mb": 330.9,
+   "camera_hz": {
+    "head": 30.03,
+    "left_wrist": 29.9,
+    "right_wrist": 29.94
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_19-57-01",
+   "recorded_at": "2026-11-26T19:57:01+08:00",
+   "duration_s": 21.392,
+   "size_mb": 303.0,
+   "camera_hz": {
+    "head": 29.82,
+    "left_wrist": 30.06,
+    "right_wrist": 29.92
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_19-57-41",
+   "recorded_at": "2026-11-26T19:57:41+08:00",
+   "duration_s": 21.656,
+   "size_mb": 311.8,
+   "camera_hz": {
+    "head": 29.92,
+    "left_wrist": 29.92,
+    "right_wrist": 29.88
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_20-01-56",
+   "recorded_at": "2026-11-26T20:01:56+08:00",
+   "duration_s": 21.034,
+   "size_mb": 307.0,
+   "camera_hz": {
+    "head": 30.0,
+    "left_wrist": 30.0,
+    "right_wrist": 29.95
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_20-03-08",
+   "recorded_at": "2026-11-26T20:03:08+08:00",
+   "duration_s": 20.9,
+   "size_mb": 284.6,
+   "camera_hz": {
+    "head": 30.0,
+    "left_wrist": 30.0,
+    "right_wrist": 29.9
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_20-04-31",
+   "recorded_at": "2026-11-26T20:04:31+08:00",
+   "duration_s": 21.32,
+   "size_mb": 294.7,
+   "camera_hz": {
+    "head": 29.97,
+    "left_wrist": 30.02,
+    "right_wrist": 29.97
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_20-14-00",
+   "recorded_at": "2026-11-26T20:14:00+08:00",
+   "duration_s": 22.509,
+   "size_mb": 317.7,
+   "camera_hz": {
+    "head": 29.94,
+    "left_wrist": 29.9,
+    "right_wrist": 29.9
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_20-14-36",
+   "recorded_at": "2026-11-26T20:14:36+08:00",
+   "duration_s": 24.992,
+   "size_mb": 357.7,
+   "camera_hz": {
+    "head": 30.01,
+    "left_wrist": 29.77,
+    "right_wrist": 29.89
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_20-16-55",
+   "recorded_at": "2026-11-26T20:16:55+08:00",
+   "duration_s": 27.101,
+   "size_mb": 382.0,
+   "camera_hz": {
+    "head": 29.93,
+    "left_wrist": 29.85,
+    "right_wrist": 29.96
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_20-17-34",
+   "recorded_at": "2026-11-26T20:17:34+08:00",
+   "duration_s": 23.912,
+   "size_mb": 327.7,
+   "camera_hz": {
+    "head": 29.9,
+    "left_wrist": 29.98,
+    "right_wrist": 29.82
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_20-18-06",
+   "recorded_at": "2026-11-26T20:18:06+08:00",
+   "duration_s": 22.779,
+   "size_mb": 320.5,
+   "camera_hz": {
+    "head": 29.94,
+    "left_wrist": 30.03,
+    "right_wrist": 29.9
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_20-18-41",
+   "recorded_at": "2026-11-26T20:18:41+08:00",
+   "duration_s": 23.186,
+   "size_mb": 321.8,
+   "camera_hz": {
+    "head": 30.02,
+    "left_wrist": 29.97,
+    "right_wrist": 29.8
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_20-19-15",
+   "recorded_at": "2026-11-26T20:19:15+08:00",
+   "duration_s": 24.651,
+   "size_mb": 339.8,
+   "camera_hz": {
+    "head": 30.02,
+    "left_wrist": 29.9,
+    "right_wrist": 29.65
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_20-19-58",
+   "recorded_at": "2026-11-26T20:19:58+08:00",
+   "duration_s": 25.38,
+   "size_mb": 352.4,
+   "camera_hz": {
+    "head": 29.98,
+    "left_wrist": 29.94,
+    "right_wrist": 29.94
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_20-21-21",
+   "recorded_at": "2026-11-26T20:21:21+08:00",
+   "duration_s": 27.412,
+   "size_mb": 382.1,
+   "camera_hz": {
+    "head": 29.91,
+    "left_wrist": 29.91,
+    "right_wrist": 29.88
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_20-21-59",
+   "recorded_at": "2026-11-26T20:21:59+08:00",
+   "duration_s": 22.345,
+   "size_mb": 319.9,
+   "camera_hz": {
+    "head": 30.03,
+    "left_wrist": 30.03,
+    "right_wrist": 30.07
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_20-22-31",
+   "recorded_at": "2026-11-26T20:22:31+08:00",
+   "duration_s": 24.162,
+   "size_mb": 336.1,
+   "camera_hz": {
+    "head": 29.96,
+    "left_wrist": 29.8,
+    "right_wrist": 29.72
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_20-23-04",
+   "recorded_at": "2026-11-26T20:23:04+08:00",
+   "duration_s": 24.409,
+   "size_mb": 335.1,
+   "camera_hz": {
+    "head": 30.03,
+    "left_wrist": 30.07,
+    "right_wrist": 29.62
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_20-23-36",
+   "recorded_at": "2026-11-26T20:23:36+08:00",
+   "duration_s": 22.539,
+   "size_mb": 313.6,
+   "camera_hz": {
+    "head": 29.99,
+    "left_wrist": 29.99,
+    "right_wrist": 29.86
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_20-24-06",
+   "recorded_at": "2026-11-26T20:24:06+08:00",
+   "duration_s": 22.325,
+   "size_mb": 311.8,
+   "camera_hz": {
+    "head": 30.06,
+    "left_wrist": 30.06,
+    "right_wrist": 29.79
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_20-24-40",
+   "recorded_at": "2026-11-26T20:24:40+08:00",
+   "duration_s": 23.387,
+   "size_mb": 331.1,
+   "camera_hz": {
+    "head": 30.02,
+    "left_wrist": 30.1,
+    "right_wrist": 30.02
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_20-25-56",
+   "recorded_at": "2026-11-26T20:25:56+08:00",
+   "duration_s": 23.47,
+   "size_mb": 326.8,
+   "camera_hz": {
+    "head": 29.95,
+    "left_wrist": 29.91,
+    "right_wrist": 29.61
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_20-26-30",
+   "recorded_at": "2026-11-26T20:26:30+08:00",
+   "duration_s": 26.702,
+   "size_mb": 383.5,
+   "camera_hz": {
+    "head": 30.0,
+    "left_wrist": 30.03,
+    "right_wrist": 29.96
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_20-27-04",
+   "recorded_at": "2026-11-26T20:27:04+08:00",
+   "duration_s": 22.716,
+   "size_mb": 313.4,
+   "camera_hz": {
+    "head": 30.02,
+    "left_wrist": 29.76,
+    "right_wrist": 29.89
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_20-28-08",
+   "recorded_at": "2026-11-26T20:28:08+08:00",
+   "duration_s": 23.302,
+   "size_mb": 321.2,
+   "camera_hz": {
+    "head": 30.0,
+    "left_wrist": 29.61,
+    "right_wrist": 29.91
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_20-28-40",
+   "recorded_at": "2026-11-26T20:28:40+08:00",
+   "duration_s": 21.683,
+   "size_mb": 315.6,
+   "camera_hz": {
+    "head": 29.88,
+    "left_wrist": 30.16,
+    "right_wrist": 29.84
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_20-29-55",
+   "recorded_at": "2026-11-26T20:29:55+08:00",
+   "duration_s": 26.005,
+   "size_mb": 377.6,
+   "camera_hz": {
+    "head": 30.03,
+    "left_wrist": 29.96,
+    "right_wrist": 29.96
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_20-32-24",
+   "recorded_at": "2026-11-26T20:32:24+08:00",
+   "duration_s": 22.119,
+   "size_mb": 318.7,
+   "camera_hz": {
+    "head": 29.97,
+    "left_wrist": 29.84,
+    "right_wrist": 29.88
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_20-32-55",
+   "recorded_at": "2026-11-26T20:32:55+08:00",
+   "duration_s": 22.904,
+   "size_mb": 309.1,
+   "camera_hz": {
+    "head": 30.04,
+    "left_wrist": 29.73,
+    "right_wrist": 29.91
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_20-33-27",
+   "recorded_at": "2026-11-26T20:33:27+08:00",
+   "duration_s": 22.505,
+   "size_mb": 304.9,
+   "camera_hz": {
+    "head": 29.9,
+    "left_wrist": 29.86,
+    "right_wrist": 30.04
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_21-13-47",
+   "recorded_at": "2026-11-26T21:13:47+08:00",
+   "duration_s": 19.414,
+   "size_mb": 282.7,
+   "camera_hz": {
+    "head": 29.98,
+    "left_wrist": 29.98,
+    "right_wrist": 29.98
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_21-14-15",
+   "recorded_at": "2026-11-26T21:14:15+08:00",
+   "duration_s": 18.24,
+   "size_mb": 259.7,
+   "camera_hz": {
+    "head": 29.72,
+    "left_wrist": 30.04,
+    "right_wrist": 29.99
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_21-14-52",
+   "recorded_at": "2026-11-26T21:14:52+08:00",
+   "duration_s": 24.211,
+   "size_mb": 349.7,
+   "camera_hz": {
+    "head": 29.99,
+    "left_wrist": 29.99,
+    "right_wrist": 29.95
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_21-15-27",
+   "recorded_at": "2026-11-26T21:15:27+08:00",
+   "duration_s": 20.439,
+   "size_mb": 295.0,
+   "camera_hz": {
+    "head": 29.99,
+    "left_wrist": 29.89,
+    "right_wrist": 29.89
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_21-16-12",
+   "recorded_at": "2026-11-26T21:16:12+08:00",
+   "duration_s": 21.853,
+   "size_mb": 319.7,
+   "camera_hz": {
+    "head": 30.02,
+    "left_wrist": 29.74,
+    "right_wrist": 30.02
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_21-16-44",
+   "recorded_at": "2026-11-26T21:16:44+08:00",
+   "duration_s": 21.126,
+   "size_mb": 315.4,
+   "camera_hz": {
+    "head": 30.01,
+    "left_wrist": 29.96,
+    "right_wrist": 29.58
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_21-17-52",
+   "recorded_at": "2026-11-26T21:17:52+08:00",
+   "duration_s": 21.699,
+   "size_mb": 316.4,
+   "camera_hz": {
+    "head": 29.08,
+    "left_wrist": 29.86,
+    "right_wrist": 29.95
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_21-18-48",
+   "recorded_at": "2026-11-26T21:18:48+08:00",
+   "duration_s": 18.82,
+   "size_mb": 280.4,
+   "camera_hz": {
+    "head": 29.92,
+    "left_wrist": 29.81,
+    "right_wrist": 29.86
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_21-19-18",
+   "recorded_at": "2026-11-26T21:19:18+08:00",
+   "duration_s": 20.281,
+   "size_mb": 301.6,
+   "camera_hz": {
+    "head": 30.03,
+    "left_wrist": 29.88,
+    "right_wrist": 29.63
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_21-19-46",
+   "recorded_at": "2026-11-26T21:19:46+08:00",
+   "duration_s": 19.841,
+   "size_mb": 282.2,
+   "camera_hz": {
+    "head": 30.04,
+    "left_wrist": 30.14,
+    "right_wrist": 30.09
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_21-20-14",
+   "recorded_at": "2026-11-26T21:20:14+08:00",
+   "duration_s": 19.852,
+   "size_mb": 286.5,
+   "camera_hz": {
+    "head": 29.82,
+    "left_wrist": 30.12,
+    "right_wrist": 29.82
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_21-20-44",
+   "recorded_at": "2026-11-26T21:20:44+08:00",
+   "duration_s": 18.899,
+   "size_mb": 277.0,
+   "camera_hz": {
+    "head": 30.0,
+    "left_wrist": 29.95,
+    "right_wrist": 29.95
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_21-21-15",
+   "recorded_at": "2026-11-26T21:21:15+08:00",
+   "duration_s": 20.301,
+   "size_mb": 285.3,
+   "camera_hz": {
+    "head": 30.15,
+    "left_wrist": 30.1,
+    "right_wrist": 29.95
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_21-21-46",
+   "recorded_at": "2026-11-26T21:21:46+08:00",
+   "duration_s": 19.371,
+   "size_mb": 279.1,
+   "camera_hz": {
+    "head": 29.99,
+    "left_wrist": 29.89,
+    "right_wrist": 29.99
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_21-22-15",
+   "recorded_at": "2026-11-26T21:22:15+08:00",
+   "duration_s": 18.736,
+   "size_mb": 270.9,
+   "camera_hz": {
+    "head": 30.0,
+    "left_wrist": 29.67,
+    "right_wrist": 29.89
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_21-23-31",
+   "recorded_at": "2026-11-26T21:23:31+08:00",
+   "duration_s": 22.072,
+   "size_mb": 324.8,
+   "camera_hz": {
+    "head": 29.77,
+    "left_wrist": 29.63,
+    "right_wrist": 29.95
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_21-24-10",
+   "recorded_at": "2026-11-26T21:24:10+08:00",
+   "duration_s": 19.848,
+   "size_mb": 283.4,
+   "camera_hz": {
+    "head": 29.83,
+    "left_wrist": 29.98,
+    "right_wrist": 29.88
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_21-24-39",
+   "recorded_at": "2026-11-26T21:24:39+08:00",
+   "duration_s": 21.858,
+   "size_mb": 313.0,
+   "camera_hz": {
+    "head": 30.15,
+    "left_wrist": 30.1,
+    "right_wrist": 30.01
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_21-25-11",
+   "recorded_at": "2026-11-26T21:25:11+08:00",
+   "duration_s": 21.618,
+   "size_mb": 324.0,
+   "camera_hz": {
+    "head": 30.11,
+    "left_wrist": 30.11,
+    "right_wrist": 30.02
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_21-26-19",
+   "recorded_at": "2026-11-26T21:26:19+08:00",
+   "duration_s": 21.389,
+   "size_mb": 310.8,
+   "camera_hz": {
+    "head": 30.02,
+    "left_wrist": 29.69,
+    "right_wrist": 29.78
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_21-26-54",
+   "recorded_at": "2026-11-26T21:26:54+08:00",
+   "duration_s": 19.391,
+   "size_mb": 283.8,
+   "camera_hz": {
+    "head": 30.12,
+    "left_wrist": 30.22,
+    "right_wrist": 30.07
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_21-27-30",
+   "recorded_at": "2026-11-26T21:27:30+08:00",
+   "duration_s": 22.927,
+   "size_mb": 334.2,
+   "camera_hz": {
+    "head": 30.01,
+    "left_wrist": 30.01,
+    "right_wrist": 29.96
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_21-28-03",
+   "recorded_at": "2026-11-26T21:28:03+08:00",
+   "duration_s": 20.078,
+   "size_mb": 292.6,
+   "camera_hz": {
+    "head": 30.03,
+    "left_wrist": 29.88,
+    "right_wrist": 30.18
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_21-28-33",
+   "recorded_at": "2026-11-26T21:28:33+08:00",
+   "duration_s": 18.505,
+   "size_mb": 274.0,
+   "camera_hz": {
+    "head": 30.05,
+    "left_wrist": 30.1,
+    "right_wrist": 30.05
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  },
+  {
+   "name": "2026-11-26_22-31-37",
+   "recorded_at": "2026-11-26T22:31:37+08:00",
+   "duration_s": 60.322,
+   "size_mb": 782.2,
+   "camera_hz": {
+    "head": 29.99,
+    "left_wrist": 29.99,
+    "right_wrist": 30.01
+   },
+   "verified": true,
+   "outcome": null,
+   "segments": []
+  }
+ ],
+ "timeline": [
+  {
+   "hour": "2026-11-26T16:00",
+   "count": 20,
+   "duration_s": 429.4
+  },
+  {
+   "hour": "2026-11-26T17:00",
+   "count": 10,
+   "duration_s": 216.3
+  },
+  {
+   "hour": "2026-11-26T19:00",
+   "count": 14,
+   "duration_s": 287.4
+  },
+  {
+   "hour": "2026-11-26T20:00",
+   "count": 27,
+   "duration_s": 635.7
+  },
+  {
+   "hour": "2026-11-26T21:00",
+   "count": 24,
+   "duration_s": 490.8
+  },
+  {
+   "hour": "2026-11-26T22:00",
+   "count": 1,
+   "duration_s": 60.3
+  }
+ ],
+ "training": {
+  "note": "历史训练任务, 使用的是实验室早期荔枝数据集, 不是标注任务 #333 的数据.",
+  "summary": {
+   "total": 10,
+   "success": 6,
+   "stopped": 2,
+   "failed": 2
+  },
+  "runs": [
+   {
+    "label": "lychee_80_lerobot3",
+    "model": "pi05",
+    "status": "success",
+    "minutes": 38.3,
+    "steps": 2000,
+    "gpus": 4,
+    "batch_size": 32,
+    "resumed": true,
+    "loss_tail": 0.0064
+   },
+   {
+    "label": "失败任务重新训练",
+    "model": "pi05",
+    "status": "success",
+    "minutes": 56.0
+   },
+   {
+    "label": "lychee_slot2_lerobot3",
+    "model": "pi05",
+    "status": "stopped",
+    "minutes": 2.1
+   },
+   {
+    "label": "lychee_lerobot3_train",
+    "model": "pi05",
+    "status": "success",
+    "minutes": 38.3
+   },
+   {
+    "label": "关联导出 #1827",
+    "model": "pi05",
+    "status": "stopped",
+    "minutes": 156.9
+   },
+   {
+    "label": "关联导出 #1820",
+    "model": "act",
+    "status": "success",
+    "minutes": 856.7
+   },
+   {
+    "label": "关联导出 #1820",
+    "model": "pi05",
+    "status": "success",
+    "minutes": 110.9
+   },
+   {
+    "label": "关联导出 #1820",
+    "model": "pi05",
+    "status": "failed",
+    "minutes": 1.2
+   },
+   {
+    "label": "关联导出 #1820",
+    "model": "pi05",
+    "status": "failed",
+    "minutes": 3.0
+   },
+   {
+    "label": "关联导出 #1816",
+    "model": "pi05",
+    "status": "success",
+    "minutes": 49.6
+   }
+  ]
+ },
+ "evaluation": []
+}
