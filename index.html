@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="SCAU Smart Orchard Lab 402：面向智慧果园的视觉-语言-动作机器人研究与开放平台。">
-  <meta name="theme-color" content="#07130f">
+  <meta name="theme-color" content="#050d0a">
   <meta property="og:title" content="SCAU Smart Orchard Lab 402">
   <meta property="og:description" content="从遥操作数据到具身策略，构建面向真实果园的 VLA 机器人平台。">
   <meta property="og:type" content="website">
@@ -39,175 +39,149 @@
       </button>
 
       <nav id="site-nav" class="site-nav" aria-label="主导航" data-nav>
-        <a href="#overview">项目概览</a>
         <a href="#demo">采摘 Demo</a>
+        <a href="#overview">项目概览</a>
         <a href="#pipeline">技术路线</a>
         <a href="#data">数据看板</a>
         <a href="#research">研究方向</a>
         <a href="#open-source">开放平台</a>
+        <a class="nav-cta" href="https://github.com/SCAU-Smart-Orchard-Lab-402" target="_blank" rel="noreferrer">GitHub</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
     <section id="top" class="hero">
-      <div class="hero-grid" aria-hidden="true"></div>
-      <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
-      <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
-
-      <div class="container hero-layout">
-        <div class="hero-copy reveal">
-          <div class="eyebrow">
-            <span class="pulse-dot"></span>
-            VLA FOR INTELLIGENT ORCHARD ROBOTICS
-          </div>
-          <h1>
-            让机器人理解果园，<br>
-            <span>也理解动作。</span>
-          </h1>
-          <p class="hero-lead">
-            面向真实果园环境，构建从遥操作数据、标注清洗、π0.5微调到机器人部署评测的
-            视觉—语言—动作技术栈。
-          </p>
-          <p class="hero-en">
-            From teleoperation data to embodied policy deployment — an open VLA stack for orchard manipulation.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#demo">
-              <span>观看采摘 Demo</span>
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg>
-            </a>
-            <a class="button button-secondary" href="https://github.com/SCAU-Smart-Orchard-Lab-402/VLA" target="_blank" rel="noreferrer">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.58 9.58 0 0 1 12 6.82c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
-              <span>访问 GitHub</span>
-            </a>
-          </div>
+      <div class="hero-aurora" aria-hidden="true"></div>
+      <div class="container hero-copy">
+        <span class="hero-chip reveal"><span class="pulse-dot"></span>Orchard VLA · Lab 402</span>
+        <h1 class="reveal">
+          <span>让机器人理解果园，</span>
+          <span class="gradient-text">也理解动作。</span>
+        </h1>
+        <p class="hero-lead reveal">
+          从遥操作示范、标注清洗、π0.5 微调到真机部署评测，<br class="wide-only">
+          一条面向真实果园的视觉—语言—动作技术栈。
+        </p>
+        <div class="hero-actions reveal">
+          <a class="button button-primary" href="#demo">观看采摘 Demo</a>
+          <a class="link-arrow" href="https://github.com/SCAU-Smart-Orchard-Lab-402/VLA" target="_blank" rel="noreferrer">访问 VLA 仓库<span aria-hidden="true">›</span></a>
         </div>
-
-        <div class="hero-system reveal" aria-label="实验室VLA系统结构示意">
-          <div class="system-orbit orbit-one"></div>
-          <div class="system-orbit orbit-two"></div>
-          <div class="system-core">
-            <span>π0.5</span>
-            <strong>VLA POLICY</strong>
-          </div>
-          <div class="system-node node-camera">
-            <span class="node-icon">01</span>
-            <div><small>PERCEPTION</small><strong>3-View Vision</strong></div>
-          </div>
-          <div class="system-node node-language">
-            <span class="node-icon">02</span>
-            <div><small>INSTRUCTION</small><strong>Language Task</strong></div>
-          </div>
-          <div class="system-node node-action">
-            <span class="node-icon">03</span>
-            <div><small>CONTROL</small><strong>Action Chunk</strong></div>
-          </div>
-          <div class="system-node node-robot">
-            <span class="node-icon">04</span>
-            <div><small>EMBODIMENT</small><strong>TRON2 Robot</strong></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="container hero-meta reveal">
-        <div><span>ROBOT</span><strong>TRON2</strong></div>
-        <div><span>POLICY</span><strong>π0.5</strong></div>
-        <div><span>DATA</span><strong>LeRobot</strong></div>
-        <div><span>VISION</span><strong>3 Cameras</strong></div>
+        <ul class="hero-specs reveal" aria-label="平台配置">
+          <li><span>Robot</span>TRON2 双臂</li>
+          <li><span>Policy</span>π0.5</li>
+          <li><span>Data</span>LeRobot</li>
+          <li><span>Vision</span>三路相机</li>
+        </ul>
       </div>
     </section>
 
-    <section id="overview" class="section overview-section">
-      <div class="container split-heading reveal">
-        <div>
-          <span class="section-index">01 · OVERVIEW</span>
-          <h2>从一个荔枝采摘 Demo，<br>搭建实验室的VLA底座。</h2>
-        </div>
-        <div class="section-intro">
-          <p>
-            SCAU Smart Orchard Lab 402聚焦智慧果园机器人研究。我们以荔枝采摘为首个真实任务，
-            将机器人、数据平台和基础模型连接为一条可复现、可评测、可继续开发的工程链路。
-          </p>
-          <p>
-            当前目标不是展示单一算法，而是建立一套能够迁移到其他果实、其他机器人和其他策略模型的
-            实验室基础平台。
-          </p>
-        </div>
-      </div>
+    <section id="demo" class="stage-section" aria-labelledby="demo-heading" data-stage>
+      <div class="container">
+        <div class="stage" data-stage-frame>
+          <div class="stage-grid" aria-hidden="true"></div>
+          <div class="stage-glow" aria-hidden="true"></div>
 
-      <div class="container principle-grid">
-        <article class="principle-card reveal">
-          <span class="card-number">01</span>
-          <h3>Data First</h3>
-          <p>同步记录多路视觉、机器人状态和专家动作，以统一数据规范连接采集、标注、清洗和训练。</p>
-          <span class="card-tag">多模态数据闭环</span>
-        </article>
-        <article class="principle-card reveal">
-          <span class="card-number">02</span>
-          <h3>Policy Ready</h3>
-          <p>以π0.5为首个策略基线，明确模型输入、动作语义、归一化统计和TRON2执行边界。</p>
-          <span class="card-tag">可替换策略接口</span>
-        </article>
-        <article class="principle-card reveal">
-          <span class="card-number">03</span>
-          <h3>Robot Safe</h3>
-          <p>将仿真、离线推理、动作安全门和真机小幅验证分级，避免把模型输出直接连接到硬件。</p>
-          <span class="card-tag">分级部署评测</span>
-        </article>
-      </div>
-    </section>
-
-    <section id="demo" class="section demo-section">
-      <div class="container demo-layout">
-        <div class="demo-copy reveal">
-          <span class="section-index light">02 · ROBOT DEMO</span>
-          <h2>TRON2荔枝采摘实验</h2>
-          <p>
-            视频记录TRON2在实验室模拟果园场景中的荔枝采摘过程。机械臂在枝叶遮挡和密集果实环境中
-            执行接近、夹取、移动与收集动作，为后续的数据采集、失败分析和VLA策略部署提供任务基础。
-          </p>
-          <div class="demo-notes">
-            <div>
-              <span class="note-mark"></span>
-              <p><strong>真实任务场景</strong><small>枝叶遮挡、果实密集、目标细小</small></p>
-            </div>
-            <div>
-              <span class="note-mark"></span>
-              <p><strong>双臂机器人平台</strong><small>结合头部与腕部视觉观测</small></p>
-            </div>
-            <div>
-              <span class="note-mark"></span>
-              <p><strong>面向闭环验证</strong><small>持续记录成功、空抓与重试过程</small></p>
-            </div>
-          </div>
-          <p class="demo-disclaimer">
-            此视频用于展示实验任务与硬件过程，不单独代表自主策略成功率或完整基准结果。
-          </p>
-        </div>
-
-        <div class="video-stage reveal">
-          <div class="video-label">
-            <span class="live-dot"></span>
-            LAB DEMO
-            <span>1.5× SPEED</span>
-          </div>
-          <div class="video-shell">
+          <figure class="stage-device">
             <video
-              controls
+              autoplay
+              muted
+              loop
               playsinline
               preload="metadata"
               poster="assets/tron2-lychee-poster.jpg"
               data-demo-video
-              aria-label="TRON2荔枝采摘实验视频">
+              aria-label="TRON2荔枝采摘实验视频（1.5倍速）">
               <source src="assets/tron2-lychee-demo-1.5x.mp4" type="video/mp4">
               您的浏览器不支持视频播放。
             </video>
+            <button class="video-toggle" type="button" data-video-toggle aria-label="暂停视频">
+              <svg class="icon-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4h3v12H6zM11 4h3v12h-3z"/></svg>
+              <svg class="icon-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z"/></svg>
+            </button>
+            <figcaption><span class="live-dot"></span>LAB DEMO · 1.5×</figcaption>
+          </figure>
+
+          <ul class="stage-specs">
+            <li class="spec spec-a">
+              <span class="spec-index">01</span>
+              <small>PERCEPTION</small>
+              <strong>三视角视觉</strong>
+              <p>头部相机与左右腕部相机同步观测。</p>
+            </li>
+            <li class="spec spec-b">
+              <span class="spec-index">02</span>
+              <small>INSTRUCTION</small>
+              <strong>语言任务</strong>
+              <p>一句自然语言指令描述整段采摘目标。</p>
+            </li>
+            <li class="spec spec-c">
+              <span class="spec-index">03</span>
+              <small>CONTROL</small>
+              <strong>动作块</strong>
+              <p>π0.5 每次输出一段 18 维关节与夹爪动作。</p>
+            </li>
+            <li class="spec spec-d">
+              <span class="spec-index">04</span>
+              <small>EMBODIMENT</small>
+              <strong>TRON2 执行</strong>
+              <p>运行时完成映射、平滑与安全限位。</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="stage-copy">
+          <div class="reveal">
+            <span class="section-index light">01 · ROBOT DEMO</span>
+            <h2 id="demo-heading">TRON2 荔枝采摘实验</h2>
           </div>
-          <div class="video-caption">
-            <span>TRON2 · LYCHEE PICKING</span>
-            <span>LAB 402 / 2026</span>
-          </div>
+          <p class="reveal">
+            在实验室模拟果园中，TRON2 在枝叶遮挡和密集果实之间完成接近、夹取、移动与收集。
+            它是后续数据采集、失败分析和 VLA 策略部署的任务基础。
+          </p>
+        </div>
+
+        <ul class="stage-notes">
+          <li class="reveal"><strong>真实任务场景</strong><span>枝叶遮挡、果实密集、目标细小</span></li>
+          <li class="reveal"><strong>双臂机器人平台</strong><span>头部与腕部视觉联合观测</span></li>
+          <li class="reveal"><strong>面向闭环验证</strong><span>持续记录成功、空抓与重试过程</span></li>
+        </ul>
+        <p class="stage-disclaimer">此视频用于展示实验任务与硬件过程，不单独代表自主策略成功率或完整基准结果。</p>
+      </div>
+    </section>
+
+    <section id="overview" class="section overview-section">
+      <div class="container">
+        <span class="section-index reveal">02 · OVERVIEW</span>
+        <p class="statement" data-statement>
+          我们以荔枝采摘为首个真实任务，把机器人、数据平台和基础模型连接成一条可复现、可评测、可继续开发的工程链路。目标不是展示单一算法，而是一套能迁移到其他果实、其他机器人和其他策略模型的实验室底座。
+        </p>
+
+        <div class="bento">
+          <article class="bento-card reveal" data-spotlight>
+            <span class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+            </span>
+            <h3>Data First</h3>
+            <p>同步记录多路视觉、机器人状态和专家动作，以统一数据规范连接采集、标注、清洗和训练。</p>
+            <span class="bento-tag">多模态数据闭环</span>
+          </article>
+          <article class="bento-card reveal" data-spotlight>
+            <span class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg>
+            </span>
+            <h3>Policy Ready</h3>
+            <p>以 π0.5 为首个策略基线，明确模型输入、动作语义、归一化统计和 TRON2 执行边界。</p>
+            <span class="bento-tag">可替换策略接口</span>
+          </article>
+          <article class="bento-card reveal" data-spotlight>
+            <span class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+            </span>
+            <h3>Robot Safe</h3>
+            <p>将仿真、离线推理、动作安全门和真机小幅验证分级，避免把模型输出直接连接到硬件。</p>
+            <span class="bento-tag">分级部署评测</span>
+          </article>
         </div>
       </div>
     </section>
@@ -215,48 +189,54 @@
     <section id="pipeline" class="section pipeline-section">
       <div class="container centered-heading reveal">
         <span class="section-index">03 · PIPELINE</span>
-        <h2>一条可复现的VLA实验链路</h2>
+        <h2>一条可复现的 VLA 实验链路</h2>
         <p>将供应商工具、开放数据格式和实验室规范组合成可检查、可替换的模块。</p>
       </div>
 
-      <div class="container pipeline">
-        <article class="pipeline-step reveal">
-          <div class="step-top"><span>01</span><small>TELEOPERATION</small></div>
+      <ol class="container pipeline" data-pipeline>
+        <li class="pipeline-step reveal" data-spotlight>
+          <span class="step-number">01</span>
+          <small>TELEOPERATION</small>
           <h3>遥操作示范</h3>
           <p>由操作者完成安全、连贯的荔枝采摘示范，定义任务边界和成功标准。</p>
           <strong>PICO · TRON2</strong>
-        </article>
-        <article class="pipeline-step reveal">
-          <div class="step-top"><span>02</span><small>RECORDING</small></div>
+        </li>
+        <li class="pipeline-step reveal" data-spotlight>
+          <span class="step-number">02</span>
+          <small>RECORDING</small>
           <h3>同步数据采集</h3>
           <p>同步记录头部、双腕相机、关节状态、夹爪状态和机器人动作。</p>
           <strong>MCAP · 3 Views</strong>
-        </article>
-        <article class="pipeline-step reveal">
-          <div class="step-top"><span>03</span><small>DATA QA</small></div>
+        </li>
+        <li class="pipeline-step reveal" data-spotlight>
+          <span class="step-number">03</span>
+          <small>DATA QA</small>
           <h3>标注与清洗</h3>
           <p>检查掉帧和时序，区分成功、空抓、滑落与重试，形成可靠训练样本。</p>
           <strong>Annotation · QA</strong>
-        </article>
-        <article class="pipeline-step reveal">
-          <div class="step-top"><span>04</span><small>TRAINING</small></div>
-          <h3>π0.5微调</h3>
-          <p>导出LeRobot数据，计算归一化统计，并使用任务配置完成策略微调。</p>
+        </li>
+        <li class="pipeline-step reveal" data-spotlight>
+          <span class="step-number">04</span>
+          <small>TRAINING</small>
+          <h3>π0.5 微调</h3>
+          <p>导出 LeRobot 数据，计算归一化统计，并使用任务配置完成策略微调。</p>
           <strong>LeRobot · OpenPI</strong>
-        </article>
-        <article class="pipeline-step reveal">
-          <div class="step-top"><span>05</span><small>DEPLOYMENT</small></div>
+        </li>
+        <li class="pipeline-step reveal" data-spotlight>
+          <span class="step-number">05</span>
+          <small>DEPLOYMENT</small>
           <h3>策略部署</h3>
-          <p>GPU策略服务生成动作块，TRON2运行时完成观测、映射和平滑执行。</p>
+          <p>GPU 策略服务生成动作块，TRON2 运行时完成观测、映射和平滑执行。</p>
           <strong>Policy Server · Runtime</strong>
-        </article>
-        <article class="pipeline-step reveal">
-          <div class="step-top"><span>06</span><small>EVALUATION</small></div>
+        </li>
+        <li class="pipeline-step reveal" data-spotlight>
+          <span class="step-number">06</span>
+          <small>EVALUATION</small>
           <h3>闭环评测</h3>
           <p>以任务成功、空抓、滑落和恢复为核心指标，保存全过程实验证据。</p>
           <strong>Metrics · Recovery</strong>
-        </article>
-      </div>
+        </li>
+      </ol>
     </section>
 
     <section id="data" class="section data-section" aria-labelledby="data-heading">
@@ -377,19 +357,14 @@
       <div class="container open-panel reveal">
         <div class="open-copy">
           <span class="section-index">06 · OPEN PLATFORM</span>
-          <h2>从一个项目，走向实验室开放平台。</h2>
+          <h2>从一个项目，<br>走向实验室开放平台。</h2>
           <p>
-            我们正在建立统一的代码、数据和实验管理框架。VLA、SLAM与Learning方向将通过独立仓库协作，
+            我们正在建立统一的代码、数据和实验管理框架。VLA、SLAM 与 Learning 方向将通过独立仓库协作，
             由稳定基线、接口文档和评测记录共同支撑新成员复现与二次开发。
           </p>
           <div class="repo-actions">
-            <a class="button button-dark" href="https://github.com/SCAU-Smart-Orchard-Lab-402" target="_blank" rel="noreferrer">
-              浏览实验室GitHub
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg>
-            </a>
-            <a class="text-link" href="https://github.com/SCAU-Smart-Orchard-Lab-402/VLA" target="_blank" rel="noreferrer">
-              VLA Repository <span>↗</span>
-            </a>
+            <a class="button button-dark" href="https://github.com/SCAU-Smart-Orchard-Lab-402" target="_blank" rel="noreferrer">浏览实验室 GitHub</a>
+            <a class="link-arrow dark" href="https://github.com/SCAU-Smart-Orchard-Lab-402/VLA" target="_blank" rel="noreferrer">VLA Repository<span aria-hidden="true">›</span></a>
           </div>
         </div>
 
@@ -430,8 +405,8 @@
         <p>面向智慧果园的机器人感知、决策与具身智能研究。</p>
       </div>
       <div class="footer-links">
+        <a href="#demo">采摘 Demo</a>
         <a href="#overview">项目概览</a>
-        <a href="#demo">采摘Demo</a>
         <a href="#pipeline">技术路线</a>
         <a href="#data">数据看板</a>
         <a href="#research">研究方向</a>
