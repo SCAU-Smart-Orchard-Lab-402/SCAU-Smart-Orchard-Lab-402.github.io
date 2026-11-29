@@ -1,0 +1,30 @@
+{
+ "source": "离线验证：9 条未参与训练的录像，每条 3 个时刻，预测 50 帧动作与示范对比",
+ "real_robot": "真机成功率尚未测试：已完成控制链路联调，采摘场景布置后开始评测。",
+ "offline": [
+  {
+   "checkpoint": "第 5,000 步",
+   "step": 5000,
+   "arm_deg": 2.02,
+   "first_step_deg": 0.88,
+   "gripper_pct": 1.7,
+   "latency_ms": 113
+  },
+  {
+   "checkpoint": "第 10,000 步",
+   "step": 10000,
+   "arm_deg": 1.94,
+   "first_step_deg": 0.81,
+   "gripper_pct": 1.5,
+   "latency_ms": 113
+  },
+  {
+   "checkpoint": "第 15,000 步",
+   "step": 15000,
+   "arm_deg": 1.94,
+   "first_step_deg": 0.75,
+   "gripper_pct": 1.4,
+   "latency_ms": 113
+  }
+ ]
+}

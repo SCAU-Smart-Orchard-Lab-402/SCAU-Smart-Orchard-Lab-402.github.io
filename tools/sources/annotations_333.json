@@ -1,0 +1,7892 @@
+{
+ "subtasks": [
+  {
+   "id": "approach",
+   "label": "接近",
+   "label_en": "approach the lychee stem"
+  },
+  {
+   "id": "hold_branch",
+   "label": "扶枝",
+   "label_en": "hold the branch steady"
+  },
+  {
+   "id": "grasp",
+   "label": "抓取",
+   "label_en": "grasp the lychee stem"
+  },
+  {
+   "id": "observe",
+   "label": "观察",
+   "label_en": "check that the lychee is held"
+  },
+  {
+   "id": "place",
+   "label": "放置",
+   "label_en": "place the lychee into the basket"
+  },
+  {
+   "id": "recovery",
+   "label": "调整恢复",
+   "label_en": "adjust and retry"
+  },
+  {
+   "id": "reset",
+   "label": "复位",
+   "label_en": "return to the ready pose"
+  }
+ ],
+ "recordings": [
+  {
+   "name": "2026-11-26_16-46-40",
+   "frames": 654,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 152,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 153,
+      "end": 275,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 276,
+      "end": 304,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 305,
+      "end": 384,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 385,
+      "end": 449,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 450,
+      "end": 653,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 24,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 25,
+      "end": 34,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 35,
+      "end": 469,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 470,
+      "end": 653,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_16-47-14",
+   "frames": 651,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 146,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 147,
+      "end": 238,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 239,
+      "end": 267,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 268,
+      "end": 350,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 351,
+      "end": 419,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 420,
+      "end": 650,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 13,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 14,
+      "end": 458,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 459,
+      "end": 650,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_16-47-51",
+   "frames": 605,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 141,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 142,
+      "end": 225,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 226,
+      "end": 254,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 255,
+      "end": 322,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 323,
+      "end": 404,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 405,
+      "end": 604,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 21,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 22,
+      "end": 465,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 466,
+      "end": 604,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_16-48-27",
+   "frames": 738,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 162,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 163,
+      "end": 232,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 233,
+      "end": 252,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 253,
+      "end": 322,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 323,
+      "end": 387,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 388,
+      "end": 737,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 15,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 16,
+      "end": 31,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 32,
+      "end": 527,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 528,
+      "end": 737,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_16-49-55",
+   "frames": 786,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 297,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 298,
+      "end": 400,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 401,
+      "end": 428,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 429,
+      "end": 480,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 481,
+      "end": 571,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 572,
+      "end": 785,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 34,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 35,
+      "end": 58,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 59,
+      "end": 123,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "recovery",
+      "start": 124,
+      "end": 172,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 173,
+      "end": 651,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 652,
+      "end": 785,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_16-50-40",
+   "frames": 569,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 152,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 153,
+      "end": 246,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 247,
+      "end": 274,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 275,
+      "end": 344,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 345,
+      "end": 421,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 422,
+      "end": 568,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 15,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 16,
+      "end": 26,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 27,
+      "end": 440,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 441,
+      "end": 568,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_16-51-23",
+   "frames": 638,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "validation",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 152,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 153,
+      "end": 266,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 267,
+      "end": 282,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 283,
+      "end": 388,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 389,
+      "end": 462,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 463,
+      "end": 637,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 23,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 24,
+      "end": 28,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 29,
+      "end": 493,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 494,
+      "end": 637,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_16-52-11",
+   "frames": 666,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 163,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 164,
+      "end": 166,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 167,
+      "end": 237,
+      "outcome": "failure",
+      "usage": "exclude"
+     },
+     {
+      "subtask": "recovery",
+      "start": 238,
+      "end": 336,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 337,
+      "end": 365,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 366,
+      "end": 462,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 463,
+      "end": 523,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 524,
+      "end": 665,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 16,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 17,
+      "end": 23,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 24,
+      "end": 544,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 545,
+      "end": 665,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_16-52-49",
+   "frames": 597,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 152,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 153,
+      "end": 239,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 240,
+      "end": 259,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 260,
+      "end": 363,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 364,
+      "end": 445,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 446,
+      "end": 596,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 22,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 23,
+      "end": 32,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 33,
+      "end": 470,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 471,
+      "end": 596,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_16-53-25",
+   "frames": 683,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 151,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 152,
+      "end": 276,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 277,
+      "end": 303,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 304,
+      "end": 367,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 368,
+      "end": 479,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 480,
+      "end": 682,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 17,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 18,
+      "end": 24,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 25,
+      "end": 494,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 495,
+      "end": 682,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_16-54-00",
+   "frames": 552,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 168,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 169,
+      "end": 247,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 248,
+      "end": 263,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 264,
+      "end": 322,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 323,
+      "end": 413,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 414,
+      "end": 551,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 23,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 24,
+      "end": 31,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 32,
+      "end": 427,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 428,
+      "end": 551,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_16-54-34",
+   "frames": 572,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 156,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 157,
+      "end": 255,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 256,
+      "end": 282,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 283,
+      "end": 348,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 349,
+      "end": 421,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 422,
+      "end": 571,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 19,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 20,
+      "end": 24,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 25,
+      "end": 445,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 446,
+      "end": 571,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_16-55-03",
+   "frames": 573,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 149,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 150,
+      "end": 229,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 230,
+      "end": 256,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 257,
+      "end": 344,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 345,
+      "end": 420,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 421,
+      "end": 572,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 14,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 15,
+      "end": 22,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 23,
+      "end": 433,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 434,
+      "end": 572,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_16-55-34",
+   "frames": 655,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 183,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 184,
+      "end": 281,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 282,
+      "end": 300,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 301,
+      "end": 403,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 404,
+      "end": 468,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 469,
+      "end": 654,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 24,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 25,
+      "end": 29,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 30,
+      "end": 508,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 509,
+      "end": 654,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_16-56-06",
+   "frames": 657,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 163,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 164,
+      "end": 270,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 271,
+      "end": 293,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 294,
+      "end": 372,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 373,
+      "end": 434,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 435,
+      "end": 656,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 14,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 15,
+      "end": 22,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 23,
+      "end": 477,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 478,
+      "end": 656,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_16-56-47",
+   "frames": 605,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 169,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 170,
+      "end": 247,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 248,
+      "end": 275,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 276,
+      "end": 364,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 365,
+      "end": 437,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 438,
+      "end": 604,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 37,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 38,
+      "end": 42,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 43,
+      "end": 465,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 466,
+      "end": 604,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_16-57-23",
+   "frames": 657,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 182,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 183,
+      "end": 274,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 275,
+      "end": 302,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 303,
+      "end": 427,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 428,
+      "end": 470,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 471,
+      "end": 656,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 32,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 33,
+      "end": 38,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 39,
+      "end": 493,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 494,
+      "end": 656,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_16-58-24",
+   "frames": 690,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "validation",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 163,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 164,
+      "end": 233,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 234,
+      "end": 260,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 261,
+      "end": 450,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 451,
+      "end": 508,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 509,
+      "end": 689,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 34,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 35,
+      "end": 39,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 40,
+      "end": 523,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 524,
+      "end": 689,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_16-59-05",
+   "frames": 594,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 186,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 187,
+      "end": 294,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 295,
+      "end": 318,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 319,
+      "end": 369,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 370,
+      "end": 472,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 473,
+      "end": 593,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 13,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 14,
+      "end": 22,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 23,
+      "end": 483,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 484,
+      "end": 593,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_17-00-57",
+   "frames": 619,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 172,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 173,
+      "end": 272,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 273,
+      "end": 297,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 298,
+      "end": 414,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 415,
+      "end": 471,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 472,
+      "end": 618,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 22,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 23,
+      "end": 31,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 32,
+      "end": 495,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 496,
+      "end": 618,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_17-02-15",
+   "frames": 627,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 154,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 155,
+      "end": 257,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 258,
+      "end": 276,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 277,
+      "end": 382,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 383,
+      "end": 440,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 441,
+      "end": 626,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 18,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 19,
+      "end": 26,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 27,
+      "end": 460,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 461,
+      "end": 626,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_17-03-38",
+   "frames": 574,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 167,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 168,
+      "end": 256,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 257,
+      "end": 284,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 285,
+      "end": 342,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 343,
+      "end": 425,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 426,
+      "end": 573,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 31,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 32,
+      "end": 445,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 446,
+      "end": 573,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_17-04-26",
+   "frames": 595,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 151,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 152,
+      "end": 244,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 245,
+      "end": 272,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 273,
+      "end": 388,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 389,
+      "end": 443,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 444,
+      "end": 594,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 12,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 13,
+      "end": 30,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 31,
+      "end": 470,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 471,
+      "end": 594,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_17-12-28",
+   "frames": 667,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 248,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 249,
+      "end": 363,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 364,
+      "end": 391,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 392,
+      "end": 469,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 470,
+      "end": 531,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 532,
+      "end": 666,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 19,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 20,
+      "end": 28,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 29,
+      "end": 542,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 543,
+      "end": 666,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_17-13-35",
+   "frames": 789,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 314,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 315,
+      "end": 463,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 464,
+      "end": 492,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 493,
+      "end": 550,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 551,
+      "end": 643,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 644,
+      "end": 788,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 22,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 23,
+      "end": 28,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 29,
+      "end": 659,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 660,
+      "end": 788,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_17-14-53",
+   "frames": 612,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 189,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 190,
+      "end": 290,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 291,
+      "end": 310,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 311,
+      "end": 400,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 401,
+      "end": 451,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 452,
+      "end": 611,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 9,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 10,
+      "end": 26,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 27,
+      "end": 473,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 474,
+      "end": 611,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_17-15-37",
+   "frames": 740,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 218,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 219,
+      "end": 352,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 353,
+      "end": 374,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 375,
+      "end": 459,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 460,
+      "end": 511,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 512,
+      "end": 739,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 23,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 24,
+      "end": 36,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 37,
+      "end": 539,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 540,
+      "end": 739,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_17-16-21",
+   "frames": 445,
+   "outcome": "failure",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 444,
+      "outcome": "success",
+      "usage": "analysis"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 20,
+      "outcome": "success",
+      "usage": "analysis"
+     },
+     {
+      "subtask": "approach",
+      "start": 21,
+      "end": 36,
+      "outcome": "failure",
+      "usage": "analysis"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 37,
+      "end": 444,
+      "outcome": "failure",
+      "usage": "analysis"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_17-16-54",
+   "frames": 774,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 181,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 182,
+      "end": 295,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 296,
+      "end": 323,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 324,
+      "end": 382,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 383,
+      "end": 449,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 450,
+      "end": 773,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 11,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 12,
+      "end": 28,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 29,
+      "end": 646,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 647,
+      "end": 773,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_19-40-41",
+   "frames": 561,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "validation",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 155,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 156,
+      "end": 252,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 253,
+      "end": 280,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 281,
+      "end": 350,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 351,
+      "end": 405,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 406,
+      "end": 560,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 7,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 8,
+      "end": 18,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 19,
+      "end": 418,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 419,
+      "end": 560,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_19-41-22",
+   "frames": 542,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 139,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 140,
+      "end": 221,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 222,
+      "end": 250,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 251,
+      "end": 322,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 323,
+      "end": 385,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 386,
+      "end": 541,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 14,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 15,
+      "end": 22,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 23,
+      "end": 396,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 397,
+      "end": 541,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_19-41-58",
+   "frames": 564,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 142,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 143,
+      "end": 237,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 238,
+      "end": 265,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 266,
+      "end": 337,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 338,
+      "end": 397,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 398,
+      "end": 563,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 18,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 19,
+      "end": 30,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 31,
+      "end": 411,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 412,
+      "end": 563,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_19-43-01",
+   "frames": 645,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 130,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 131,
+      "end": 215,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 216,
+      "end": 236,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 237,
+      "end": 392,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 393,
+      "end": 454,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 455,
+      "end": 644,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 5,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 6,
+      "end": 16,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 17,
+      "end": 493,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 494,
+      "end": 644,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_19-43-35",
+   "frames": 525,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 128,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 129,
+      "end": 199,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 200,
+      "end": 227,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 228,
+      "end": 280,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 281,
+      "end": 361,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 362,
+      "end": 524,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 16,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 17,
+      "end": 26,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 27,
+      "end": 395,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 396,
+      "end": 524,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_19-44-39",
+   "frames": 564,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 132,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 133,
+      "end": 242,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 243,
+      "end": 270,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 271,
+      "end": 320,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 321,
+      "end": 391,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 392,
+      "end": 563,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 18,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 19,
+      "end": 32,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 33,
+      "end": 408,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 409,
+      "end": 563,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_19-45-13",
+   "frames": 609,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 127,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 128,
+      "end": 257,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 258,
+      "end": 286,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 287,
+      "end": 363,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 364,
+      "end": 449,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 450,
+      "end": 608,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 10,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 11,
+      "end": 22,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 23,
+      "end": 468,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 469,
+      "end": 608,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_19-45-54",
+   "frames": 639,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 127,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 128,
+      "end": 277,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 278,
+      "end": 305,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 306,
+      "end": 394,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 395,
+      "end": 483,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 484,
+      "end": 638,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 11,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 12,
+      "end": 20,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 21,
+      "end": 501,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 502,
+      "end": 638,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_19-54-28",
+   "frames": 648,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 135,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 136,
+      "end": 237,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 238,
+      "end": 257,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 258,
+      "end": 384,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 385,
+      "end": 461,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 462,
+      "end": 647,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 22,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 23,
+      "end": 33,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 34,
+      "end": 496,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 497,
+      "end": 647,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_19-55-49",
+   "frames": 708,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 148,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 149,
+      "end": 328,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 329,
+      "end": 354,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 355,
+      "end": 454,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 455,
+      "end": 539,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 540,
+      "end": 707,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 10,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 11,
+      "end": 31,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 32,
+      "end": 564,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 565,
+      "end": 707,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_19-56-26",
+   "frames": 688,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "validation",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 182,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 183,
+      "end": 301,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 302,
+      "end": 328,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 329,
+      "end": 433,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 434,
+      "end": 507,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 508,
+      "end": 687,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 26,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 27,
+      "end": 39,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 40,
+      "end": 534,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 535,
+      "end": 687,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_19-57-01",
+   "frames": 638,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 172,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 173,
+      "end": 271,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 272,
+      "end": 298,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 299,
+      "end": 415,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 416,
+      "end": 472,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 473,
+      "end": 637,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 13,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 14,
+      "end": 42,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 43,
+      "end": 496,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 497,
+      "end": 637,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_19-57-41",
+   "frames": 647,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 172,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 173,
+      "end": 276,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 277,
+      "end": 304,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 305,
+      "end": 407,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 408,
+      "end": 481,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 482,
+      "end": 646,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 31,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 32,
+      "end": 52,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 53,
+      "end": 494,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 495,
+      "end": 646,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_20-01-56",
+   "frames": 626,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 194,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 195,
+      "end": 285,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 286,
+      "end": 304,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 305,
+      "end": 383,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 384,
+      "end": 454,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 455,
+      "end": 625,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 22,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 23,
+      "end": 39,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 40,
+      "end": 479,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 480,
+      "end": 625,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_20-03-08",
+   "frames": 622,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 162,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 163,
+      "end": 282,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 283,
+      "end": 302,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 303,
+      "end": 393,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 394,
+      "end": 428,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 429,
+      "end": 621,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 31,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 32,
+      "end": 49,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 50,
+      "end": 458,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 459,
+      "end": 621,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_20-04-31",
+   "frames": 635,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 147,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 148,
+      "end": 271,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 272,
+      "end": 299,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 300,
+      "end": 383,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 384,
+      "end": 464,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 465,
+      "end": 634,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 25,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 26,
+      "end": 36,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 37,
+      "end": 487,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 488,
+      "end": 634,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_20-14-00",
+   "frames": 673,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 147,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 148,
+      "end": 263,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 264,
+      "end": 292,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 293,
+      "end": 411,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 412,
+      "end": 484,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 485,
+      "end": 672,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 18,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 19,
+      "end": 26,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 27,
+      "end": 501,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 502,
+      "end": 672,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_20-14-36",
+   "frames": 745,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 156,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 157,
+      "end": 349,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 350,
+      "end": 378,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 379,
+      "end": 497,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 498,
+      "end": 573,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 574,
+      "end": 744,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 23,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 24,
+      "end": 37,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 38,
+      "end": 592,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 593,
+      "end": 744,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_20-16-55",
+   "frames": 807,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 161,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 162,
+      "end": 311,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 312,
+      "end": 331,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 332,
+      "end": 476,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 477,
+      "end": 556,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 557,
+      "end": 806,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 33,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 34,
+      "end": 42,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 43,
+      "end": 586,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 587,
+      "end": 806,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_20-17-34",
+   "frames": 710,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 145,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 146,
+      "end": 294,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 295,
+      "end": 314,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 315,
+      "end": 433,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 434,
+      "end": 500,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 501,
+      "end": 709,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 18,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 19,
+      "end": 33,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 34,
+      "end": 561,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 562,
+      "end": 709,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_20-18-06",
+   "frames": 678,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "validation",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 138,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 139,
+      "end": 264,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 265,
+      "end": 292,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 293,
+      "end": 413,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 414,
+      "end": 506,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 507,
+      "end": 677,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 13,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 14,
+      "end": 30,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 31,
+      "end": 537,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 538,
+      "end": 677,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_20-18-41",
+   "frames": 685,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 135,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 136,
+      "end": 264,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 265,
+      "end": 293,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 294,
+      "end": 397,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 398,
+      "end": 498,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 499,
+      "end": 684,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 18,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 19,
+      "end": 30,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 31,
+      "end": 510,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 511,
+      "end": 684,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_20-19-15",
+   "frames": 736,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 155,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 156,
+      "end": 266,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 267,
+      "end": 295,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 296,
+      "end": 477,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 478,
+      "end": 548,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 549,
+      "end": 735,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 27,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 28,
+      "end": 40,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 41,
+      "end": 589,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 590,
+      "end": 735,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_20-19-58",
+   "frames": 756,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 141,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 142,
+      "end": 251,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 252,
+      "end": 278,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 279,
+      "end": 478,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 479,
+      "end": 565,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 566,
+      "end": 755,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 26,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 27,
+      "end": 35,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 36,
+      "end": 614,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 615,
+      "end": 755,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_20-21-21",
+   "frames": 819,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 195,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 196,
+      "end": 356,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 357,
+      "end": 385,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 386,
+      "end": 562,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 563,
+      "end": 640,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 641,
+      "end": 818,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 21,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 22,
+      "end": 33,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 34,
+      "end": 657,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 658,
+      "end": 818,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_20-21-59",
+   "frames": 665,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 151,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 152,
+      "end": 272,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 273,
+      "end": 301,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 302,
+      "end": 378,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 379,
+      "end": 461,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 462,
+      "end": 664,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 16,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 17,
+      "end": 26,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 27,
+      "end": 510,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 511,
+      "end": 664,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_20-22-31",
+   "frames": 720,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 181,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 182,
+      "end": 321,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 322,
+      "end": 349,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 350,
+      "end": 472,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 473,
+      "end": 542,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 543,
+      "end": 719,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 29,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 30,
+      "end": 40,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 41,
+      "end": 559,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 560,
+      "end": 719,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_20-23-04",
+   "frames": 730,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 169,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 170,
+      "end": 298,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 299,
+      "end": 327,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 328,
+      "end": 461,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 462,
+      "end": 544,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 545,
+      "end": 729,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 28,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 29,
+      "end": 41,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 42,
+      "end": 566,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 567,
+      "end": 729,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_20-23-36",
+   "frames": 670,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 162,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 163,
+      "end": 268,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 269,
+      "end": 288,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 289,
+      "end": 402,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 403,
+      "end": 486,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 487,
+      "end": 669,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 27,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 28,
+      "end": 41,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 42,
+      "end": 526,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 527,
+      "end": 669,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_20-24-06",
+   "frames": 669,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 148,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 149,
+      "end": 277,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 278,
+      "end": 306,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 307,
+      "end": 372,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 373,
+      "end": 481,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 482,
+      "end": 668,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 19,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 20,
+      "end": 36,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 37,
+      "end": 517,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 518,
+      "end": 668,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_20-24-40",
+   "frames": 697,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "validation",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 166,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 167,
+      "end": 300,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 301,
+      "end": 320,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 321,
+      "end": 431,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 432,
+      "end": 485,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 486,
+      "end": 696,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 18,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 19,
+      "end": 38,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 39,
+      "end": 548,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 549,
+      "end": 696,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_20-25-56",
+   "frames": 699,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 182,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 183,
+      "end": 306,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 307,
+      "end": 334,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 335,
+      "end": 427,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 428,
+      "end": 521,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 522,
+      "end": 698,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 22,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 23,
+      "end": 30,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 31,
+      "end": 545,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 546,
+      "end": 698,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_20-26-30",
+   "frames": 794,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 172,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 173,
+      "end": 289,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 290,
+      "end": 315,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 316,
+      "end": 416,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 417,
+      "end": 533,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 534,
+      "end": 793,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 12,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 13,
+      "end": 30,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 31,
+      "end": 571,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 572,
+      "end": 793,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_20-27-04",
+   "frames": 676,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 177,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 178,
+      "end": 289,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 290,
+      "end": 317,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 318,
+      "end": 407,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 408,
+      "end": 486,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 487,
+      "end": 675,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 27,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 28,
+      "end": 39,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 40,
+      "end": 507,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 508,
+      "end": 675,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_20-28-08",
+   "frames": 693,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 174,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 175,
+      "end": 262,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 263,
+      "end": 289,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 290,
+      "end": 383,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 384,
+      "end": 479,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 480,
+      "end": 692,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 28,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 29,
+      "end": 46,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 47,
+      "end": 499,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 500,
+      "end": 692,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_20-28-40",
+   "frames": 647,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 170,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 171,
+      "end": 263,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 264,
+      "end": 292,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 293,
+      "end": 379,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 380,
+      "end": 482,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 483,
+      "end": 646,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 29,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 30,
+      "end": 41,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 42,
+      "end": 499,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 500,
+      "end": 646,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_20-29-55",
+   "frames": 779,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 183,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 184,
+      "end": 322,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 323,
+      "end": 350,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 351,
+      "end": 453,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 454,
+      "end": 543,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 544,
+      "end": 778,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 29,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 30,
+      "end": 42,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 43,
+      "end": 559,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 560,
+      "end": 778,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_20-32-24",
+   "frames": 663,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 168,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 169,
+      "end": 272,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 273,
+      "end": 294,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 295,
+      "end": 397,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 398,
+      "end": 480,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 481,
+      "end": 662,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 27,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 28,
+      "end": 41,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 42,
+      "end": 502,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 503,
+      "end": 662,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_20-32-55",
+   "frames": 686,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 177,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 178,
+      "end": 305,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 306,
+      "end": 333,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 334,
+      "end": 438,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 439,
+      "end": 518,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 519,
+      "end": 685,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 32,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 33,
+      "end": 47,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 48,
+      "end": 530,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 531,
+      "end": 685,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_20-33-27",
+   "frames": 672,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 172,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 173,
+      "end": 266,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 267,
+      "end": 286,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 287,
+      "end": 390,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 391,
+      "end": 457,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 458,
+      "end": 671,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 27,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 28,
+      "end": 41,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 42,
+      "end": 503,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 504,
+      "end": 671,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_21-13-47",
+   "frames": 581,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "validation",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 172,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 173,
+      "end": 286,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 287,
+      "end": 305,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 306,
+      "end": 367,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 368,
+      "end": 438,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 439,
+      "end": 580,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 36,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 37,
+      "end": 46,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 47,
+      "end": 525,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 526,
+      "end": 580,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_21-14-15",
+   "frames": 541,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 142,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 143,
+      "end": 263,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 264,
+      "end": 290,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 291,
+      "end": 368,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 369,
+      "end": 441,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 442,
+      "end": 540,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 7,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 8,
+      "end": 19,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 20,
+      "end": 484,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 485,
+      "end": 540,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_21-14-52",
+   "frames": 722,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 150,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 151,
+      "end": 347,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 348,
+      "end": 375,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 376,
+      "end": 462,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 463,
+      "end": 567,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 568,
+      "end": 721,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 21,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 22,
+      "end": 28,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 29,
+      "end": 646,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 647,
+      "end": 721,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_21-15-27",
+   "frames": 608,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 158,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 159,
+      "end": 299,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 300,
+      "end": 323,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 324,
+      "end": 406,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 407,
+      "end": 488,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 489,
+      "end": 607,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 19,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 20,
+      "end": 39,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 40,
+      "end": 529,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 530,
+      "end": 607,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_21-16-12",
+   "frames": 649,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 165,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 166,
+      "end": 303,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 304,
+      "end": 332,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 333,
+      "end": 426,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 427,
+      "end": 517,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 518,
+      "end": 648,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 15,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 16,
+      "end": 26,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 27,
+      "end": 586,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 587,
+      "end": 648,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_21-16-44",
+   "frames": 625,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 183,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 184,
+      "end": 318,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 319,
+      "end": 346,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 347,
+      "end": 417,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 418,
+      "end": 503,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 504,
+      "end": 624,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 20,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 21,
+      "end": 28,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 29,
+      "end": 557,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 558,
+      "end": 624,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_21-17-52",
+   "frames": 647,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 183,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 184,
+      "end": 308,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 309,
+      "end": 330,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 331,
+      "end": 421,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 422,
+      "end": 495,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 496,
+      "end": 646,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 20,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 21,
+      "end": 29,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 30,
+      "end": 577,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 578,
+      "end": 646,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_21-18-48",
+   "frames": 563,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 167,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 168,
+      "end": 258,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 259,
+      "end": 277,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 278,
+      "end": 358,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 359,
+      "end": 424,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 425,
+      "end": 562,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 31,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 32,
+      "end": 38,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 39,
+      "end": 497,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 498,
+      "end": 562,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_21-19-18",
+   "frames": 603,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 141,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 142,
+      "end": 255,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 256,
+      "end": 277,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 278,
+      "end": 373,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 374,
+      "end": 458,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 459,
+      "end": 602,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 8,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 9,
+      "end": 33,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 34,
+      "end": 535,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 536,
+      "end": 602,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_21-19-46",
+   "frames": 591,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 148,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 149,
+      "end": 270,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 271,
+      "end": 289,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 290,
+      "end": 393,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 394,
+      "end": 463,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 464,
+      "end": 590,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 13,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 14,
+      "end": 30,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 31,
+      "end": 533,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 534,
+      "end": 590,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_21-20-14",
+   "frames": 592,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "validation",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 160,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 161,
+      "end": 283,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 284,
+      "end": 312,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 313,
+      "end": 392,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 393,
+      "end": 473,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 474,
+      "end": 591,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 13,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 14,
+      "end": 27,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 28,
+      "end": 527,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 528,
+      "end": 591,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_21-20-44",
+   "frames": 560,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 165,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 166,
+      "end": 267,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 268,
+      "end": 288,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 289,
+      "end": 359,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 360,
+      "end": 448,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 449,
+      "end": 559,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 21,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 22,
+      "end": 37,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 38,
+      "end": 503,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 504,
+      "end": 559,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_21-21-15",
+   "frames": 609,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 171,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 172,
+      "end": 279,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 280,
+      "end": 307,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 308,
+      "end": 376,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 377,
+      "end": 467,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 468,
+      "end": 608,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 25,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 26,
+      "end": 32,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 33,
+      "end": 544,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 545,
+      "end": 608,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_21-21-46",
+   "frames": 580,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 151,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 152,
+      "end": 245,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 246,
+      "end": 265,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 266,
+      "end": 375,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 376,
+      "end": 448,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 449,
+      "end": 579,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 20,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 21,
+      "end": 32,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 33,
+      "end": 499,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 500,
+      "end": 579,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_21-22-15",
+   "frames": 555,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 145,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 146,
+      "end": 253,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 254,
+      "end": 282,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 283,
+      "end": 374,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 375,
+      "end": 444,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 445,
+      "end": 554,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 7,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 8,
+      "end": 21,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 22,
+      "end": 495,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 496,
+      "end": 554,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_21-23-31",
+   "frames": 655,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 216,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 217,
+      "end": 333,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 334,
+      "end": 355,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 356,
+      "end": 432,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 433,
+      "end": 518,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 519,
+      "end": 654,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 18,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 19,
+      "end": 44,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 45,
+      "end": 589,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 590,
+      "end": 654,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_21-24-10",
+   "frames": 586,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 161,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 162,
+      "end": 248,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 249,
+      "end": 277,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 278,
+      "end": 337,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 338,
+      "end": 435,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 436,
+      "end": 585,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 25,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 26,
+      "end": 37,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 38,
+      "end": 511,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 512,
+      "end": 585,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_21-24-39",
+   "frames": 655,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 177,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 178,
+      "end": 282,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 283,
+      "end": 313,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 314,
+      "end": 388,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 389,
+      "end": 492,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 493,
+      "end": 654,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 21,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 22,
+      "end": 37,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 38,
+      "end": 584,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 585,
+      "end": 654,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_21-25-11",
+   "frames": 648,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 176,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 177,
+      "end": 284,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 285,
+      "end": 312,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 313,
+      "end": 399,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 400,
+      "end": 517,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 518,
+      "end": 647,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 29,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 30,
+      "end": 35,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 36,
+      "end": 586,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 587,
+      "end": 647,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_21-26-19",
+   "frames": 640,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 154,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 155,
+      "end": 272,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 273,
+      "end": 300,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 301,
+      "end": 385,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 386,
+      "end": 485,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 486,
+      "end": 639,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 12,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 13,
+      "end": 29,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 30,
+      "end": 560,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 561,
+      "end": 639,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_21-26-54",
+   "frames": 582,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "validation",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 165,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 166,
+      "end": 266,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 267,
+      "end": 293,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 294,
+      "end": 394,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 395,
+      "end": 467,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 468,
+      "end": 581,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 25,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 26,
+      "end": 32,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 33,
+      "end": 499,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 500,
+      "end": 581,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_21-27-30",
+   "frames": 681,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 201,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 202,
+      "end": 300,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 301,
+      "end": 328,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 329,
+      "end": 436,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 437,
+      "end": 521,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 522,
+      "end": 680,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 40,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 41,
+      "end": 52,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 53,
+      "end": 583,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 584,
+      "end": 680,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_21-28-03",
+   "frames": 597,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 180,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 181,
+      "end": 284,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 285,
+      "end": 311,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 312,
+      "end": 421,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 422,
+      "end": 495,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 496,
+      "end": 596,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 9,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 10,
+      "end": 25,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 26,
+      "end": 519,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 520,
+      "end": 596,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_21-28-33",
+   "frames": 554,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 170,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 171,
+      "end": 265,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 266,
+      "end": 293,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 294,
+      "end": 356,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 357,
+      "end": 447,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 448,
+      "end": 553,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 25,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 26,
+      "end": 43,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 44,
+      "end": 493,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 494,
+      "end": 553,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  },
+  {
+   "name": "2026-11-26_22-31-37",
+   "frames": 1799,
+   "outcome": "success",
+   "reviewed": true,
+   "split": "train",
+   "lanes": {
+    "left": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 162,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 163,
+      "end": 266,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 267,
+      "end": 378,
+      "outcome": "failure",
+      "usage": "exclude"
+     },
+     {
+      "subtask": "recovery",
+      "start": 379,
+      "end": 497,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 498,
+      "end": 600,
+      "outcome": "failure",
+      "usage": "exclude"
+     },
+     {
+      "subtask": "recovery",
+      "start": 601,
+      "end": 707,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 708,
+      "end": 726,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 727,
+      "end": 808,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 809,
+      "end": 876,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 877,
+      "end": 1111,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 1112,
+      "end": 1203,
+      "outcome": "failure",
+      "usage": "exclude"
+     },
+     {
+      "subtask": "recovery",
+      "start": 1204,
+      "end": 1279,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 1280,
+      "end": 1377,
+      "outcome": "failure",
+      "usage": "exclude"
+     },
+     {
+      "subtask": "recovery",
+      "start": 1378,
+      "end": 1472,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "grasp",
+      "start": 1473,
+      "end": 1499,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "observe",
+      "start": 1500,
+      "end": 1561,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "place",
+      "start": 1562,
+      "end": 1629,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 1630,
+      "end": 1798,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ],
+    "right": [
+     {
+      "subtask": "idle",
+      "start": 0,
+      "end": 16,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "approach",
+      "start": 17,
+      "end": 38,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "hold_branch",
+      "start": 39,
+      "end": 1723,
+      "outcome": "success",
+      "usage": "keep"
+     },
+     {
+      "subtask": "reset",
+      "start": 1724,
+      "end": 1798,
+      "outcome": "success",
+      "usage": "keep"
+     }
+    ]
+   }
+  }
+ ]
+}

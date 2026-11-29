@@ -7,6 +7,20 @@
   const $ = (selector) => document.querySelector(selector);
 
   const STATUS_LABEL = { success: "成功", stopped: "手动停止", failed: "失败" };
+  const PHASE_COLOR = {
+    approach: "#5ccfc4", hold_branch: "#b39bff", grasp: "#8ab4ff", observe: "#f3b85a",
+    place: "#b5e86b", recovery: "#ff8f6b", reset: "#8d9bb3", idle: "rgba(131, 243, 170, 0.22)", failure: "#e2475b",
+  };
+  const phaseGradient = (segments) => {
+    let at = 0;
+    const stops = segments.map((seg) => {
+      const color = PHASE_COLOR[seg.subtask] || PHASE_COLOR.idle;
+      const stop = `${color} ${(at * 100).toFixed(2)}% ${((at + seg.frac) * 100).toFixed(2)}%`;
+      at += seg.frac;
+      return stop;
+    });
+    return `linear-gradient(to top, ${stops.join(", ")})`;
+  };
 
   const formatTime = (iso, withDate = false) => {
     const date = new Date(iso);
@@ -60,7 +74,7 @@
       { label: "原始数据", en: "RAW MCAP", value: totals.size_gb, decimals: 1, unit: "GB",
         note: `${totals.cameras} 路相机 · 30 fps` },
       { label: "标注审核", en: "REVIEWED", value: reviewedPct, decimals: 0, unit: "%",
-        note: `${totals.reviewed} / ${totals.recordings} 条`, ring: reviewedPct },
+        note: `${totals.reviewed} / ${totals.recordings} 条 · 可训练 ${totals.trainable} 条`, ring: reviewedPct },
     ];
 
     const grid = $("[data-kpis]");
@@ -137,19 +151,24 @@
 
     ribbon.replaceChildren(
       ...episodes.map((ep, index) => {
-        const bar = element("button", `ribbon-bar${ep.outcome === "failure" ? " is-failure" : ""}${ep.verified ? "" : " is-broken"}`);
+        const broken = !ep.verified || ep.imported === false;
+        const bar = element("button", `ribbon-bar${ep.outcome === "failure" ? " is-failure" : ""}${broken ? " is-broken" : ""}`);
+        if (ep.segments && ep.segments.length) bar.style.background = phaseGradient(ep.segments);
         bar.type = "button";
         bar.style.left = `${position(times[index])}%`;
         bar.style.height = `${28 + 72 * (ep.duration_s / maxDuration)}%`;
         bar.style.setProperty("--delay", `${index * 12}ms`);
         bar.setAttribute("aria-label", `${ep.name}，时长 ${ep.duration_s.toFixed(1)} 秒`);
         const show = () => {
-          const status = ep.outcome ? (ep.outcome === "success" ? "成功" : "失败") : "待标注";
+          const status = ep.imported === false ? "关节数据断档，未导入" : ep.outcome ? (ep.outcome === "success" ? "成功" : "失败（不进入训练）") : "待标注";
+          const labels = Object.fromEntries(stats.subtasks.map((task) => [task.id, task.label]));
+          const phases = (ep.segments || []).map((seg) => labels[seg.subtask]).filter((label, i, all) => label && label !== all[i - 1]);
           const cams = Object.values(ep.camera_hz || {}).map((hz) => Math.round(hz)).join(" / ");
           tooltip.replaceChildren(
             element("strong", "", formatTime(ep.recorded_at, true)),
             element("span", "", `时长 ${ep.duration_s.toFixed(1)} 秒 · ${ep.size_mb} MB`),
             element("span", "", `三路相机 ${cams} Hz`),
+            ...(phases.length ? [element("span", "", `左臂：${phases.join(" → ")}`)] : []),
             element("em", "", ep.verified ? status : "文件校验未通过"),
           );
           tooltip.hidden = false;
@@ -177,16 +196,20 @@
       `${formatTime(episodes[0].recorded_at, true)} – ${formatTime(episodes.at(-1).recorded_at)} · ${episodes.length} 条`;
 
     const legend = $("[data-legend]");
-    const pending = element("li", "legend-pending", "待标注");
+    const swatch = (label, color, title) => {
+      const item = element("li", "", label);
+      item.style.setProperty("--swatch", color);
+      if (title) item.title = title;
+      return item;
+    };
     legend.replaceChildren(
-      pending,
-      ...stats.subtasks.map((task) => {
-        const item = element("li", `legend-${task.id}`, task.label);
-        item.title = "完成标注后按子任务分段着色";
-        return item;
-      }),
-      element("li", "legend-failure", "失败位置"),
+      ...stats.subtasks.map((task) => swatch(task.label, PHASE_COLOR[task.id] || PHASE_COLOR.idle, "左臂（采摘臂）该阶段在录像中的时长占比")),
+      swatch("空闲", PHASE_COLOR.idle),
+      swatch("失败 · 排除", PHASE_COLOR.failure, "空抓或未完成，不进入训练"),
     );
+    if (stats.annotation && stats.annotation.method) {
+      $("[data-ribbon-range]").textContent += ` · 柱内颜色为左臂各阶段占比`;
+    }
   };
 
   const renderRuns = (stats) => {
@@ -214,6 +237,27 @@
 
   const renderEval = (stats) => {
     const box = $("[data-eval]");
+    if (stats.evaluation.length) {
+      const best = Math.min(...stats.evaluation.map((row) => row.arm_deg));
+      const list = element("ul", "eval-list");
+      list.append(...stats.evaluation.map((row) => {
+        const item = element("li", row.arm_deg === best ? "is-best" : "");
+        item.append(
+          element("strong", "", row.checkpoint),
+          element("span", "", `手臂误差 ${row.arm_deg.toFixed(2)}°`),
+          element("span", "", `首帧 ${row.first_step_deg.toFixed(2)}°`),
+          element("span", "", `夹爪 ${row.gripper_pct}%`),
+        );
+        return item;
+      }));
+      const note = stats.evaluation_note || {};
+      box.replaceChildren(
+        element("p", "eval-caption", note.source || "离线验证"),
+        list,
+        element("p", "eval-pending", note.real_robot || "真机成功率尚未测试。"),
+      );
+      return;
+    }
     if (!stats.evaluation.length) {
       const empty = element("div", "eval-empty");
       empty.append(

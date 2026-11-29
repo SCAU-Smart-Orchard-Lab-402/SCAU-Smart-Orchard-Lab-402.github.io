@@ -1,16 +1,81 @@
 {
-  "source": "TRON2 具身数据平台 · 模型训练列表 (手工摘录, 2026-11-28)",
-  "note": "历史训练任务, 使用的是实验室早期荔枝数据集, 不是标注任务 #333 的数据.",
-  "runs": [
-    {"label": "lychee_80_lerobot3", "model": "pi05", "status": "success", "minutes": 38.3, "steps": 2000, "gpus": 4, "batch_size": 32, "resumed": true, "loss_tail": 0.0064},
-    {"label": "失败任务重新训练", "model": "pi05", "status": "success", "minutes": 56.0},
-    {"label": "lychee_slot2_lerobot3", "model": "pi05", "status": "stopped", "minutes": 2.1},
-    {"label": "lychee_lerobot3_train", "model": "pi05", "status": "success", "minutes": 38.3},
-    {"label": "关联导出 #1827", "model": "pi05", "status": "stopped", "minutes": 156.9},
-    {"label": "关联导出 #1820", "model": "act", "status": "success", "minutes": 856.7},
-    {"label": "关联导出 #1820", "model": "pi05", "status": "success", "minutes": 110.9},
-    {"label": "关联导出 #1820", "model": "pi05", "status": "failed", "minutes": 1.2},
-    {"label": "关联导出 #1820", "model": "pi05", "status": "failed", "minutes": 3.0},
-    {"label": "关联导出 #1816", "model": "pi05", "status": "success", "minutes": 49.6}
-  ]
+ "source": "TRON2 具身数据平台 · 模型训练列表 (手工摘录, 2026-11-29)",
+ "note": "第一条使用标注任务 #333 的数据（自动双臂标注 + 人工抽查）；其余为实验室早期荔枝数据集的历史训练。",
+ "runs": [
+  {
+   "label": "#333 双臂标注 · 全量微调",
+   "model": "pi05",
+   "status": "success",
+   "minutes": 352.1,
+   "steps": 20000,
+   "gpus": 4,
+   "batch_size": 32,
+   "loss_tail": 0.001
+  },
+  {
+   "label": "lychee_80_lerobot3",
+   "model": "pi05",
+   "status": "success",
+   "minutes": 38.3,
+   "steps": 2000,
+   "gpus": 4,
+   "batch_size": 32,
+   "resumed": true,
+   "loss_tail": 0.0064
+  },
+  {
+   "label": "失败任务重新训练",
+   "model": "pi05",
+   "status": "success",
+   "minutes": 56.0
+  },
+  {
+   "label": "lychee_slot2_lerobot3",
+   "model": "pi05",
+   "status": "stopped",
+   "minutes": 2.1
+  },
+  {
+   "label": "lychee_lerobot3_train",
+   "model": "pi05",
+   "status": "success",
+   "minutes": 38.3
+  },
+  {
+   "label": "关联导出 #1827",
+   "model": "pi05",
+   "status": "stopped",
+   "minutes": 156.9
+  },
+  {
+   "label": "关联导出 #1820",
+   "model": "act",
+   "status": "success",
+   "minutes": 856.7
+  },
+  {
+   "label": "关联导出 #1820",
+   "model": "pi05",
+   "status": "success",
+   "minutes": 110.9
+  },
+  {
+   "label": "关联导出 #1820",
+   "model": "pi05",
+   "status": "failed",
+   "minutes": 1.2
+  },
+  {
+   "label": "关联导出 #1820",
+   "model": "pi05",
+   "status": "failed",
+   "minutes": 3.0
+  },
+  {
+   "label": "关联导出 #1816",
+   "model": "pi05",
+   "status": "success",
+   "minutes": 49.6
+  }
+ ]
 }

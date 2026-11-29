@@ -2142,3 +2142,49 @@ svg {
     gap: 6px;
   }
 }
+
+.eval-caption {
+  margin: 0 0 14px;
+  color: rgba(238, 255, 244, 0.55);
+  font-size: 12px;
+}
+
+.eval-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.eval-list li {
+  display: grid;
+  grid-template-columns: 1.1fr repeat(3, auto);
+  gap: 14px;
+  align-items: baseline;
+  padding: 12px 14px;
+  border: 1px solid rgba(131, 243, 170, 0.1);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(238, 255, 244, 0.7);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.eval-list li strong {
+  color: var(--white);
+  font-size: 14px;
+}
+
+.eval-list li.is-best {
+  border-color: rgba(131, 243, 170, 0.45);
+  background: rgba(87, 223, 139, 0.08);
+}
+
+.eval-pending {
+  margin: 16px 0 0;
+  padding: 10px 12px;
+  border-left: 2px solid var(--amber);
+  color: rgba(243, 184, 90, 0.9);
+  font-size: 12px;
+}

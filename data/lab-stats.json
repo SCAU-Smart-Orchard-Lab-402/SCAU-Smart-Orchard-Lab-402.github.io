@@ -1,6 +1,6 @@
 {
  "schema": "lab402-stats-v1",
- "generated_at": "2026-11-29T00:44:20+08:00",
+ "generated_at": "2026-11-29T21:48:48+08:00",
  "task": {
   "name": "荔枝采摘 · 标注任务 #333",
   "robot": "TRON2",
@@ -9,8 +9,8 @@
  "totals": {
   "recordings": 96,
   "verified": 96,
-  "reviewed": 0,
-  "trainable": 0,
+  "reviewed": 94,
+  "trainable": 93,
   "duration_s": 2119.9,
   "size_gb": 30.5,
   "duration_min_s": 15.0,
@@ -32,21 +32,21 @@
   },
   {
    "key": "reviewed",
-   "label": "人工标注审核",
+   "label": "标注审核",
    "en": "REVIEWED",
-   "value": 0
+   "value": 94
   },
   {
    "key": "trainable",
-   "label": "可训练片段",
+   "label": "可训练录像",
    "en": "TRAINABLE",
-   "value": 0
+   "value": 93
   },
   {
    "key": "trained",
    "label": "策略训练",
    "en": "TRAINED",
-   "value": 0
+   "value": 84
   },
   {
    "key": "deployed",
@@ -61,16 +61,16 @@
    "label": "接近"
   },
   {
+   "id": "hold_branch",
+   "label": "扶枝"
+  },
+  {
    "id": "grasp",
    "label": "抓取"
   },
   {
-   "id": "detach",
-   "label": "摘取"
-  },
-  {
-   "id": "transfer",
-   "label": "搬运"
+   "id": "observe",
+   "label": "观察"
   },
   {
    "id": "place",
@@ -79,8 +79,20 @@
   {
    "id": "recovery",
    "label": "调整恢复"
+  },
+  {
+   "id": "reset",
+   "label": "复位"
   }
  ],
+ "annotation": {
+  "imported": 94,
+  "splits": {
+   "train": 85,
+   "validation": 9
+  },
+  "method": "规则自动标注（夹爪与关节曲线）+ 三路画面人工抽查，经用户授权批量确认"
+ },
  "episodes": [
   {
    "name": "2026-11-26_16-46-40",
@@ -93,8 +105,36 @@
     "right_wrist": 29.79
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2339
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1881
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0443
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1223
+    },
+    {
+     "subtask": "place",
+     "frac": 0.0994
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.3119
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_16-47-14",
@@ -107,8 +147,36 @@
     "right_wrist": 30.11
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2258
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1413
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0445
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1275
+    },
+    {
+     "subtask": "place",
+     "frac": 0.106
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.3548
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_16-47-51",
@@ -121,8 +189,36 @@
     "right_wrist": 29.98
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2347
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1388
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0479
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1124
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1355
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.3306
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_16-48-27",
@@ -135,8 +231,36 @@
     "right_wrist": 30.03
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2209
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.0949
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0271
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.0949
+    },
+    {
+     "subtask": "place",
+     "frac": 0.0881
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.4743
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_16-49-55",
@@ -149,8 +273,36 @@
     "right_wrist": 29.87
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.3791
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.131
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0356
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.0662
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1158
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2723
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_16-50-40",
@@ -163,8 +315,36 @@
     "right_wrist": 30.19
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2689
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1652
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0492
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.123
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1353
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2583
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_16-51-23",
@@ -177,8 +357,36 @@
     "right_wrist": 30.01
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2398
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1787
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0251
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1661
+    },
+    {
+     "subtask": "place",
+     "frac": 0.116
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2743
+    }
+   ],
+   "imported": true,
+   "split": "validation",
+   "trainable": true
   },
   {
    "name": "2026-11-26_16-52-11",
@@ -191,8 +399,44 @@
     "right_wrist": 30.07
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2462
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.0045
+    },
+    {
+     "subtask": "failure",
+     "frac": 0.1066
+    },
+    {
+     "subtask": "recovery",
+     "frac": 0.1486
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0435
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1456
+    },
+    {
+     "subtask": "place",
+     "frac": 0.0916
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2132
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_16-52-49",
@@ -205,8 +449,36 @@
     "right_wrist": 30.03
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2563
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1457
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0335
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1742
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1374
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2529
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_16-53-25",
@@ -219,8 +491,36 @@
     "right_wrist": 30.0
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2225
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.183
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0395
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.0937
+    },
+    {
+     "subtask": "place",
+     "frac": 0.164
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2972
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_16-54-00",
@@ -233,8 +533,36 @@
     "right_wrist": 29.93
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.3062
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1431
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.029
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1069
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1649
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.25
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_16-54-34",
@@ -247,8 +575,36 @@
     "right_wrist": 29.73
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2745
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1731
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0472
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1154
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1276
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2622
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_16-55-03",
@@ -261,8 +617,36 @@
     "right_wrist": 29.86
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2618
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1396
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0471
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1536
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1326
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2653
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_16-55-34",
@@ -275,8 +659,36 @@
     "right_wrist": 30.06
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2809
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1496
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.029
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1573
+    },
+    {
+     "subtask": "place",
+     "frac": 0.0992
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.284
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_16-56-06",
@@ -289,8 +701,36 @@
     "right_wrist": 29.99
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2496
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1629
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.035
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1202
+    },
+    {
+     "subtask": "place",
+     "frac": 0.0944
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.3379
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_16-56-47",
@@ -303,8 +743,36 @@
     "right_wrist": 30.16
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.281
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1289
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0463
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1471
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1207
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.276
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_16-57-23",
@@ -317,8 +785,36 @@
     "right_wrist": 29.89
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2785
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.14
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0426
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1903
+    },
+    {
+     "subtask": "place",
+     "frac": 0.0654
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2831
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_16-58-24",
@@ -331,8 +827,36 @@
     "right_wrist": 29.95
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2377
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1014
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0391
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.2754
+    },
+    {
+     "subtask": "place",
+     "frac": 0.0841
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2623
+    }
+   ],
+   "imported": true,
+   "split": "validation",
+   "trainable": true
   },
   {
    "name": "2026-11-26_16-59-05",
@@ -345,8 +869,36 @@
     "right_wrist": 30.18
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.3148
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1818
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0404
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.0859
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1734
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2037
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_16-59-38",
@@ -360,7 +912,8 @@
    },
    "verified": true,
    "outcome": null,
-   "segments": []
+   "segments": [],
+   "imported": false
   },
   {
    "name": "2026-11-26_17-00-57",
@@ -373,8 +926,36 @@
     "right_wrist": 29.98
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2795
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1616
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0404
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.189
+    },
+    {
+     "subtask": "place",
+     "frac": 0.0921
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2375
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_17-02-15",
@@ -387,8 +968,36 @@
     "right_wrist": 30.1
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2472
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1643
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0303
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1691
+    },
+    {
+     "subtask": "place",
+     "frac": 0.0925
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2967
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_17-03-38",
@@ -401,8 +1010,36 @@
     "right_wrist": 29.98
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2927
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1551
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0488
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.101
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1446
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2578
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_17-04-26",
@@ -415,8 +1052,36 @@
     "right_wrist": 29.81
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2555
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1563
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0471
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.195
+    },
+    {
+     "subtask": "place",
+     "frac": 0.0924
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2538
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_17-12-28",
@@ -429,8 +1094,36 @@
     "right_wrist": 30.03
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.3733
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1724
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.042
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1169
+    },
+    {
+     "subtask": "place",
+     "frac": 0.093
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2024
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_17-13-35",
@@ -443,8 +1136,36 @@
     "right_wrist": 29.94
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.3992
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1888
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0368
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.0735
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1179
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.1838
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_17-14-53",
@@ -457,8 +1178,36 @@
     "right_wrist": 30.02
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.3105
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.165
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0327
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1471
+    },
+    {
+     "subtask": "place",
+     "frac": 0.0833
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2614
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_17-15-37",
@@ -471,8 +1220,36 @@
     "right_wrist": 30.1
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2959
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1811
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0297
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1149
+    },
+    {
+     "subtask": "place",
+     "frac": 0.0703
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.3081
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_17-16-21",
@@ -485,8 +1262,16 @@
     "right_wrist": 30.03
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "failure",
+   "segments": [
+    {
+     "subtask": "failure",
+     "frac": 1.0
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": false
   },
   {
    "name": "2026-11-26_17-16-54",
@@ -499,8 +1284,36 @@
     "right_wrist": 29.99
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2351
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1473
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0362
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.0762
+    },
+    {
+     "subtask": "place",
+     "frac": 0.0866
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.4186
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_19-40-41",
@@ -513,8 +1326,36 @@
     "right_wrist": 29.97
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2781
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1729
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0499
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1248
+    },
+    {
+     "subtask": "place",
+     "frac": 0.098
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2763
+    }
+   ],
+   "imported": true,
+   "split": "validation",
+   "trainable": true
   },
   {
    "name": "2026-11-26_19-41-22",
@@ -527,8 +1368,36 @@
     "right_wrist": 29.82
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2583
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1513
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0535
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1328
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1162
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2878
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_19-41-58",
@@ -541,8 +1410,36 @@
     "right_wrist": 29.79
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2535
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1684
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0496
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1277
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1064
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2943
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_19-43-01",
@@ -555,8 +1452,36 @@
     "right_wrist": 29.65
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2031
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1318
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0326
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.2419
+    },
+    {
+     "subtask": "place",
+     "frac": 0.0961
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2946
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_19-43-35",
@@ -569,8 +1494,36 @@
     "right_wrist": 29.48
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2457
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1352
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0533
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.101
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1543
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.3105
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_19-44-06",
@@ -584,7 +1537,8 @@
    },
    "verified": true,
    "outcome": null,
-   "segments": []
+   "segments": [],
+   "imported": false
   },
   {
    "name": "2026-11-26_19-44-39",
@@ -597,8 +1551,36 @@
     "right_wrist": 30.1
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2358
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.195
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0496
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.0887
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1259
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.305
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_19-45-13",
@@ -611,8 +1593,36 @@
     "right_wrist": 30.01
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2102
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.2135
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0476
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1264
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1412
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2611
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_19-45-54",
@@ -625,8 +1635,36 @@
     "right_wrist": 29.87
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2003
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.2347
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0438
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1393
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1393
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2426
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_19-54-28",
@@ -639,8 +1677,36 @@
     "right_wrist": 29.79
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2099
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1574
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0309
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.196
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1188
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.287
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_19-55-49",
@@ -653,8 +1719,36 @@
     "right_wrist": 30.13
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2105
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.2542
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0367
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1412
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1201
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2373
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_19-56-26",
@@ -667,8 +1761,36 @@
     "right_wrist": 29.94
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.266
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.173
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0392
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1526
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1076
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2616
+    }
+   ],
+   "imported": true,
+   "split": "validation",
+   "trainable": true
   },
   {
    "name": "2026-11-26_19-57-01",
@@ -681,8 +1803,36 @@
     "right_wrist": 29.92
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2712
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1552
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0423
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1834
+    },
+    {
+     "subtask": "place",
+     "frac": 0.0893
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2586
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_19-57-41",
@@ -695,8 +1845,36 @@
     "right_wrist": 29.88
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2674
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1607
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0433
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1592
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1144
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.255
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_20-01-56",
@@ -709,8 +1887,36 @@
     "right_wrist": 29.95
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.3115
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1454
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0304
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1262
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1134
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2732
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_20-03-08",
@@ -723,8 +1929,36 @@
     "right_wrist": 29.9
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2621
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1929
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0322
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1463
+    },
+    {
+     "subtask": "place",
+     "frac": 0.0563
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.3103
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_20-04-31",
@@ -737,8 +1971,36 @@
     "right_wrist": 29.97
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2331
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1953
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0441
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1323
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1276
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2677
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_20-14-00",
@@ -751,8 +2013,36 @@
     "right_wrist": 29.9
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2199
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1724
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0431
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1768
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1085
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2793
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_20-14-36",
@@ -765,8 +2055,36 @@
     "right_wrist": 29.89
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2107
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.2591
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0389
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1597
+    },
+    {
+     "subtask": "place",
+     "frac": 0.102
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2295
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_20-16-55",
@@ -779,8 +2097,36 @@
     "right_wrist": 29.96
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2007
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1859
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0248
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1797
+    },
+    {
+     "subtask": "place",
+     "frac": 0.0991
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.3098
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_20-17-34",
@@ -793,8 +2139,36 @@
     "right_wrist": 29.82
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2056
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.2099
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0282
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1676
+    },
+    {
+     "subtask": "place",
+     "frac": 0.0944
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2944
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_20-18-06",
@@ -807,8 +2181,36 @@
     "right_wrist": 29.9
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.205
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1858
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0413
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1785
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1372
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2522
+    }
+   ],
+   "imported": true,
+   "split": "validation",
+   "trainable": true
   },
   {
    "name": "2026-11-26_20-18-41",
@@ -821,8 +2223,36 @@
     "right_wrist": 29.8
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.1985
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1883
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0423
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1518
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1474
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2715
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_20-19-15",
@@ -835,8 +2265,36 @@
     "right_wrist": 29.65
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.212
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1508
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0394
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.2473
+    },
+    {
+     "subtask": "place",
+     "frac": 0.0965
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2541
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_20-19-58",
@@ -849,8 +2307,36 @@
     "right_wrist": 29.94
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.1878
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1455
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0357
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.2646
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1151
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2513
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_20-21-21",
@@ -863,8 +2349,36 @@
     "right_wrist": 29.88
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2393
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1966
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0354
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.2161
+    },
+    {
+     "subtask": "place",
+     "frac": 0.0952
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2173
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_20-21-59",
@@ -877,8 +2391,36 @@
     "right_wrist": 30.07
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2286
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.182
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0436
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1158
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1248
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.3053
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_20-22-31",
@@ -891,8 +2433,36 @@
     "right_wrist": 29.72
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2528
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1944
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0389
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1708
+    },
+    {
+     "subtask": "place",
+     "frac": 0.0972
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2458
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_20-23-04",
@@ -905,8 +2475,36 @@
     "right_wrist": 29.62
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2329
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1767
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0397
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1836
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1137
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2534
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_20-23-36",
@@ -919,8 +2517,36 @@
     "right_wrist": 29.86
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2433
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1582
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0299
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1701
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1254
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2731
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_20-24-06",
@@ -933,8 +2559,36 @@
     "right_wrist": 29.79
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2227
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1928
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0433
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.0987
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1629
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2795
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_20-24-40",
@@ -947,8 +2601,36 @@
     "right_wrist": 30.02
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2396
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1923
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0287
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1593
+    },
+    {
+     "subtask": "place",
+     "frac": 0.0775
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.3027
+    }
+   ],
+   "imported": true,
+   "split": "validation",
+   "trainable": true
   },
   {
    "name": "2026-11-26_20-25-56",
@@ -961,8 +2643,36 @@
     "right_wrist": 29.61
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2618
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1774
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0401
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.133
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1345
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2532
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_20-26-30",
@@ -975,8 +2685,36 @@
     "right_wrist": 29.96
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2179
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1474
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0327
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1272
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1474
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.3275
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_20-27-04",
@@ -989,8 +2727,36 @@
     "right_wrist": 29.89
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2633
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1657
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0414
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1331
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1169
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2796
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_20-28-08",
@@ -1003,8 +2769,36 @@
     "right_wrist": 29.91
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2525
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.127
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.039
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1356
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1385
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.3074
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_20-28-40",
@@ -1017,8 +2811,36 @@
     "right_wrist": 29.84
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2643
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1437
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0448
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1345
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1592
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2535
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_20-29-55",
@@ -1031,8 +2853,36 @@
     "right_wrist": 29.96
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2362
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1784
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0359
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1322
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1155
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.3017
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_20-32-24",
@@ -1045,8 +2895,36 @@
     "right_wrist": 29.88
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2549
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1569
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0332
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1554
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1252
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2745
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_20-32-55",
@@ -1059,8 +2937,36 @@
     "right_wrist": 29.91
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2595
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1866
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0408
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1531
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1166
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2434
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_20-33-27",
@@ -1073,8 +2979,36 @@
     "right_wrist": 30.04
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2574
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1399
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0298
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1548
+    },
+    {
+     "subtask": "place",
+     "frac": 0.0997
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.3185
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_21-13-47",
@@ -1087,8 +3021,36 @@
     "right_wrist": 29.98
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2978
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1962
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0327
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1067
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1222
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2444
+    }
+   ],
+   "imported": true,
+   "split": "validation",
+   "trainable": true
   },
   {
    "name": "2026-11-26_21-14-15",
@@ -1101,8 +3063,36 @@
     "right_wrist": 29.99
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2643
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.2237
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0499
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1442
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1349
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.183
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_21-14-52",
@@ -1115,8 +3105,36 @@
     "right_wrist": 29.95
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2091
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.2729
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0388
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1205
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1454
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2133
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_21-15-27",
@@ -1129,8 +3147,36 @@
     "right_wrist": 29.89
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2615
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.2319
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0395
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1365
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1349
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.1957
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_21-16-12",
@@ -1143,8 +3189,36 @@
     "right_wrist": 30.02
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2558
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.2126
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0447
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1448
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1402
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2018
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_21-16-44",
@@ -1157,8 +3231,36 @@
     "right_wrist": 29.58
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2944
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.216
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0448
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1136
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1376
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.1936
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_21-17-52",
@@ -1171,8 +3273,36 @@
     "right_wrist": 29.95
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2844
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1932
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.034
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1406
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1144
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2334
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_21-18-48",
@@ -1185,8 +3315,36 @@
     "right_wrist": 29.86
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2984
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1616
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0337
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1439
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1172
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2451
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_21-19-18",
@@ -1199,8 +3357,36 @@
     "right_wrist": 29.63
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2355
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1891
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0365
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1592
+    },
+    {
+     "subtask": "place",
+     "frac": 0.141
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2388
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_21-19-46",
@@ -1213,8 +3399,36 @@
     "right_wrist": 30.09
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2521
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.2064
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0321
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.176
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1184
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2149
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_21-20-14",
@@ -1227,8 +3441,36 @@
     "right_wrist": 29.82
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.272
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.2078
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.049
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1351
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1368
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.1993
+    }
+   ],
+   "imported": true,
+   "split": "validation",
+   "trainable": true
   },
   {
    "name": "2026-11-26_21-20-44",
@@ -1241,8 +3483,36 @@
     "right_wrist": 29.95
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2964
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1821
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0375
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1268
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1589
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.1982
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_21-21-15",
@@ -1255,8 +3525,36 @@
     "right_wrist": 29.95
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2824
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1773
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.046
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1133
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1494
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2315
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_21-21-46",
@@ -1269,8 +3567,36 @@
     "right_wrist": 29.99
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2621
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1621
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0345
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1897
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1259
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2259
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_21-22-15",
@@ -1283,8 +3609,36 @@
     "right_wrist": 29.89
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2631
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1946
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0523
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1658
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1261
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.1982
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_21-23-31",
@@ -1297,8 +3651,36 @@
     "right_wrist": 29.95
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.3313
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1786
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0336
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1176
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1313
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2076
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_21-24-10",
@@ -1311,8 +3693,36 @@
     "right_wrist": 29.88
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2765
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1485
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0495
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1024
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1672
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.256
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_21-24-39",
@@ -1325,8 +3735,36 @@
     "right_wrist": 30.01
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2718
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1603
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0473
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1145
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1588
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2473
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_21-25-11",
@@ -1339,8 +3777,36 @@
     "right_wrist": 30.02
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2731
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1667
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0432
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1343
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1821
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2006
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_21-26-19",
@@ -1353,8 +3819,36 @@
     "right_wrist": 29.78
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2422
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1844
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0437
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1328
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1562
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2406
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_21-26-54",
@@ -1367,8 +3861,36 @@
     "right_wrist": 30.07
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2852
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1735
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0464
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1735
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1254
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.1959
+    }
+   ],
+   "imported": true,
+   "split": "validation",
+   "trainable": true
   },
   {
    "name": "2026-11-26_21-27-30",
@@ -1381,8 +3903,36 @@
     "right_wrist": 29.96
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.2966
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1454
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0411
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1586
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1248
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.2335
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_21-28-03",
@@ -1395,8 +3945,36 @@
     "right_wrist": 30.18
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.3032
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1742
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0452
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1843
+    },
+    {
+     "subtask": "place",
+     "frac": 0.124
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.1692
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_21-28-33",
@@ -1409,8 +3987,36 @@
     "right_wrist": 30.05
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.3087
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1715
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0505
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.1137
+    },
+    {
+     "subtask": "place",
+     "frac": 0.1643
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.1913
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   },
   {
    "name": "2026-11-26_22-31-37",
@@ -1423,8 +4029,84 @@
     "right_wrist": 30.01
    },
    "verified": true,
-   "outcome": null,
-   "segments": []
+   "outcome": "success",
+   "segments": [
+    {
+     "subtask": "idle",
+     "frac": 0.0906
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.0578
+    },
+    {
+     "subtask": "failure",
+     "frac": 0.0623
+    },
+    {
+     "subtask": "recovery",
+     "frac": 0.0661
+    },
+    {
+     "subtask": "failure",
+     "frac": 0.0573
+    },
+    {
+     "subtask": "recovery",
+     "frac": 0.0595
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.0106
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.0456
+    },
+    {
+     "subtask": "place",
+     "frac": 0.0378
+    },
+    {
+     "subtask": "approach",
+     "frac": 0.1306
+    },
+    {
+     "subtask": "failure",
+     "frac": 0.0511
+    },
+    {
+     "subtask": "recovery",
+     "frac": 0.0422
+    },
+    {
+     "subtask": "failure",
+     "frac": 0.0545
+    },
+    {
+     "subtask": "recovery",
+     "frac": 0.0528
+    },
+    {
+     "subtask": "grasp",
+     "frac": 0.015
+    },
+    {
+     "subtask": "observe",
+     "frac": 0.0345
+    },
+    {
+     "subtask": "place",
+     "frac": 0.0378
+    },
+    {
+     "subtask": "reset",
+     "frac": 0.0939
+    }
+   ],
+   "imported": true,
+   "split": "train",
+   "trainable": true
   }
  ],
  "timeline": [
@@ -1460,14 +4142,24 @@
   }
  ],
  "training": {
-  "note": "历史训练任务, 使用的是实验室早期荔枝数据集, 不是标注任务 #333 的数据.",
+  "note": "第一条使用标注任务 #333 的数据（自动双臂标注 + 人工抽查）；其余为实验室早期荔枝数据集的历史训练。",
   "summary": {
-   "total": 10,
-   "success": 6,
+   "total": 11,
+   "success": 7,
    "stopped": 2,
    "failed": 2
   },
   "runs": [
+   {
+    "label": "#333 双臂标注 · 全量微调",
+    "model": "pi05",
+    "status": "success",
+    "minutes": 352.1,
+    "steps": 20000,
+    "gpus": 4,
+    "batch_size": 32,
+    "loss_tail": 0.001
+   },
    {
     "label": "lychee_80_lerobot3",
     "model": "pi05",
@@ -1535,5 +4227,34 @@
    }
   ]
  },
- "evaluation": []
+ "evaluation": [
+  {
+   "checkpoint": "第 5,000 步",
+   "step": 5000,
+   "arm_deg": 2.02,
+   "first_step_deg": 0.88,
+   "gripper_pct": 1.7,
+   "latency_ms": 113
+  },
+  {
+   "checkpoint": "第 10,000 步",
+   "step": 10000,
+   "arm_deg": 1.94,
+   "first_step_deg": 0.81,
+   "gripper_pct": 1.5,
+   "latency_ms": 113
+  },
+  {
+   "checkpoint": "第 15,000 步",
+   "step": 15000,
+   "arm_deg": 1.94,
+   "first_step_deg": 0.75,
+   "gripper_pct": 1.4,
+   "latency_ms": 113
+  }
+ ],
+ "evaluation_note": {
+  "source": "离线验证：9 条未参与训练的录像，每条 3 个时刻，预测 50 帧动作与示范对比",
+  "real_robot": "真机成功率尚未测试：已完成控制链路联调，采摘场景布置后开始评测。"
+ }
 }
