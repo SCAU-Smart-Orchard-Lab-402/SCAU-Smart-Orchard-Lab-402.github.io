@@ -1,13 +1,14 @@
-# SCAU Smart Orchard Lab 402
+# SCAU Smart Orchard Lab 402 · Open Embodied Platform
 
 实验室公开网站：<https://scau-smart-orchard-lab-402.github.io/>
 
 ## 页面内容
 
-- 智慧果园 VLA 项目介绍
-- TRON2 荔枝采摘实验视频
-- 遥操作、数据、训练、部署与评测技术路线
-- 实验室研究方向与代码仓库入口
+- 硬件无关的开放具身智能平台定位
+- Robot Adapter、LeRobot、训练镜像与策略运行时架构
+- 可二次开发的数据采集、训练和部署工作流
+- TRON2 荔枝采摘旗舰案例与公开数据快照
+- π0.5 当前能力，以及仿真、更多 VLA 和强化学习路线图
 
 ## 本地预览
 
@@ -25,7 +26,11 @@ python3 -m http.server 8000
 .
 ├── index.html
 ├── styles.css
+├── platform.css
 ├── script.js
+├── dashboard.js
+├── data/
+│   └── lab-stats.json
 └── assets/
     ├── favicon.svg
     ├── tron2-lychee-demo-1.5x.mp4

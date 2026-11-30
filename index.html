@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="SCAU Smart Orchard Lab 402：面向智慧果园的视觉-语言-动作机器人研究与开放平台。">
-  <meta name="theme-color" content="#050d0a">
-  <meta property="og:title" content="SCAU Smart Orchard Lab 402">
-  <meta property="og:description" content="从遥操作数据到具身策略，构建面向真实果园的 VLA 机器人平台。">
+  <meta name="description" content="SCAU Smart Orchard Lab 402 开放具身智能平台：以硬件无关接口连接机器人、LeRobot 数据、OpenPI、π0.5 训练推理，并面向仿真与强化学习持续扩展。">
+  <meta name="theme-color" content="#090a09">
+  <meta property="og:title" content="Lab 402 · Open Embodied Intelligence Platform">
+  <meta property="og:description" content="让任何机械臂，接入具身智能。从数据采集、训练镜像到策略部署的一体化开放平台。">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/tron2-lychee-poster.jpg">
-  <title>SCAU Smart Orchard Lab 402 · Orchard VLA</title>
+  <title>Lab 402 · 开放具身智能平台</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="platform.css">
   <script src="script.js" defer></script>
   <script src="dashboard.js" defer></script>
 </head>
@@ -27,366 +28,243 @@
             <path class="brand-vein" d="M23.4 38.3c.8-9.2-.8-17-6.2-23.1m6.8 21.7c3-7 6.9-11.6 12.2-14.7"/>
           </svg>
         </span>
-        <span>
-          <strong>SCAU · LAB 402</strong>
-          <small>SMART ORCHARD ROBOTICS</small>
-        </span>
+        <span><strong>SCAU · LAB 402</strong><small>OPEN EMBODIED PLATFORM</small></span>
       </a>
-
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-button>
-        <span></span><span></span><span></span>
-        <span class="sr-only">打开导航</span>
+        <span></span><span></span><span></span><span class="sr-only">打开导航</span>
       </button>
-
       <nav id="site-nav" class="site-nav" aria-label="主导航" data-nav>
-        <a href="#demo">采摘 Demo</a>
-        <a href="#overview">项目概览</a>
-        <a href="#pipeline">技术路线</a>
-        <a href="#data">数据看板</a>
-        <a href="#research">研究方向</a>
-        <a href="#open-source">开放平台</a>
+        <a href="#platform">平台</a>
+        <a href="#architecture">架构</a>
+        <a href="#workflow">工作流</a>
+        <a href="#flagship">旗舰案例</a>
+        <a href="#data">数据实证</a>
+        <a href="#roadmap">路线图</a>
         <a class="nav-cta" href="https://github.com/SCAU-Smart-Orchard-Lab-402" target="_blank" rel="noreferrer">GitHub</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section id="top" class="hero">
-      <div class="hero-aurora" aria-hidden="true"></div>
-      <div class="container hero-copy">
-        <span class="hero-chip reveal"><span class="pulse-dot"></span>Orchard VLA · Lab 402</span>
-        <h1 class="reveal">
-          <span>让机器人理解果园，</span>
-          <span class="gradient-text">也理解动作。</span>
-        </h1>
-        <p class="hero-lead reveal">
-          从遥操作示范、标注清洗、π0.5 微调到真机部署评测，<br class="wide-only">
-          一条面向真实果园的视觉—语言—动作技术栈。
-        </p>
-        <div class="hero-actions reveal">
-          <a class="button button-primary" href="#demo">观看采摘 Demo</a>
-          <a class="link-arrow" href="https://github.com/SCAU-Smart-Orchard-Lab-402/VLA" target="_blank" rel="noreferrer">访问 VLA 仓库<span aria-hidden="true">›</span></a>
+    <section id="top" class="platform-hero">
+      <div class="hero-orbit" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <span class="hero-eyebrow reveal">OPEN EMBODIED INTELLIGENCE INFRASTRUCTURE</span>
+          <h1 class="hero-title reveal"><span>让任何机械臂，</span><span>接入<em>具身智能。</em></span></h1>
+          <p class="hero-lead reveal">
+            不绑定机器人品牌，也不锁定训练流程。提供 URDF、状态反馈、控制与视觉接口，
+            即可通过开放适配层连接 LeRobot、OpenPI 与 π0.5。
+          </p>
+          <div class="hero-actions reveal">
+            <a class="button button-primary" href="#platform">了解接入方式</a>
+            <a class="button button-outline" href="https://github.com/SCAU-Smart-Orchard-Lab-402/VLA" target="_blank" rel="noreferrer">查看开源工程</a>
+          </div>
+          <ul class="hero-contract reveal" aria-label="当前平台能力">
+            <li><small>HARDWARE</small><strong>Robot-agnostic</strong></li>
+            <li><small>POLICY</small><strong>π0.5 · More next</strong></li>
+            <li><small>DATA</small><strong>LeRobot compatible</strong></li>
+            <li><small>RUNTIME</small><strong>Docker · WebSocket</strong></li>
+          </ul>
         </div>
-        <ul class="hero-specs reveal" aria-label="平台配置">
-          <li><span>Robot</span>TRON2 双臂</li>
-          <li><span>Policy</span>π0.5</li>
-          <li><span>Data</span>LeRobot</li>
-          <li><span>Vision</span>三路相机</li>
-        </ul>
+
+        <aside class="integration-console reveal" aria-label="机器人适配配置示意">
+          <div class="console-topline">
+            <span>LAB 402 / ADAPTER CONSOLE</span>
+            <span class="console-status">INTERFACE READY</span>
+          </div>
+          <div class="integration-visual">
+            <pre class="adapter-config"><code><b>robot</b>:
+  urdf: your_arm.urdf
+  state: /joint_states
+  control: ServoP
+  cameras: [head, wrist]
+
+<b>policy</b>:
+  model: pi0.5
+  data: lerobot
+  runtime: websocket</code></pre>
+          </div>
+          <div class="console-footline" aria-hidden="true">
+            <span>URDF / DOF</span><span>STATE / CONTROL</span><span>VISION / SAFETY</span>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <section id="demo" class="stage-section" aria-labelledby="demo-heading" data-stage>
+    <section id="platform" class="platform-manifesto">
       <div class="container">
-        <div class="stage" data-stage-frame>
-          <div class="stage-grid" aria-hidden="true"></div>
-          <div class="stage-glow" aria-hidden="true"></div>
+        <span class="section-index reveal">01 · THE PLATFORM</span>
+        <p class="statement" data-statement>
+          不是再造一台只能搭配指定硬件的机器人，而是建立一套可接入、可替换、可复现的开放具身智能基础设施。
+        </p>
+        <div class="manifesto-note reveal">
+          <p><strong>硬件只是入口。</strong>机器人本体、相机、动作空间与控制器通过 Adapter Contract 解耦，平台不要求购买某一品牌机械臂。</p>
+          <p><strong>工程链路才是平台。</strong>从采集、标注、LeRobot 数据到训练镜像、策略服务和闭环评测，每一层都允许替换与二次开发。</p>
+        </div>
+      </div>
+    </section>
 
-          <figure class="stage-device">
-            <video
-              autoplay
-              muted
-              loop
-              playsinline
-              preload="metadata"
-              poster="assets/tron2-lychee-poster.jpg"
-              data-demo-video
-              aria-label="TRON2荔枝采摘实验视频（1.5倍速）">
-              <source src="assets/tron2-lychee-demo-1.5x.mp4" type="video/mp4">
-              您的浏览器不支持视频播放。
+    <section class="interface-section" aria-labelledby="interface-heading">
+      <div class="container">
+        <div class="editorial-heading">
+          <div class="reveal">
+            <span class="editorial-kicker">NO VENDOR LOCK-IN</span>
+            <h2 id="interface-heading">带上你的机器人。<br>其余交给开放接口。</h2>
+          </div>
+          <p class="reveal">
+            真正的接入不止需要一份 URDF。平台将机器人模型、状态反馈、控制指令、视觉输入与安全边界组织为清晰契约，
+            让不同本体共用同一套数据与策略基础设施。
+          </p>
+        </div>
+
+        <div class="contract-grid">
+          <ol class="contract-list">
+            <li class="reveal"><span>01</span><div><h3>描述机器人</h3><p>URDF、自由度、关节名称与坐标系。</p></div></li>
+            <li class="reveal"><span>02</span><div><h3>连接状态与控制</h3><p>读取 state，定义关节、末端或速度动作语义。</p></div></li>
+            <li class="reveal"><span>03</span><div><h3>注册视觉与安全</h3><p>相机槽位、时间同步、限位、超时与急停。</p></div></li>
+            <li class="reveal"><span>04</span><div><h3>选择策略与镜像</h3><p>当前支持 π0.5，模型与训练镜像持续扩展。</p></div></li>
+          </ol>
+          <div class="adapter-blueprint reveal">
+            <div class="blueprint-caption"><span>ADAPTER CONTRACT / FORWARD PATH</span><span>RESEARCH PREVIEW</span></div>
+            <div class="blueprint-flow">
+              <article class="blueprint-node"><small>YOUR HARDWARE</small><strong>Robot</strong><ul><li>URDF / DOF</li><li>State feedback</li><li>Control API</li></ul></article>
+              <article class="blueprint-node"><small>OPEN INTERFACE</small><strong>Adapter</strong><ul><li>Observation map</li><li>Action semantics</li><li>Safety gates</li></ul></article>
+              <article class="blueprint-node"><small>SHARED STACK</small><strong>Intelligence</strong><ul><li>LeRobot data</li><li>π0.5 policy</li><li>Runtime service</li></ul></article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="stack-section" aria-labelledby="architecture-heading">
+      <div class="container">
+        <div class="stack-heading">
+          <div class="reveal"><span class="section-index">02 · OPEN STACK</span><h2 id="architecture-heading">一套生态，<br>每一层都可替换。</h2></div>
+          <p class="reveal">
+            我们在 OpenPI 与 LeRobot 之上继续开源自己的工程层：机器人适配、采集与质检、数据读取、Docker 训练镜像、
+            推理服务和评测协议。上游保持开放，下游不再固定。
+          </p>
+        </div>
+        <div class="stack-rail">
+          <article class="stack-layer reveal"><span>06</span><h3>Application</h3><p>果园采摘、实验室操作与新的行业任务。</p><small>EXTENSIBLE</small></article>
+          <article class="stack-layer reveal"><span>05</span><h3>Evaluation & Safety</h3><p>离线回放、闭环指标、动作限位与实验记录。</p><small>OPEN METRICS</small></article>
+          <article class="stack-layer reveal"><span>04</span><h3>Policy Runtime</h3><p>GPU策略服务、WebSocket、动作块调度与本体映射。</p><small>π0.5 NOW</small></article>
+          <article class="stack-layer reveal"><span>03</span><h3>Training Images</h3><p>可替换Docker镜像、配置、数据读取器与训练入口。</p><small>CUSTOM RECIPE</small></article>
+          <article class="stack-layer reveal"><span>02</span><h3>Data Studio</h3><p>多模态采集、标注、质检、LeRobot导出与版本追踪。</p><small class="building">BUILDING</small></article>
+          <article class="stack-layer reveal"><span>01</span><h3>Robot Adapter</h3><p>URDF、状态、视觉、控制与安全接口解耦。</p><small>NO LOCK-IN</small></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="custom-section" aria-labelledby="custom-heading">
+      <div class="container">
+        <div class="editorial-heading">
+          <div class="reveal"><span class="editorial-kicker">BUILT FOR SECONDARY DEVELOPMENT</span><h2 id="custom-heading">不是固定流程。<br>是你的研究工作台。</h2></div>
+          <p class="reveal">数据怎么采、字段怎么定义、镜像怎么构建、模型怎么读取，都不应由平台替研究者做死。我们提供稳定契约，也保留实验自由。</p>
+        </div>
+        <div class="custom-grid">
+          <article class="custom-card reveal" data-spotlight><span>01 · COLLECTION</span><h3>定制你的采集方式</h3><p>扩展相机、力觉、控制器和任务标注，按真实实验需求定义数据，而不是迁就固定表单。</p><code>collector.register(sensor, schema)</code></article>
+          <article class="custom-card reveal" data-spotlight><span>02 · DATA</span><h3>让LeRobot读取你的世界</h3><p>通过Adapter与数据镜像统一schema、动作语义和归一化，保持训练可复现。</p><code>dataset → transform → action chunk</code></article>
+          <article class="custom-card reveal" data-spotlight><span>03 · TRAINING</span><h3>带上自己的训练镜像</h3><p>复用官方OpenPI，也可以加入新的模型、loss、数据混合与强化学习流程。</p><code>docker image + recipe + checkpoint</code></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="workflow-section" aria-labelledby="workflow-heading">
+      <div class="container">
+        <div class="stack-heading">
+          <div class="reveal"><span class="section-index">03 · ONE WORKFLOW</span><h2 id="workflow-heading">从一台机械臂，<br>到一条学习闭环。</h2></div>
+          <p class="reveal">同一套接口贯穿接入、采集、训练、部署和迭代。每个阶段都留下数据、配置、镜像与评测证据，让实验能够复现。</p>
+        </div>
+        <ol class="workflow-grid">
+          <li class="workflow-step reveal"><span>01</span><small>DEFINE</small><h3>定义本体</h3><p>导入URDF、自由度、坐标系与动作空间。</p></li>
+          <li class="workflow-step reveal"><span>02</span><small>CONNECT</small><h3>接入接口</h3><p>连接状态、控制、视觉、时间戳与安全门。</p></li>
+          <li class="workflow-step reveal"><span>03</span><small>COLLECT</small><h3>采集数据</h3><p>遥操作、同步记录、标注、质检与LeRobot导出。</p></li>
+          <li class="workflow-step reveal"><span>04</span><small>TRAIN</small><h3>选择镜像</h3><p>使用π0.5基线，或加载自定义训练代码和数据Adapter。</p></li>
+          <li class="workflow-step reveal"><span>05</span><small>DEPLOY</small><h3>策略部署</h3><p>远程推理、动作块执行、限位和短前缀重规划。</p></li>
+          <li class="workflow-step reveal"><span>06</span><small>IMPROVE</small><h3>持续改进</h3><p>记录失败、恢复和纠正，为仿真与强化学习建立闭环。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="flagship" class="flagship-section" data-stage aria-labelledby="flagship-heading">
+      <div class="container">
+        <div class="flagship-heading">
+          <div class="reveal"><span class="editorial-kicker">04 · FLAGSHIP PROOF</span><h2 id="flagship-heading">TRON2荔枝采摘。<br>平台的第一个证明。</h2></div>
+          <p class="reveal">枝叶遮挡、目标细小、双臂协同与真实控制约束，让荔枝采摘成为验证整条工程链的高难度案例。它是旗舰样板，不是平台边界。</p>
+        </div>
+        <div class="flagship-display">
+          <figure class="flagship-video reveal">
+            <video autoplay muted loop playsinline preload="metadata" poster="assets/tron2-lychee-poster.jpg" data-demo-video aria-label="TRON2荔枝采摘实验视频（1.5倍速）">
+              <source src="assets/tron2-lychee-demo-1.5x.mp4" type="video/mp4">您的浏览器不支持视频播放。
             </video>
             <button class="video-toggle" type="button" data-video-toggle aria-label="暂停视频">
               <svg class="icon-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4h3v12H6zM11 4h3v12h-3z"/></svg>
               <svg class="icon-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z"/></svg>
             </button>
-            <figcaption><span class="live-dot"></span>LAB DEMO · 1.5×</figcaption>
+            <figcaption>FIELD PROOF · 1.5×</figcaption>
           </figure>
-
-          <ul class="stage-specs">
-            <li class="spec spec-a">
-              <span class="spec-index">01</span>
-              <small>PERCEPTION</small>
-              <strong>三视角视觉</strong>
-              <p>头部相机与左右腕部相机同步观测。</p>
-            </li>
-            <li class="spec spec-b">
-              <span class="spec-index">02</span>
-              <small>INSTRUCTION</small>
-              <strong>语言任务</strong>
-              <p>一句自然语言指令描述整段采摘目标。</p>
-            </li>
-            <li class="spec spec-c">
-              <span class="spec-index">03</span>
-              <small>CONTROL</small>
-              <strong>动作块</strong>
-              <p>π0.5 每次输出一段 18 维关节与夹爪动作。</p>
-            </li>
-            <li class="spec spec-d">
-              <span class="spec-index">04</span>
-              <small>EMBODIMENT</small>
-              <strong>TRON2 执行</strong>
-              <p>运行时完成映射、平滑与安全限位。</p>
-            </li>
-          </ul>
-        </div>
-
-        <div class="stage-copy">
-          <div class="reveal">
-            <span class="section-index light">01 · ROBOT DEMO</span>
-            <h2 id="demo-heading">TRON2 荔枝采摘实验</h2>
+          <div class="flagship-proof reveal">
+            <span class="proof-label">PLATFORM CASE 001</span>
+            <h3>一套链路，跨过数据、模型与真机之间的缝隙。</h3>
+            <p>从遥操作示范、三路视觉同步、LeRobot数据、π0.5训练到策略服务和TRON2运行时，这个案例验证了平台真正需要解决的工程问题。</p>
+            <div class="proof-specs">
+              <div><small>EMBODIMENT</small><strong>TRON2 双臂</strong></div>
+              <div><small>VISION</small><strong>头部 + 双腕</strong></div>
+              <div><small>DATA</small><strong>LeRobot · 任务#333</strong></div>
+              <div><small>POLICY</small><strong>π0.5 · OpenPI</strong></div>
+            </div>
+            <p class="proof-disclaimer">视频用于展示实验任务与硬件过程，不单独代表自主策略成功率或完整基准结果。</p>
           </div>
-          <p class="reveal">
-            在实验室模拟果园中，TRON2 在枝叶遮挡和密集果实之间完成接近、夹取、移动与收集。
-            它是后续数据采集、失败分析和 VLA 策略部署的任务基础。
-          </p>
-        </div>
-
-        <ul class="stage-notes">
-          <li class="reveal"><strong>真实任务场景</strong><span>枝叶遮挡、果实密集、目标细小</span></li>
-          <li class="reveal"><strong>双臂机器人平台</strong><span>头部与腕部视觉联合观测</span></li>
-          <li class="reveal"><strong>面向闭环验证</strong><span>持续记录成功、空抓与重试过程</span></li>
-        </ul>
-        <p class="stage-disclaimer">此视频用于展示实验任务与硬件过程，不单独代表自主策略成功率或完整基准结果。</p>
-      </div>
-    </section>
-
-    <section id="overview" class="section overview-section">
-      <div class="container">
-        <span class="section-index reveal">02 · OVERVIEW</span>
-        <p class="statement" data-statement>
-          我们以荔枝采摘为首个真实任务，把机器人、数据平台和基础模型连接成一条可复现、可评测、可继续开发的工程链路。目标不是展示单一算法，而是一套能迁移到其他果实、其他机器人和其他策略模型的实验室底座。
-        </p>
-
-        <div class="bento">
-          <article class="bento-card reveal" data-spotlight>
-            <span class="bento-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-            </span>
-            <h3>Data First</h3>
-            <p>同步记录多路视觉、机器人状态和专家动作，以统一数据规范连接采集、标注、清洗和训练。</p>
-            <span class="bento-tag">多模态数据闭环</span>
-          </article>
-          <article class="bento-card reveal" data-spotlight>
-            <span class="bento-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg>
-            </span>
-            <h3>Policy Ready</h3>
-            <p>以 π0.5 为首个策略基线，明确模型输入、动作语义、归一化统计和 TRON2 执行边界。</p>
-            <span class="bento-tag">可替换策略接口</span>
-          </article>
-          <article class="bento-card reveal" data-spotlight>
-            <span class="bento-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
-            </span>
-            <h3>Robot Safe</h3>
-            <p>将仿真、离线推理、动作安全门和真机小幅验证分级，避免把模型输出直接连接到硬件。</p>
-            <span class="bento-tag">分级部署评测</span>
-          </article>
         </div>
       </div>
-    </section>
-
-    <section id="pipeline" class="section pipeline-section">
-      <div class="container centered-heading reveal">
-        <span class="section-index">03 · PIPELINE</span>
-        <h2>一条可复现的 VLA 实验链路</h2>
-        <p>将供应商工具、开放数据格式和实验室规范组合成可检查、可替换的模块。</p>
-      </div>
-
-      <ol class="container pipeline" data-pipeline>
-        <li class="pipeline-step reveal" data-spotlight>
-          <span class="step-number">01</span>
-          <small>TELEOPERATION</small>
-          <h3>遥操作示范</h3>
-          <p>由操作者完成安全、连贯的荔枝采摘示范，定义任务边界和成功标准。</p>
-          <strong>PICO · TRON2</strong>
-        </li>
-        <li class="pipeline-step reveal" data-spotlight>
-          <span class="step-number">02</span>
-          <small>RECORDING</small>
-          <h3>同步数据采集</h3>
-          <p>同步记录头部、双腕相机、关节状态、夹爪状态和机器人动作。</p>
-          <strong>MCAP · 3 Views</strong>
-        </li>
-        <li class="pipeline-step reveal" data-spotlight>
-          <span class="step-number">03</span>
-          <small>DATA QA</small>
-          <h3>标注与清洗</h3>
-          <p>检查掉帧和时序，区分成功、空抓、滑落与重试，形成可靠训练样本。</p>
-          <strong>Annotation · QA</strong>
-        </li>
-        <li class="pipeline-step reveal" data-spotlight>
-          <span class="step-number">04</span>
-          <small>TRAINING</small>
-          <h3>π0.5 微调</h3>
-          <p>导出 LeRobot 数据，计算归一化统计，并使用任务配置完成策略微调。</p>
-          <strong>LeRobot · OpenPI</strong>
-        </li>
-        <li class="pipeline-step reveal" data-spotlight>
-          <span class="step-number">05</span>
-          <small>DEPLOYMENT</small>
-          <h3>策略部署</h3>
-          <p>GPU 策略服务生成动作块，TRON2 运行时完成观测、映射和平滑执行。</p>
-          <strong>Policy Server · Runtime</strong>
-        </li>
-        <li class="pipeline-step reveal" data-spotlight>
-          <span class="step-number">06</span>
-          <small>EVALUATION</small>
-          <h3>闭环评测</h3>
-          <p>以任务成功、空抓、滑落和恢复为核心指标，保存全过程实验证据。</p>
-          <strong>Metrics · Recovery</strong>
-        </li>
-      </ol>
     </section>
 
     <section id="data" class="section data-section" aria-labelledby="data-heading">
       <div class="container split-heading reveal">
-        <div>
-          <span class="section-index">04 · DATA</span>
-          <h2 id="data-heading">每一条示范，<br>都在长成可训练的数据。</h2>
-        </div>
-        <div class="section-intro">
-          <p>
-            看板读取实验室数据平台生成的公开快照，追踪一批TRON2荔枝采摘示范从采集、校验、标注到训练评测的进度。
-          </p>
-          <p class="data-meta" data-stat-meta>正在读取数据快照…</p>
-        </div>
+        <div><span class="section-index">05 · OPEN EVIDENCE</span><h2 id="data-heading">不只展示结果。<br>也公开过程证据。</h2></div>
+        <div class="section-intro"><p>看板读取实验室平台生成的公开快照，记录旗舰数据集从采集、校验、标注到训练与评测的真实进度。</p><p class="data-meta" data-stat-meta>正在读取数据快照…</p></div>
       </div>
-
       <div class="container data-console reveal" data-dashboard>
-        <div class="console-bar">
-          <span class="console-live"><span class="live-dot"></span>DATA SNAPSHOT</span>
-          <span data-stat-task>—</span>
-          <span data-stat-updated>—</span>
-        </div>
-
+        <div class="console-bar"><span class="console-live"><span class="live-dot"></span>FLAGSHIP DATA SNAPSHOT</span><span data-stat-task>—</span><span data-stat-updated>—</span></div>
         <div class="kpi-grid" data-kpis aria-live="polite"></div>
-
+        <div class="console-block"><div class="block-head"><span>DATA FLOW</span><strong>数据流向</strong><em data-flow-frontier></em></div><ol class="flow" data-flow></ol></div>
         <div class="console-block">
-          <div class="block-head">
-            <span>DATA FLOW</span>
-            <strong>数据流向</strong>
-            <em data-flow-frontier></em>
-          </div>
-          <ol class="flow" data-flow></ol>
-        </div>
-
-        <div class="console-block">
-          <div class="block-head">
-            <span>COLLECTION TIMELINE</span>
-            <strong>采集时间轴</strong>
-            <em data-ribbon-range></em>
-          </div>
-          <div class="ribbon-wrap">
-            <div class="ribbon" data-ribbon role="img" aria-label="示范录像按录制时间排列，柱高表示时长"></div>
-            <div class="ribbon-axis" data-ribbon-axis aria-hidden="true"></div>
-            <div class="ribbon-tooltip" data-ribbon-tooltip hidden></div>
-          </div>
+          <div class="block-head"><span>COLLECTION TIMELINE</span><strong>采集时间轴</strong><em data-ribbon-range></em></div>
+          <div class="ribbon-wrap"><div class="ribbon" data-ribbon role="img" aria-label="示范录像按录制时间排列，柱高表示时长"></div><div class="ribbon-axis" data-ribbon-axis aria-hidden="true"></div><div class="ribbon-tooltip" data-ribbon-tooltip hidden></div></div>
           <ul class="subtask-legend" data-legend></ul>
         </div>
-
         <div class="console-split">
-          <div class="console-block">
-            <div class="block-head">
-              <span>TRAINING RUNS</span>
-              <strong>平台训练记录</strong>
-              <em data-runs-summary></em>
-            </div>
-            <ul class="run-list" data-runs></ul>
-            <p class="block-note" data-runs-note></p>
-          </div>
-          <div class="console-block">
-            <div class="block-head">
-              <span>EVALUATION</span>
-              <strong>真机评测</strong>
-            </div>
-            <div data-eval></div>
-          </div>
+          <div class="console-block"><div class="block-head"><span>TRAINING RUNS</span><strong>平台训练记录</strong><em data-runs-summary></em></div><ul class="run-list" data-runs></ul><p class="block-note" data-runs-note></p></div>
+          <div class="console-block"><div class="block-head"><span>EVALUATION</span><strong>真机评测</strong></div><div data-eval></div></div>
         </div>
-
         <p class="console-foot" data-stat-foot></p>
       </div>
     </section>
 
-    <section id="research" class="section research-section">
-      <div class="container research-layout">
-        <div class="research-heading reveal">
-          <span class="section-index light">05 · RESEARCH</span>
-          <h2>研究方向</h2>
-          <p>围绕真实果园中的感知不确定性、动作执行和任务反馈，建设可持续迭代的具身智能研究平台。</p>
+    <section id="roadmap" class="roadmap-section" aria-labelledby="roadmap-heading">
+      <div class="container">
+        <div class="roadmap-heading">
+          <div class="reveal"><span class="section-index">06 · ROADMAP</span><h2 id="roadmap-heading">从可用工具，<br>走向自我改进系统。</h2></div>
+          <p class="reveal">我们明确区分已经可验证的能力与仍在建设的路线。当前以π0.5和数据闭环为基线，下一步把仿真、更多VLA和强化学习纳入同一平台。</p>
         </div>
-
-        <div class="research-list">
-          <article class="research-item reveal">
-            <span>01</span>
-            <div>
-              <h3>Data-centric VLA</h3>
-              <p>多模态采集、时序标注、异常检测、数据清洗与失败数据利用。</p>
-            </div>
-            <small>数据驱动VLA</small>
-          </article>
-          <article class="research-item reveal">
-            <span>02</span>
-            <div>
-              <h3>Orchard Perception</h3>
-              <p>枝叶遮挡下的果实、果梗、采摘点和运动状态理解。</p>
-            </div>
-            <small>果园环境感知</small>
-          </article>
-          <article class="research-item reveal">
-            <span>03</span>
-            <div>
-              <h3>Embodied Policy</h3>
-              <p>视觉语言动作模型微调、动作块执行、长时序任务和失败恢复。</p>
-            </div>
-            <small>具身策略学习</small>
-          </article>
-          <article class="research-item reveal">
-            <span>04</span>
-            <div>
-              <h3>Safe Deployment</h3>
-              <p>机器人接口解耦、仿真验证、动作联锁和可复现真机评测。</p>
-            </div>
-            <small>安全部署体系</small>
-          </article>
+        <div class="roadmap-grid">
+          <article class="roadmap-card current reveal"><span>AVAILABLE NOW</span><h3>Open VLA Baseline</h3><ul><li>LeRobot数据链</li><li>π0.5训练与推理</li><li>Docker训练镜像</li><li>TRON2旗舰Adapter</li></ul></article>
+          <article class="roadmap-card reveal"><span>IN DEVELOPMENT</span><h3>Universal Platform</h3><ul><li>通用Robot Adapter SDK</li><li>可扩展采集与标注</li><li>仿真任务和域随机化</li><li>统一实验与评测管理</li></ul></article>
+          <article class="roadmap-card reveal"><span>NEXT FRONTIER</span><h3>Learning Loop</h3><ul><li>更多VLA模型</li><li>自主Rollout与人工纠正</li><li>Value / Advantage学习</li><li>VLA + RL + Simulation</li></ul></article>
         </div>
       </div>
     </section>
 
-    <section id="open-source" class="section open-section">
-      <div class="container open-panel reveal">
-        <div class="open-copy">
-          <span class="section-index">06 · OPEN PLATFORM</span>
-          <h2>从一个项目，<br>走向实验室开放平台。</h2>
-          <p>
-            我们正在建立统一的代码、数据和实验管理框架。VLA、SLAM 与 Learning 方向将通过独立仓库协作，
-            由稳定基线、接口文档和评测记录共同支撑新成员复现与二次开发。
-          </p>
-          <div class="repo-actions">
-            <a class="button button-dark" href="https://github.com/SCAU-Smart-Orchard-Lab-402" target="_blank" rel="noreferrer">浏览实验室 GitHub</a>
-            <a class="link-arrow dark" href="https://github.com/SCAU-Smart-Orchard-Lab-402/VLA" target="_blank" rel="noreferrer">VLA Repository<span aria-hidden="true">›</span></a>
-          </div>
-        </div>
-
-        <div class="stack-card" aria-label="开放平台分层">
-          <div class="stack-row">
-            <span>APPLICATION</span>
-            <strong>Lychee Picking · Orchard Tasks</strong>
-          </div>
-          <div class="stack-row">
-            <span>POLICY</span>
-            <strong>π0.5 · VLA · Recovery</strong>
-          </div>
-          <div class="stack-row">
-            <span>DATA</span>
-            <strong>LeRobot · Annotation · Data QA</strong>
-          </div>
-          <div class="stack-row">
-            <span>ROBOT</span>
-            <strong>TRON2 · Cameras · Grippers</strong>
-          </div>
-          <div class="stack-foundation">
-            SCAU SMART ORCHARD LAB 402
+    <section id="open-source" class="open-section">
+      <div class="container open-call">
+        <div class="reveal"><span class="editorial-kicker">OPEN BY DESIGN</span><h2>接入一台机器人。<br>共同扩展整个生态。</h2></div>
+        <div class="reveal">
+          <p>平台从真实研究需求出发，并持续公开Adapter、数据工具、训练镜像、推理代码与评测记录。当前支持π0.5，后续模型和强化学习模块将沿相同开放契约加入。</p>
+          <div class="open-actions">
+            <a class="button button-primary" href="https://github.com/SCAU-Smart-Orchard-Lab-402" target="_blank" rel="noreferrer">浏览实验室GitHub</a>
+            <a class="button button-outline" href="https://github.com/SCAU-Smart-Orchard-Lab-402/VLA" target="_blank" rel="noreferrer">打开VLA仓库</a>
           </div>
         </div>
       </div>
@@ -397,29 +275,15 @@
     <div class="container footer-grid">
       <div>
         <a class="brand footer-brand" href="#top">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 48 48"><path d="M24 39C15.5 34.5 10.7 27.5 11.5 16.7c7.7-.8 13.8 1.5 17.8 7 3-3.8 6.2-5.8 10.1-6.3-.8 10-6 17.1-15.4 21.6Z"/><path class="brand-vein" d="M23.4 38.3c.8-9.2-.8-17-6.2-23.1m6.8 21.7c3-7 6.9-11.6 12.2-14.7"/></svg>
-          </span>
-          <span><strong>SCAU · LAB 402</strong><small>SMART ORCHARD ROBOTICS</small></span>
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 39C15.5 34.5 10.7 27.5 11.5 16.7c7.7-.8 13.8 1.5 17.8 7 3-3.8 6.2-5.8 10.1-6.3-.8 10-6 17.1-15.4 21.6Z"/><path class="brand-vein" d="M23.4 38.3c.8-9.2-.8-17-6.2-23.1m6.8 21.7c3-7 6.9-11.6 12.2-14.7"/></svg></span>
+          <span><strong>SCAU · LAB 402</strong><small>OPEN EMBODIED PLATFORM</small></span>
         </a>
-        <p>面向智慧果园的机器人感知、决策与具身智能研究。</p>
+        <p class="footer-positioning">面向真实机器人研究的硬件无关数据、训练、推理与持续学习基础设施。</p>
       </div>
-      <div class="footer-links">
-        <a href="#demo">采摘 Demo</a>
-        <a href="#overview">项目概览</a>
-        <a href="#pipeline">技术路线</a>
-        <a href="#data">数据看板</a>
-        <a href="#research">研究方向</a>
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/SCAU-Smart-Orchard-Lab-402" target="_blank" rel="noreferrer">GitHub Organization ↗</a>
-        <a href="https://github.com/SCAU-Smart-Orchard-Lab-402/VLA" target="_blank" rel="noreferrer">VLA Repository ↗</a>
-      </div>
+      <div class="footer-links"><a href="#platform">平台定位</a><a href="#architecture">开放架构</a><a href="#workflow">接入流程</a><a href="#flagship">旗舰案例</a></div>
+      <div class="footer-links"><a href="#data">数据实证</a><a href="#roadmap">路线图</a><a href="https://github.com/SCAU-Smart-Orchard-Lab-402" target="_blank" rel="noreferrer">GitHub Organization ↗</a><a href="https://github.com/SCAU-Smart-Orchard-Lab-402/VLA" target="_blank" rel="noreferrer">VLA Repository ↗</a></div>
     </div>
-    <div class="container footer-bottom">
-      <span>© <span data-year>2026</span> SCAU Smart Orchard Lab 402</span>
-      <span>Research website · Work in progress</span>
-    </div>
+    <div class="container footer-bottom"><span>© <span data-year>2026</span> SCAU Smart Orchard Lab 402</span><span>Research platform · Work in progress</span></div>
   </footer>
 </body>
 </html>
