@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>SCAU-具身智能数据采集平台</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#workspace"><span class="brand-icon" aria-hidden="true">荔</span><span>SCAU-具身智能数据采集平台<small>具身数据工作台 · 水果类型：荔枝</small></span></a>
+    <div class="header-actions"><span class="fruit-badge">荔枝</span><button type="button" disabled title="云端训练暂未开放">云端训练 · 暂未开放</button></div>
+  </header>
+  <nav class="steps" aria-label="操作步骤"><span>01 创建训练任务</span><span>02 导入 MCAP</span><b>03 有效 / 成功 / 失败标注</b><span>04 数据清理</span><span>05 导出 LeRobot</span></nav>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="录像列表">
+      <label for="project-select">当前训练任务</label><select id="project-select"><option value="">请选择任务</option></select>
+      <div class="button-group"><button id="create-project" class="primary" type="button">＋ 创建任务</button><button id="refresh-projects" type="button" class="text-button">刷新任务</button></div>
+      <p class="hint">训练任务是数据组织任务，不启动 GPU 训练。</p>
+      <div class="section-heading list-heading"><h2>当前任务录像 <span id="recording-count" class="badge">0</span></h2><button id="refresh-recordings" type="button" class="text-button">刷新</button></div>
+      <button id="open-import" class="secondary" type="button" disabled>＋ 导入 MCAP 到任务</button>
+      <button id="open-bind" type="button" disabled>从已注册录像中勾选加入</button>
+      <p class="hint">点击查看，勾选参与清理 / 导出。不会自动绑定录像。</p>
+      <label class="check-label"><input id="select-all" type="checkbox">全选录像</label>
+      <div id="recording-list" class="recording-list"><p class="empty">正在读取录像…</p></div>
+      <div class="export-dock"><span id="selection-count">已选 0 条录像</span><button id="open-clean" type="button" class="secondary">04 数据清理 / 查看报告</button><p id="clean-status" class="hint">尚无清理报告</p><button id="open-export" type="button" class="primary">05 导出 LeRobot</button><p id="export-gate" class="hint">完整归档或审核训练导出。</p><button id="show-export-task" type="button" class="text-button" hidden>查看导出任务</button></div>
+      <details class="service-details"><summary id="health-status">连接服务中…</summary><p id="storage-path" class="path-text"></p></details>
+    </aside>
+    <main id="workspace" class="workspace">
+      <section id="project-overview" class="project-overview" aria-labelledby="project-heading"><div class="section-heading"><div><span class="eyebrow">LYCHEE DATA WORKSPACE</span><h2 id="project-heading">创建训练任务，开始整理荔枝采摘数据</h2></div><button id="edit-project" type="button" disabled>编辑任务与子任务</button></div><p id="project-prompt" class="project-prompt">先定义总任务指令，再导入录像并进行人工标注。</p><div id="project-subtasks" class="subtask-chips"></div><p class="hint">子任务模板不是实际标签，不要求每条录像包含全部模板。任务标注独立存储，不复制、不修改旧 v0.2 标签。</p></section>
+      <div id="notice" class="notice info" role="status" aria-live="polite">请选择或创建训练任务；不会自动建立真实标签。</div>
+      <div class="work-layout">
+        <section class="viewer" aria-label="三路同步视频">
+          <div class="section-heading" id="viewer-heading"><div><span id="recording-profile" class="eyebrow">录像审阅</span><h1 id="recording-title">选择一段录像</h1><p id="recording-meta" class="hint">三视角同步播放 · 帧号从 0 开始</p></div><span id="frame-badge" class="badge">帧 —</span></div>
+          <p id="task-text" class="task-text">全任务文本将在这里显示。</p>
+          <div id="preview-progress" class="job-progress" hidden><progress id="preview-bar" max="100" value="0"></progress><p id="preview-message" role="status" aria-live="polite"></p></div>
+          <div id="camera-grid" class="camera-grid"></div>
+          <div class="video-status-row"><p id="frame-status" class="hint" role="status" aria-live="polite">选择录像后准备流畅预览。</p><button id="retry-preview" type="button" class="text-button" disabled>重试视频预览</button><button id="jpeg-fallback" type="button" class="text-button" disabled>单帧图像备用</button></div>
+          <fieldset id="transport-fields" class="transport" disabled>
+            <div class="transport-row"><div class="button-group"><button id="prev-button" type="button" aria-label="上一帧">←</button><button id="play-button" type="button" class="primary" aria-pressed="false">播放</button><button id="next-button" type="button" aria-label="下一帧">→</button><label class="sr-only" for="playback-rate">播放速度</label><select id="playback-rate"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div><span id="time-label" class="time-label">00:00.000 / 00:00.000</span></div>
+            <label class="sr-only" for="frame-slider">录像进度</label><input id="frame-slider" type="range" min="0" max="0" step="1" value="0">
+            <div class="transport-row"><span id="frame-range" class="hint">— 帧</span><div class="jump-control"><label for="frame-number">帧</label><input id="frame-number" type="number" min="0" value="0" step="1"><button id="jump-button" type="button">定位</button></div></div>
+          </fieldset>
+          <section id="timeline" class="timeline" aria-label="双臂分段时间轴">
+            <div class="timeline-head"><div><strong>双臂时间轴</strong><span class="hint">播放或暂停时按数字键，从当前帧开始一个新阶段；拖动色块边缘微调。</span></div><span id="timeline-lane" class="badge">当前：左臂</span></div>
+            <div class="timeline-body">
+              <div class="lane-labels"><button type="button" class="lane-button" data-lane="left">左臂 <kbd>A</kbd></button><button type="button" class="lane-button" data-lane="right">右臂 <kbd>D</kbd></button></div>
+              <div class="tracks" id="timeline-tracks">
+                <div class="lane-track" id="lane-left" data-lane="left" aria-label="左臂分段"></div>
+                <div class="lane-track" id="lane-right" data-lane="right" aria-label="右臂分段"></div>
+                <div class="timeline-ruler" id="timeline-ruler" aria-hidden="true"></div>
+                <div class="playhead" id="playhead" aria-hidden="true"></div>
+              </div>
+            </div>
+            <div class="hotkey-bar" id="hotkey-bar" aria-label="子任务快捷键"></div>
+          </section>
+          <div class="keyboard-help" id="keyboard-help"><span><kbd>Space</kbd> 播放 / 暂停</span><span><kbd>←</kbd> <kbd>→</kbd> 逐帧</span><span><kbd>1</kbd>–<kbd>9</kbd> 当前手臂切分</span><span><kbd>Shift</kbd>+数字 另一只手臂</span><span><kbd>A</kbd> / <kbd>D</kbd> 切换左 / 右臂</span><span><kbd>Delete</kbd> 删除选中段</span><span><kbd>Ctrl</kbd>+<kbd>Z</kbd> 撤销</span><span><kbd>Esc</kbd> 取消选中</span><span><kbd>I</kbd> / <kbd>O</kbd> 手动起止</span></div>
+          <details id="technical-details" class="advanced"><summary>高级 · 数据详情</summary><pre id="dataset-detail">尚未选择录像</pre><button id="load-sample" type="button" disabled>读取当前帧 state / action</button><pre id="sample-content">按需读取，不影响播放。</pre></details>
+        </section>
+        <aside class="annotation-panel" id="annotation-panel" aria-label="分段标注">
+          <div class="section-heading"><h2 id="interval-heading">分段标注</h2><span id="dirty-status" class="badge" role="status">未载入</span></div>
+          <div class="defaults-box">
+            <span class="mini-title">新分段默认值 · 只需修改例外的分段</span>
+            <div class="three-fields">
+              <div><label for="default-outcome">结果</label><select id="default-outcome"><option value="success">成功</option><option value="uncertain">不确定</option><option value="failure">失败</option></select></div>
+              <div><label for="default-quality">质量</label><select id="default-quality"><option value="valid">有效</option><option value="review">待审核</option><option value="invalid">无效</option></select></div>
+              <div><label for="default-usage">用途</label><select id="default-usage"><option value="keep">动作学习</option><option value="review">待审阅</option><option value="analysis">仅分析</option><option value="exclude">排除</option></select></div>
+            </div>
+          </div>
+          <form id="interval-form">
+            <fieldset id="interval-fields" disabled>
+              <div class="two-fields"><div><label for="interval-arm">手臂</label><select id="interval-arm"><option value="left">左臂</option><option value="right">右臂</option><option value="both">双臂同时</option></select></div><div><label for="interval-subtask">子任务</label><select id="interval-subtask" required></select></div></div>
+              <p id="subtask-criterion" class="hint"></p>
+              <div class="section-heading range-heading"><span>起止位置 · 两端均包含</span><label class="sr-only" for="boundary-unit">位置单位</label><select id="boundary-unit"><option value="frame">帧</option><option value="time">秒</option></select></div>
+              <div class="two-fields"><div><label for="interval-start">起点</label><input id="interval-start" type="number" min="0" step="1" value="0" required><button id="mark-start" type="button" class="text-button">当前帧 I</button></div><div><label for="interval-end">终点</label><input id="interval-end" type="number" min="0" step="1" value="0" required><button id="mark-end" type="button" class="text-button">当前帧 O</button></div></div>
+              <p id="range-summary" class="hint">包含起始帧和结束帧。</p>
+              <div class="three-fields">
+                <div><label for="interval-outcome">结果</label><select id="interval-outcome"><option value="uncertain">不确定</option><option value="success">成功</option><option value="failure">失败</option></select></div>
+                <div><label for="interval-quality">质量</label><select id="interval-quality"><option value="review">待审核</option><option value="valid">有效</option><option value="invalid">无效</option></select></div>
+                <div><label for="interval-usage">用途</label><select id="interval-usage"><option value="review">待审阅</option><option value="keep">动作学习</option><option value="analysis">仅分析</option><option value="exclude">排除</option></select></div>
+              </div>
+              <details class="advanced" id="interval-more"><summary>更多：自定义标签 / 尝试次数 / 失败恢复</summary>
+                <label for="interval-label">分段标签</label><input id="interval-label" required maxlength="200" autocomplete="off" placeholder="默认使用子任务名称">
+                <div class="two-fields"><div><label for="interval-attempt">第几次尝试</label><input id="interval-attempt" type="number" min="1" step="1" value="1" required></div><div><label for="interval-role">动作角色</label><select id="interval-role"><option value="normal">常规</option><option value="recovery">调整恢复</option></select></div></div>
+                <label class="check-label"><input id="interval-failure-learning" type="checkbox">显式允许此失败恢复段参与动作学习</label>
+                <label for="interval-note">备注 / 失败恢复学习说明</label><textarea id="interval-note" rows="2" maxlength="4000"></textarea>
+                <p class="policy-note">失败段要参与训练，需要：动作角色为调整恢复、勾选上面的授权、填写说明。不确定、待审核、仅分析、排除的分段都不进入训练。</p>
+              </details>
+              <div class="form-actions"><button id="apply-interval-button" type="submit" class="secondary">添加分段</button><button id="cancel-edit-button" type="button">清空</button></div>
+            </fieldset>
+          </form>
+          <section class="episode-review" aria-label="录像整体审核"><h2>整条录像审核</h2><ul id="train-checklist" class="train-checklist" aria-label="进入训练的条件"></ul><fieldset id="episode-fields" disabled><label for="episode-outcome">本录像总任务结果</label><select id="episode-outcome"><option value="uncertain">不确定 · uncertain</option><option value="success">成功 · success</option><option value="failure">失败 · failure</option></select><label for="episode-split">数据划分</label><select id="episode-split"><option value="review">待审阅 · review</option><option value="train">训练集 · train</option><option value="validation">验证集 · validation</option><option value="test">测试集 · test</option></select><label class="check-label"><input id="episode-reviewed" type="checkbox">我已人工确认本录像的标注与数据划分</label><p class="hint">审核不默认选中；同源录像不能跨训练 / 验证 / 测试集。</p><details class="advanced"><summary>本录像指令覆盖（可选）</summary><label for="prompt-override">留空沿用当前总任务 prompt</label><textarea id="prompt-override" rows="3" maxlength="4000"></textarea></details><span id="revision-badge" class="hint">revision —</span></fieldset></section>
+          <div class="save-bar"><button id="save-button" type="button" class="primary" disabled>保存标注</button><button id="reload-button" type="button" class="text-button" disabled>重新载入</button><p id="save-hint" class="hint">添加、编辑、删除后需保存。</p></div>
+          <div class="section-heading list-heading"><h2>已添加分段</h2><span id="interval-count" class="badge">0</span></div><div id="interval-list" class="interval-list"></div>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <dialog id="import-dialog" aria-labelledby="import-title">
+    <div class="section-heading"><h2 id="import-title">导入录像</h2><button id="close-import" type="button" aria-label="关闭导入窗口">✕</button></div>
+    <p id="import-owner" class="selection-summary"></p><p class="hint">固定 TRON2 夹爪 18D · 三路相机。导入后绑定当前任务；不会生成标签。</p>
+    <form id="import-form"><fieldset id="import-fields"><label for="import-source">MCAP 本地路径 / 云端 HTTPS 链接</label><input id="import-source" required autocomplete="off" placeholder="/绝对路径/录像.mcap 或 https://…"><p class="hint">本地路径指服务所在机器。支持公开直链及可提取 ds.url 的 studio 页面；不支持需要登录的数据页。</p><label for="import-name">录像名称</label><input id="import-name" required maxlength="160" placeholder="例如：荔枝采摘 · 第一次"><label for="import-prompt">全任务文本</label><textarea id="import-prompt" required rows="3" placeholder="填写这段录像的完整任务指令"></textarea><button id="import-submit" type="submit" class="primary wide">开始导入</button></fieldset></form>
+    <div id="import-progress" class="job-progress" hidden><progress id="import-bar" max="100" value="0"></progress><p id="import-message" role="status" aria-live="polite"></p><button id="resume-import" type="button" hidden>继续查看任务</button></div>
+    <details class="advanced"><summary>高级 · 注册已有 LeRobot 目录</summary><form id="register-form"><fieldset id="register-fields"><label for="register-path">本地目录</label><input id="register-path" required placeholder="/绝对路径/LeRobot"><label for="register-name">名称</label><input id="register-name" required maxlength="160"><button type="submit" class="secondary wide">注册目录</button></fieldset></form><p id="register-status" class="hint" role="status"></p></details>
+  </dialog>
+  <dialog id="export-dialog" aria-labelledby="export-title">
+    <div class="section-heading"><h2 id="export-title">生成 LeRobot 数据集</h2><button id="close-export" type="button" aria-label="关闭导出窗口">✕</button></div>
+    <form id="export-form"><fieldset id="export-fields"><label for="export-name">数据集名称</label><input id="export-name" required maxlength="200"><label for="export-mode">导出模式</label><select id="export-mode"><option value="archive">完整归档 · 不筛帧，允许零标签</option><option value="training">审核训练 · 仅清理通过的连续片段</option></select><p id="export-selection" class="selection-summary"></p><ul id="export-recordings" class="export-recordings"></ul><p id="export-report-summary" class="policy-note"></p><div class="export-explanation"><strong>LeRobot v2.1 · 冻结当前任务与标注</strong><p>完整归档保留所有选中录像的全部帧（包括失败、分析、未标注帧），不代表训练许可。审核训练导出须使用当前任务、当前选集的有效清理报告；不拼接间隙，排除短于 horizon 的片段。</p><p>训练 / 验证 / 测试分别生成独立目录。下载包根目录不是可直接加载的单个训练数据集，须选择对应 split 子目录。导出不启动 GPU 训练。</p></div><button id="export-submit" type="submit" class="primary wide">确认生成</button></fieldset></form>
+    <div id="export-progress" class="job-progress" hidden><progress id="export-bar" max="100" value="0"></progress><p id="export-message" role="status" aria-live="polite"></p><button id="resume-export" type="button" hidden>继续查看任务</button></div><div id="export-result" class="export-result" role="status" hidden></div>
+  </dialog>
+  <dialog id="project-dialog" aria-labelledby="project-dialog-title"><div class="section-heading"><h2 id="project-dialog-title">创建训练任务</h2><button id="close-project" type="button" aria-label="关闭任务编辑">✕</button></div><p class="hint">水果：荔枝 · 仅组织数据，不启动模型训练。</p><form id="project-form"><fieldset id="project-fields"><label for="project-name">任务名称</label><input id="project-name" required maxlength="200"><label for="project-instruction">总任务 prompt</label><textarea id="project-instruction" required rows="3" maxlength="4000" placeholder="例如：摘取成熟荔枝并放入收集容器"></textarea><h3>子任务模板与判定标准</h3><p id="template-hint" class="hint">不添加自定义模板时使用默认 10 项：接近、扶枝、抓取、摘取、观察、搬运、放置、调整恢复、空闲、待确认（均带英文）。</p><div id="subtask-editor"></div><button id="add-subtask" type="button" class="secondary">＋ 添加子任务模板</button><p class="hint">改名保留原 ID。已引用的模板不删除；模板不会自动产生录像标签。</p><button type="submit" class="primary wide">保存任务</button></fieldset></form><p id="project-form-status" class="hint" role="status"></p></dialog>
+  <dialog id="bind-dialog" aria-labelledby="bind-title"><div class="section-heading"><h2 id="bind-title">加入已注册录像</h2><button id="close-bind" type="button" aria-label="关闭加入录像窗口">✕</button></div><p id="bind-owner" class="selection-summary"></p><p class="policy-note">来自全局录像库，默认全部不勾选。仅建立任务关联，任务标注初始为空白；旧 v0.2 标签独立存储且不会复制或修改。</p><form id="bind-form"><fieldset id="bind-fields"><div id="bind-recordings" class="binding-list"></div><button id="bind-submit" type="submit" class="primary wide">将勾选录像加入当前任务</button></fieldset></form><p id="bind-status" class="hint" role="status"></p></dialog>
+  <dialog id="clean-dialog" aria-labelledby="clean-title"><div class="section-heading"><h2 id="clean-title">04 数据清理</h2><button id="close-clean" type="button" aria-label="关闭清理窗口">✕</button></div><p class="policy-note">清理生成可审计报告，不删除源文件或标注。仅保留人工审核通过的有效连续动作段；阻断区间优先，不跨间隙或尝试拼接。</p><p id="clean-selection" class="selection-summary"></p><form id="clean-form"><fieldset id="clean-fields"><label for="clean-horizon">最短连续片段帧数（horizon）</label><input id="clean-horizon" type="number" required min="1" max="10000" step="1" value="50"><button type="submit" class="primary wide">开始清理选中录像</button></fieldset></form><div id="clean-progress" class="job-progress" hidden><progress id="clean-bar" max="100" value="0"></progress><p id="clean-message" role="status" aria-live="polite"></p><button id="resume-clean" type="button" hidden>继续查看任务</button></div><div id="clean-result" role="status"><p class="empty">尚无报告。保存草稿并勾选录像后开始清理。</p></div></dialog>
+  <div id="zoom-backdrop" class="zoom-backdrop" hidden></div>
+</body>
+</html>

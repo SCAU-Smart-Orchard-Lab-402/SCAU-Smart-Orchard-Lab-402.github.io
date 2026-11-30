@@ -1,0 +1,19 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "datecollect：启动本地标注",
+			"type": "shell",
+			"command": "${workspaceFolder}/.venv/bin/datecollect",
+			"args": [
+				"serve",
+				"--port",
+				"8765",
+				"--storage",
+				"${workspaceFolder}/工作数据"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}
