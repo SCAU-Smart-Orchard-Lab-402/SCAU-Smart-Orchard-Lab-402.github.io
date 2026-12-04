@@ -31,7 +31,7 @@ p:has(> img) { text-align: center; }
 .toc { background: #f7faf8; border: 1px solid var(--line); border-radius: 10px; padding: 12px 20px; margin: 18px 0; }
 .toc ul { margin: 2px 0; padding-left: 20px; }
 .toc > ul { padding-left: 4px; list-style: none; }
-.flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 14px 0 18px; break-inside: avoid; }
+.flow { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; margin: 14px 0 18px; break-inside: avoid; }
 .flow div { position: relative; border: 1px solid #b9dccb; background: var(--soft); border-radius: 10px;
   padding: 10px; text-align: center; }
 .flow div:not(:last-child)::after { content: "→"; position: absolute; right: -11px; top: 50%;
@@ -46,7 +46,7 @@ p:has(> img) { text-align: center; }
   h2 { margin-top: 26px; } img { max-height: 200mm; width: auto; } a { text-decoration: none; }
   .figure-pair { grid-template-columns: 62mm 1fr; } .figure-pair img { max-height: 150mm; }
   .flow { gap: 8px; } .flow div { padding: 8px 5px; } .flow span { font-size: 10.5px; } }
-@media screen and (max-width: 760px) { .flow, .figure-pair { grid-template-columns: 1fr; }
+@media screen and (max-width: 760px) { .flow { grid-auto-flow: row; } .figure-pair { grid-template-columns: 1fr; }
   .flow div:not(:last-child)::after { content: "↓"; right: 50%; top: auto; bottom: -15px; transform: none; } }
 </style>
 </head>
@@ -82,7 +82,7 @@ p:has(> img) { text-align: center; }
 <ul>
 <li>大约每 3～4 条录像里有 1 条加扰动，其余照常录。扰动太多，模型会学得犹豫。</li>
 <li>一条录像最多扰动 1～2 次。方向（左右前后）、距离和时机要轮换，不要每次都一样。</li>
-<li>建议在 tron2data 上为扰动录像单独建一个采集任务（例如"扰动"），并在现场表格记下每条的扰动内容。</li>
+<li>建议在采集平台上为扰动录像单独建一个采集任务（例如"扰动"），并在现场表格记下每条的扰动内容。</li>
 </ul>
 <h2 id="3-现场怎么录">3. 现场怎么录</h2>
 <p><strong>操作员（遥操作）</strong></p>

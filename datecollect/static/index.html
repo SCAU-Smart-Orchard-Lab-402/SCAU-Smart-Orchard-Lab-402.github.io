@@ -116,7 +116,7 @@
   <dialog id="clean-dialog" aria-labelledby="clean-title"><div class="section-heading"><h2 id="clean-title">04 数据清理</h2><button id="close-clean" type="button" aria-label="关闭清理窗口">✕</button></div><p class="policy-note">清理生成可审计报告，不删除源文件或标注。仅保留人工审核通过的有效连续动作段；阻断区间优先，不跨间隙或尝试拼接。</p><p id="clean-selection" class="selection-summary"></p><form id="clean-form"><fieldset id="clean-fields"><label for="clean-horizon">最短连续片段帧数（horizon）</label><input id="clean-horizon" type="number" required min="1" max="10000" step="1" value="50"><button type="submit" class="primary wide">开始清理选中录像</button></fieldset></form><div id="clean-progress" class="job-progress" hidden><progress id="clean-bar" max="100" value="0"></progress><p id="clean-message" role="status" aria-live="polite"></p><button id="resume-clean" type="button" hidden>继续查看任务</button></div><div id="clean-result" role="status"><p class="empty">尚无报告。保存草稿并勾选录像后开始清理。</p></div></dialog>
   <dialog id="training-dialog" aria-labelledby="training-title">
     <div class="section-heading"><h2 id="training-title">06 训练镜像与平台提交</h2><button id="close-training" type="button" aria-label="关闭训练说明">✕</button></div>
-    <p class="policy-note">本平台不直接启动训练：把 05 导出的 <code>dataset/train</code> 文件夹上传到逐际训练平台，用实验室镜像提交。训练用的是逐际平台的 A100 显卡。</p>
+    <p class="policy-note">本平台不直接启动训练：把 05 导出的 <code>dataset/train</code> 文件夹上传到 GPU 训练平台，加载实验室训练镜像提交训练（4 张 A100）。</p>
     <h3>1. 实验室训练镜像</h3>
     <div class="copy-row"><code id="training-image"></code><button type="button" class="text-button" data-copy="training-image">复制</button></div>
     <table class="info-table"><tbody>
@@ -145,9 +145,9 @@
     <label for="training-command">启动参数（粘贴到平台表单的"启动参数"）</label>
     <textarea id="training-command" rows="5" readonly></textarea>
     <button type="button" class="primary wide" data-copy="training-command">复制启动参数</button>
-    <h3>3. 逐际平台表单怎么填</h3>
+    <h3>3. 训练平台表单怎么填</h3>
     <ol class="training-steps">
-      <li>打开<a href="https://tron2data.limxdynamics.com/train" target="_blank" rel="noopener">逐际训练平台</a>，页面顶部切到实验室自己的项目（不要用共享的 OUTSIDE，它没有上传权限）。</li>
+      <li>打开 GPU 训练平台，页面顶部切到实验室自己的项目（不要用共享的 OUTSIDE，它没有上传权限）。</li>
       <li>"数据 → 上传 → LeRobot文件夹"：选导出目录里的 <code>dataset/train</code> 文件夹（里面直接有 <code>meta/info.json</code>），不要选 zip。</li>
       <li>"模型 → 训练 → 创建训练"：训练位置任选一台服务器，GPU 选 4 张；选择模型选 <b>自定义镜像</b>；填上面的镜像地址，以及阿里云镜像仓库的用户名和固定密码（向管理员要，不要写进任何文档）；Entrypoint 和启动参数用上面复制的内容；数据集在"已上传LeRobot"里勾选刚上传的。</li>
       <li>提交后看"实时日志"：拉镜像 → 归一化统计（v4 数据约 26 分钟）→ <code>Step 0</code>、<code>Step 100</code> 出现即训练正常。每 5000 步在"模型输出"里出一个检查点。</li>

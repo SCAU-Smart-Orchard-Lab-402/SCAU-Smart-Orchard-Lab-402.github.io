@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SCAU 具身智能数据平台 · 使用手册</title>
+<title>TRON2 双臂荔枝采摘 VLA · 平台使用介绍</title>
 <style>
 @page { size: A4; margin: 16mm 15mm 18mm; }
 :root { --ink: #193b35; --muted: #61786f; --line: #dfe8e3; --accent: #17765e; --soft: #eef7f2; }
@@ -31,7 +31,7 @@ p:has(> img) { text-align: center; }
 .toc { background: #f7faf8; border: 1px solid var(--line); border-radius: 10px; padding: 12px 20px; margin: 18px 0; }
 .toc ul { margin: 2px 0; padding-left: 20px; }
 .toc > ul { padding-left: 4px; list-style: none; }
-.flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 14px 0 18px; break-inside: avoid; }
+.flow { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; margin: 14px 0 18px; break-inside: avoid; }
 .flow div { position: relative; border: 1px solid #b9dccb; background: var(--soft); border-radius: 10px;
   padding: 10px; text-align: center; }
 .flow div:not(:last-child)::after { content: "→"; position: absolute; right: -11px; top: 50%;
@@ -46,447 +46,92 @@ p:has(> img) { text-align: center; }
   h2 { margin-top: 26px; } img { max-height: 200mm; width: auto; } a { text-decoration: none; }
   .figure-pair { grid-template-columns: 62mm 1fr; } .figure-pair img { max-height: 150mm; }
   .flow { gap: 8px; } .flow div { padding: 8px 5px; } .flow span { font-size: 10.5px; } }
-@media screen and (max-width: 760px) { .flow, .figure-pair { grid-template-columns: 1fr; }
+@media screen and (max-width: 760px) { .flow { grid-auto-flow: row; } .figure-pair { grid-template-columns: 1fr; }
   .flow div:not(:last-child)::after { content: "↓"; right: 50%; top: auto; bottom: -15px; transform: none; } }
 </style>
 </head>
 <body>
 
-<h1 id="scau-具身智能数据平台-使用手册">SCAU 具身智能数据平台 · 使用手册</h1>
-<p class="doc-meta">版本 v0.4 · 2026 年 12 月 4 日 · 适用任务：TRON2 双臂荔枝采摘 · 智慧果园实验室 402</p>
+<h1 id="tron2-双臂荔枝采摘-vla-平台使用介绍">TRON2 双臂荔枝采摘 VLA · 平台使用介绍</h1>
+<p class="doc-meta">版本 v0.4 · 2026 年 12 月 4 日 · SCAU 智慧果园实验室 402</p>
 
-<p>本平台（代码名 <code>datecollect</code>）是实验室自建的具身数据处理平台。它把逐际 tron2data 平台录下的遥操作录像（MCAP）整理成可以训练的数据集：导入、按双臂子任务标注、人工审核、清理，最后导出为 LeRobot 格式。导出的数据用实验室的训练镜像，在逐际平台的显卡上训练 π0.5 模型。</p>
+<p>本文按数据实际走过的顺序，介绍从机器人录制到训练出模型权重的完整流程，并用一条真实录像做例子。配套演示视频：<code>演示_从录制到推理_20261204.mp4</code>（1080p，100 秒）。</p>
 <div class="toc"><span class="toctitle">目录</span><ul>
-<li><a href="#流程">1. 平台在整个流程中的位置</a></li>
-<li><a href="#功能">2. 功能一览</a></li>
-<li><a href="#启动">3. 启动与界面</a></li>
-<li><a href="#步骤">4. 操作步骤</a><ul>
-<li><a href="#4-1-创建任务">4.1 创建任务</a></li>
-<li><a href="#4-2-导入录像">4.2 导入录像</a></li>
-<li><a href="#4-3-标注">4.3 标注</a></li>
-<li><a href="#扰动">4.4 扰动空档（v0.4 新增）</a></li>
-<li><a href="#4-5-数据清理">4.5 数据清理</a></li>
-<li><a href="#4-6-导出-lerobot">4.6 导出 LeRobot</a></li>
-<li><a href="#训练">4.7 提交训练</a></li>
-</ul>
-</li>
-<li><a href="#规范">5. 荔枝任务标注规范</a><ul>
-<li><a href="#5-1-子任务">5.1 子任务</a></li>
-<li><a href="#5-2-成功-失败和空抓">5.2 成功、失败和空抓</a></li>
-<li><a href="#5-3-扰动录像">5.3 扰动录像</a></li>
-</ul>
-</li>
-<li><a href="#镜像">6. 训练镜像说明</a><ul>
-<li><a href="#6-1-版本">6.1 版本</a></li>
-<li><a href="#6-2-常用启动参数">6.2 常用启动参数</a></li>
-<li><a href="#6-3-常见问题">6.3 常见问题</a></li>
-<li><a href="#6-4-检查点与部署">6.4 检查点与部署</a></li>
-</ul>
-</li>
-<li><a href="#进展">7. 当前数据与训练进展（截至 2026-12-04）</a></li>
-<li><a href="#限制">8. 已知限制与下一步</a></li>
+<li><a href="#流程">1. 整体流程</a></li>
+<li><a href="#录制">2. 第一步：在机器上录制数据（MCAP）</a></li>
+<li><a href="#导入">3. 第二步：导入平台</a></li>
+<li><a href="#标注">4. 第三步：标注</a></li>
+<li><a href="#清洗">5. 第四步：数据清洗</a></li>
+<li><a href="#导出">6. 第五步：导出 LeRobot</a></li>
+<li><a href="#训练">7. 第六步：加载 VLA 训练镜像</a></li>
+<li><a href="#权重">8. 第七步：得到 checkpoint</a></li>
+<li><a href="#优势">9. 效果对比与我们的优势</a></li>
+<li><a href="#数据">10. 当前数据</a></li>
+<li><a href="#限制">11. 已知限制与下一步</a></li>
 <li><a href="#文件">附录：文件位置</a></li>
 </ul>
 </div>
-<h2 id="流程">1. 平台在整个流程中的位置</h2>
+<h2 id="流程">1. 整体流程</h2>
 <div class="flow">
-<div><b>① 采集</b><span>逐际 tron2data 平台<br>遥操作录制 MCAP</span></div>
-<div><b>② 导入与标注</b><span>本平台<br>双臂子任务、成功 / 失败</span></div>
-<div><b>③ 清理与导出</b><span>本平台<br>LeRobot v2.1 数据集</span></div>
-<div><b>④ 训练</b><span>逐际训练平台 A100<br>实验室镜像 pi05-v6</span></div>
-<div><b>⑤ 部署</b><span>本机 4090 推理服务<br>TRON2 真机</span></div>
+<div><b>① 录制</b><span>机器人遥操作<br>三路相机 + 18 维关节</span></div>
+<div><b>② MCAP</b><span>原始录像文件</span></div>
+<div><b>③ 导入标注</b><span>自研数据平台<br>双臂子任务</span></div>
+<div><b>④ 数据清洗</b><span>只留有效片段</span></div>
+<div><b>⑤ 导出 LeRobot</b><span>训练 / 验证分开</span></div>
+<div><b>⑥ 训练镜像</b><span>π0.5 + RTC<br>4 × A100</span></div>
+<div><b>⑦ checkpoint</b><span>模型权重<br>上机推理</span></div>
 </div>
 
-<p>录制和训练用的是逐际平台的设备和显卡；中间的数据处理放在本平台，原因是逐际平台在这几处满足不了我们的需要：</p>
 <table>
 <thead>
 <tr>
-<th></th>
-<th>逐际平台</th>
-<th>本平台</th>
+<th>步骤</th>
+<th>在哪里做</th>
+<th>产出</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>标注时间轴</td>
-<td>一条，左右臂写在技能名里</td>
-<td>左右臂各一条，播放时按数字键切分阶段</td>
+<td>① 录制</td>
+<td>TRON2 机器人，遥操作</td>
+<td>每次采摘一条录像</td>
 </tr>
 <tr>
-<td>失败录像</td>
-<td>勾"失败"后，导出时整条丢弃</td>
-<td>只去掉失败的那一段；失败后的纠正动作可以学</td>
+<td>② MCAP</td>
+<td>采集平台保存、下载</td>
+<td><code>.mcap</code> 文件：三路相机图像、关节状态和指令</td>
 </tr>
 <tr>
-<td>去掉录像中的一小段</td>
-<td>不支持</td>
-<td>标"排除"，导出时从这里切开</td>
+<td>③ 导入标注</td>
+<td>自研数据平台（本平台）</td>
+<td>每帧左右臂各自的子任务、成功 / 失败、是否可学</td>
 </tr>
 <tr>
-<td>子任务能否用于训练</td>
-<td>平台自带训练只用总任务那句话</td>
-<td>每帧带左右臂子任务，训练时和总任务混着练</td>
+<td>④ 数据清洗</td>
+<td>本平台</td>
+<td>清洗报告：每条录像哪些帧能训练、为什么</td>
 </tr>
 <tr>
-<td>训练程序</td>
-<td>平台内置程序，不能修改</td>
-<td>实验室镜像：RTC 训练、子任务指令、关节状态噪声、多卡分摊显存</td>
+<td>⑤ 导出 LeRobot</td>
+<td>本平台</td>
+<td>LeRobot v2.1 数据集（训练集、验证集分目录）</td>
 </tr>
 <tr>
-<td>可追溯</td>
-<td>—</td>
-<td>每次导出都冻结当时的任务定义、标注和清理报告</td>
+<td>⑥ 加载训练镜像</td>
+<td>GPU 训练平台（4 张 A100）</td>
+<td>训练任务</td>
+</tr>
+<tr>
+<td>⑦ 得到 checkpoint</td>
+<td>GPU 训练平台 → 本机推理服务</td>
+<td>每 5000 步一个模型权重，部署到机器人</td>
 </tr>
 </tbody>
 </table>
-<h2 id="功能">2. 功能一览</h2>
-<table>
-<thead>
-<tr>
-<th>模块</th>
-<th>功能</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>任务管理</td>
-<td>创建、编辑任务：任务名、总任务指令、子任务（中英文名称和判定标准）。每次修改保留历史版本；已被标注引用的子任务不能删除；修改总任务指令或判定标准后，相关录像需要重新人工审核</td>
-</tr>
-<tr>
-<td>录像导入</td>
-<td>导入 TRON2 的 MCAP 录像（18 维关节 + 头部、左腕、右腕三路相机），按 30 fps 对齐；关节缺失超过 100 ms、相机偏差超过 50 ms 时报错，不补造数据。也可以注册已有的 LeRobot 目录，或把已注册的录像加入当前任务</td>
-</tr>
-<tr>
-<td>录像审阅</td>
-<td>三路视频同步播放，0.5×、1×、2× 倍速，逐帧、跳转、放大；可读取当前帧的关节状态和动作数值</td>
-</tr>
-<tr>
-<td>分段标注</td>
-<td>左右臂两条时间轴；数字键切分阶段、拖动边缘微调、撤销。每段记录手臂、子任务、起止帧、结果、质量、用途、第几次尝试、动作角色、失败恢复授权、扰动空档、备注</td>
-</tr>
-<tr>
-<td>整条审核</td>
-<td>每条录像的总结果、训练 / 验证 / 测试划分、人工确认；保存时做版本冲突检查，修改历史全部留档</td>
-</tr>
-<tr>
-<td>数据清理</td>
-<td>按规则算出每条录像可以训练的连续片段，核对视频帧数、检查同一来源的录像是否跨了训练和验证集，生成带原因说明的清理报告</td>
-</tr>
-<tr>
-<td>导出</td>
-<td>LeRobot v2.1。两种模式：完整归档（保留全部帧）和审核训练导出（只保留清理通过的片段，实际裁剪数据表和视频）。训练、验证、测试各自一个目录；附带每帧左右臂子任务和完整来源记录；可打包下载</td>
-</tr>
-<tr>
-<td>训练衔接（v0.4 新增）</td>
-<td>训练镜像说明、启动参数生成器、逐际平台表单填写步骤，见第 4.7 节</td>
-</tr>
-<tr>
-<td>扰动空档（v0.4 新增）</td>
-<td>标记"目标被人挪开、操作员还没改道"的那一小段，导出时自动切开，见第 4.4 节</td>
-</tr>
-<tr>
-<td>数据安全</td>
-<td>原始录像只读，从不改写；所有写入先写临时文件再原子替换；多页面同时保存会被拦下，不会互相覆盖</td>
-</tr>
-</tbody>
-</table>
-<h2 id="启动">3. 启动与界面</h2>
-<p>在平台所在的电脑上运行：</p>
-<pre><code class="language-bash">cd /media/limx/SSD/wency_project/datecollect
-bash 启动标注.sh
-</code></pre>
-<p>然后用浏览器打开 <a href="http://127.0.0.1:8765">http://127.0.0.1:8765</a>。服务只在本机监听，别的电脑访问不到。关闭运行它的终端即可停止服务。</p>
-<p><img alt="标注主界面" src="img/01_workspace.png" /></p>
-<ul>
-<li><strong>左栏：</strong> 当前任务、录像列表（显示帧数、分段数、结果、是否已审核、划分），底部是"04 数据清理"和"05 导出 LeRobot"。</li>
-<li><strong>中间：</strong> 三路同步视频、播放控制、双臂时间轴和子任务快捷键。</li>
-<li><strong>右栏：</strong> 分段表单、整条录像审核、已添加的分段列表。</li>
-<li><strong>顶部：</strong> "使用手册"打开本手册；"06 训练镜像与提交"打开训练说明和启动参数生成器。</li>
-</ul>
-<h2 id="步骤">4. 操作步骤</h2>
-<h3 id="4-1-创建任务">4.1 创建任务</h3>
-<p>点"＋ 创建任务"，填写任务名和总任务指令（训练用英文，例如 <code>Pick a lychee and place it into the basket.</code>），再编辑子任务：每个子任务有中文名、英文名和判定标准。英文名会进入训练指令，判定标准显示在标注表单里，提醒标注的人怎么判断。</p>
-<p>任务只是组织数据的单位，创建任务不会启动训练。</p>
-<h3 id="4-2-导入录像">4.2 导入录像</h3>
-<p>点"＋ 导入 MCAP 到任务"，填写本机上的 MCAP 文件路径（或者公开的 HTTPS 直链）、录像名称和任务文本，点"开始导入"。导入在后台进行，有进度条；关掉窗口不会中断。导入后录像自动加入当前任务，没有任何标注，需要人工标注。</p>
-<ul>
-<li>从逐际平台批量下载、批量导入目前用脚本完成（<code>VLA/data/platform_mcap/</code>），例如 #337 的 160 条。</li>
-<li>第一次打开一条录像时要先生成预览视频，需要等一会儿，之后会走缓存。</li>
-</ul>
-<h3 id="4-3-标注">4.3 标注</h3>
-<p><strong>用时间轴切分阶段。</strong> 播放视频，某只手臂开始一个新阶段时，按对应的数字键，就从当前帧开始一段新的子任务，上一段自动在前一帧结束。拖动色块边缘可以微调边界。某只手臂没标的时间段自动算作"空闲"。</p>
-<table>
-<thead>
-<tr>
-<th>按键</th>
-<th>作用</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>Space</code></td>
-<td>播放 / 暂停</td>
-</tr>
-<tr>
-<td><code>←</code> <code>→</code></td>
-<td>上一帧 / 下一帧</td>
-</tr>
-<tr>
-<td><code>1</code>～<code>9</code></td>
-<td>当前手臂从这一帧开始对应的子任务</td>
-</tr>
-<tr>
-<td><code>Shift</code> + 数字</td>
-<td>另一只手臂从这一帧开始对应的子任务</td>
-</tr>
-<tr>
-<td><code>A</code> / <code>D</code></td>
-<td>切换到左臂 / 右臂</td>
-</tr>
-<tr>
-<td><code>P</code></td>
-<td>扰动空档：第一次按记起点，第二次按记终点（见 4.4）</td>
-</tr>
-<tr>
-<td><code>Delete</code></td>
-<td>删除选中的分段</td>
-</tr>
-<tr>
-<td><code>Ctrl</code> + <code>Z</code></td>
-<td>撤销</td>
-</tr>
-<tr>
-<td><code>Esc</code></td>
-<td>取消选中 / 取消扰动起点</td>
-</tr>
-<tr>
-<td><code>I</code> / <code>O</code></td>
-<td>手动取起点 / 终点</td>
-</tr>
-</tbody>
-</table>
-<p><strong>每段的属性。</strong> 点选一段后，在右栏修改。新分段默认是"成功 / 有效 / 动作学习"，只有例外的分段才需要改。</p>
-<table>
-<thead>
-<tr>
-<th>属性</th>
-<th>取值与含义</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>手臂</td>
-<td>左臂、右臂，或双臂同时</td>
-</tr>
-<tr>
-<td>子任务</td>
-<td>当前任务定义的子任务之一</td>
-</tr>
-<tr>
-<td>起止位置</td>
-<td>帧号从 0 开始，起点和终点都包含在内；也可以切换成按秒输入</td>
-</tr>
-<tr>
-<td>结果</td>
-<td>成功、失败、不确定</td>
-</tr>
-<tr>
-<td>质量</td>
-<td>有效、待审核、无效</td>
-</tr>
-<tr>
-<td>用途</td>
-<td>动作学习（进训练）、待审阅、仅分析、排除（后三种都不进训练）</td>
-</tr>
-<tr>
-<td>第几次尝试</td>
-<td>空抓后重来时加 1；尝试次数变化的地方，导出时会切开</td>
-</tr>
-<tr>
-<td>动作角色</td>
-<td>常规，或调整恢复</td>
-</tr>
-<tr>
-<td>失败恢复授权</td>
-<td>失败段要进训练，必须同时满足：角色为调整恢复、勾选授权、填写理由</td>
-</tr>
-<tr>
-<td>扰动空档</td>
-<td>见 4.4；只能是排除或仅分析</td>
-</tr>
-<tr>
-<td>备注</td>
-<td>判断依据，例如"在偏了的位置合拢"</td>
-</tr>
-</tbody>
-</table>
-<p><strong>整条录像审核。</strong> 右栏下方选择这条录像的总结果（成功 / 失败）和数据划分（训练 / 验证 / 测试），勾选"我已人工确认"，再点"保存标注"。清单里五项都打勾，这条录像才能进训练。修改已经审核过的标注，会自动取消人工确认，需要重新确认。</p>
-<h3 id="扰动">4.4 扰动空档（v0.4 新增）</h3>
-<p>扰动录像是指：录制途中，旁边的人把果框或枝条挪开，操作员接着把动作做到新位置。这样录出来的数据能教模型"边看边做"：目标动了，从当前位置改道，而不是沿着记住的轨迹走。</p>
-<p>从"目标开始被挪动"到"操作员开始改道"之间有零点几秒：画面里目标已经在新位置，手臂却还在往旧位置走。这段数据会教坏模型，要排除。标法：</p>
-<ol>
-<li>定位到目标开始被挪动的那一帧，按 <code>P</code>，时间轴上出现一条橙色虚线；</li>
-<li>定位到操作员开始改道的那一帧，再按 <code>P</code>。</li>
-</ol>
-<p>平台会生成一段"扰动空档"：双臂、用途为排除，在时间轴上显示为橙色斜纹。改道后的那段继续用原来的子任务（例如"放置"），不要标成"调整恢复"。</p>
-<p><img alt="时间轴上的扰动空档（橙色斜纹）" src="img/02_perturbation_timeline.png" /></p>
-<div class="figure-pair">
-<p><img alt="扰动空档的分段表单" src="img/03_interval_form.png" /></p>
-<div>
-<ul>
-<li>扰动空档只能是"排除"或"仅分析"，平台不允许改成"动作学习"。</li>
-<li>清理时，录像在扰动空档处切成前后两段；清理报告里统计扰动空档的数量。</li>
-<li>导出的来源记录里，每段带 <code>before_perturbation</code> / <code>after_perturbation</code> 标记，可以把"扰动后改道"的片段单独挑出来做验证。</li>
-<li>训练时加 <code>--trim-cut-tails</code>，扰动前那段的最后 49 帧不作为样本起点：它们要学的 50 帧动作里包含了改道，而那时目标还没动，模型不可能预知。</li>
-</ul>
-</div>
-</div>
-<p>录制要求、扰动比例和安全注意事项见《<a href="perturbation.html">扰动录制规范</a>》。</p>
-<h3 id="4-5-数据清理">4.5 数据清理</h3>
-<p>在左栏勾选要处理的录像，点"04 数据清理 / 查看报告"，设置最短片段长度（horizon，默认 50 帧，和训练时一次预测的动作步数一致），开始清理。规则如下：</p>
-<ul>
-<li>整条录像必须已人工确认、总结果不是"不确定"、划分不是"待审阅"；</li>
-<li>一帧要进训练，必须被"有效 + 动作学习 + 成功"的分段覆盖（失败段需要恢复授权），而且至少一只手臂不是空闲；</li>
-<li>排除、仅分析、待审阅、无效、不确定的分段优先，覆盖到的帧一律不进训练；</li>
-<li>在被排除的地方、尝试次数变化的地方切开，前后不拼接；切出来短于 horizon 的片段丢弃；</li>
-<li>核对每路视频的实际帧数和数据表一致；同一个 MCAP 来源的录像不能同时出现在训练集和验证集。</li>
-</ul>
-<p>报告列出每条录像保留多少帧、剔除多少帧、切成哪几段，以及原因。之后再修改任务、标注或原数据，报告就会失效，需要重新清理。</p>
-<h3 id="4-6-导出-lerobot">4.6 导出 LeRobot</h3>
-<p>点"05 导出 LeRobot"，填数据集名称，选择模式：</p>
-<ul>
-<li><strong>审核训练导出：</strong> 用最新的有效清理报告，只保留通过的片段，每个片段单独成为一个 episode，真正裁剪数据表和三路视频。训练用这个。</li>
-<li><strong>完整归档：</strong> 每条录像完整保留，包括失败和未标注的帧，用于存档，不能直接拿去训练。</li>
-</ul>
-<p>导出目录在 <code>工作数据/LeRobot导出/&lt;导出编号&gt;/dataset/</code>，里面的 <code>train/</code>、<code>validation/</code>、<code>test/</code> 各是一个独立的 LeRobot 数据集。<strong>上传到逐际平台的是 <code>dataset/train</code> 这个文件夹。</strong> 每个数据集里除了标准文件，还有：</p>
-<table>
-<thead>
-<tr>
-<th>文件</th>
-<th>内容</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>meta/subtasks.jsonl</code></td>
-<td>子任务编号、中英文名称、判定标准</td>
-</tr>
-<tr>
-<td>数据表里的 <code>subtask_index_left</code> / <code>subtask_index_right</code></td>
-<td>每一帧左右臂各自的子任务编号</td>
-</tr>
-<tr>
-<td><code>meta/datecollect_annotations.json</code></td>
-<td>每个 episode 来自哪条录像的哪几帧，以及那条录像的完整标注</td>
-</tr>
-<tr>
-<td><code>任务冻结.json</code>（导出根目录）</td>
-<td>导出时的任务定义、标注和清理报告快照</td>
-</tr>
-</tbody>
-</table>
-<h3 id="训练">4.7 提交训练</h3>
-<p>点顶部的"06 训练镜像与提交"：</p>
-<p><img alt="训练镜像与提交" src="img/04_training_dialog.png" /></p>
-<ol>
-<li><strong>复制镜像地址和 Entrypoint。</strong></li>
-<li><strong>生成启动参数：</strong> 填实验名、总步数、存档间隔，勾选要用的训练选项，复制生成的参数。默认值就是目前正在用的配置。</li>
-<li><strong>到逐际平台提交：</strong><ul>
-<li>页面顶部切到实验室自己的项目（不要用共享的 OUTSIDE，它没有上传权限）；</li>
-<li>"数据 → 上传 → LeRobot文件夹"，选导出目录里的 <code>dataset/train</code> 文件夹，不要选 zip；</li>
-<li>"模型 → 训练 → 创建训练"：GPU 选 4 张，选择模型选"自定义镜像"，填镜像地址，以及阿里云镜像仓库的用户名和固定密码（向管理员要，不写进任何文档），粘贴 Entrypoint 和启动参数，在"已上传LeRobot"里勾选刚上传的数据集。</li>
-</ul>
-</li>
-<li><strong>看实时日志：</strong> 依次是下载数据集、拉取镜像、归一化统计（v4 数据约 26 分钟），然后出现 <code>Step 0</code>、<code>Step 100</code>，说明训练正常。每 5000 步在"模型输出"里出一个检查点。</li>
-</ol>
-<p>镜像本身的说明见第 6 节。</p>
-<h2 id="规范">5. 荔枝任务标注规范</h2>
-<h3 id="5-1-子任务">5.1 子任务</h3>
-<table>
-<thead>
-<tr>
-<th>编号</th>
-<th>子任务</th>
-<th>英文（进入训练指令）</th>
-<th>判定标准</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>接近</td>
-<td>approach the lychee stem</td>
-<td>接近到果梗</td>
-</tr>
-<tr>
-<td>2</td>
-<td>扶枝</td>
-<td>hold the branch steady</td>
-<td>一侧夹爪稳定扶住枝条，为另一侧抓取创造条件</td>
-</tr>
-<tr>
-<td>3</td>
-<td>抓取</td>
-<td>grasp the lychee stem</td>
-<td>看到果梗抓取</td>
-</tr>
-<tr>
-<td>4</td>
-<td>观察</td>
-<td>check that the lychee is held</td>
-<td>看夹爪是否打开、果串是否离开枝条</td>
-</tr>
-<tr>
-<td>5</td>
-<td>放置</td>
-<td>place the lychee into the basket</td>
-<td>目标释放到果框内；只移动到果框上方不算完成</td>
-</tr>
-<tr>
-<td>6</td>
-<td>调整恢复</td>
-<td>adjust and retry</td>
-<td>失败后的合理纠正或重试</td>
-</tr>
-<tr>
-<td>7</td>
-<td>空闲</td>
-<td>stay still</td>
-<td>手臂不动或不参与；没标的时间段自动算空闲</td>
-</tr>
-<tr>
-<td>8</td>
-<td>待确认</td>
-<td>uncertain</td>
-<td>无法确定阶段或结果，不进训练</td>
-</tr>
-<tr>
-<td>9</td>
-<td>复位</td>
-<td>return to the ready pose</td>
-<td>完成后回到初始准备姿态（含张开夹爪）</td>
-</tr>
-</tbody>
-</table>
-<p>典型的一次成功：右臂"接近 → 扶枝 → 复位"；左臂"接近 → 抓取 → 观察 → 放置 → 复位"。</p>
-<h3 id="5-2-成功-失败和空抓">5.2 成功、失败和空抓</h3>
-<ul>
-<li><strong>抓没抓到：</strong> 看夹爪之间有没有果柄、果串有没有跟着夹爪走，不能只凭夹爪合上了就算抓到。</li>
-<li><strong>空抓（#337 起的标法）：</strong> 模型要学到"发现空抓 → 张开 → 重来"，但不能学"在错的位置合拢"。<ul>
-<li>在偏了的位置合拢：抓取，失败，排除；</li>
-<li>空着往回撤、确认没抓到：观察，成功，动作学习，尝试次数加 1；</li>
-<li>重新张开、再靠近：调整恢复，成功，动作学习，角色为调整恢复；</li>
-<li>之后的抓取、观察、放置、复位照常标。</li>
-</ul>
-</li>
-<li><strong>看不清、拿不准：</strong> 标"待确认"或结果"不确定"，不进训练。</li>
-</ul>
-<h3 id="5-3-扰动录像">5.3 扰动录像</h3>
-<p>改道后的阶段沿用原来的子任务，用 <code>P</code> 标扰动空档，备注写清楚挪了什么、往哪个方向挪了多远。详见 4.4 节和《<a href="perturbation.html">扰动录制规范</a>》。</p>
-<h2 id="镜像">6. 训练镜像说明</h2>
-<p>镜像是"做微调的训练环境"，不是训练好的模型。镜像地址：</p>
-<pre><code>crpi-7jrjbol4njy0bha6.cn-wulanchabu.personal.cr.aliyuncs.com/scau-lab402/tron2_openpi_train:pi05-v6
-</code></pre>
+<p><strong>本文的例子：</strong> 录像 <code>#337 · Tron2_2026-12-02_11-54-35_0</code>，共 955 帧（31.8 秒）。左臂前两次都抓空了，第三次抓到并放进果框；右臂全程扶住枝条。这类"失败后纠正"的录像，正是常规做法会整条丢掉、而我们能用上的数据。</p>
+<h2 id="录制">2. 第一步：在机器上录制数据（MCAP）</h2>
+<p>操作员遥操作 TRON2 完成一次采摘，从准备姿态开始录，回到准备姿态、停稳后停录。中途抓空就接着重试，不停录。</p>
+<p>每条录像保存为一个 MCAP 文件，同一时刻记录：</p>
 <table>
 <thead>
 <tr>
@@ -496,87 +141,252 @@ bash 启动标注.sh
 </thead>
 <tbody>
 <tr>
-<td>训练代码</td>
-<td>实验室 <code>tron2_openpi</code>（基于 openpi），含 TRON2 18 维适配、RTC 训练、LoRA 选项</td>
+<td>三路相机</td>
+<td>头部、左腕、右腕，640×480</td>
 </tr>
 <tr>
-<td>基础权重</td>
-<td>π0.5 <code>pi05_base</code>（Physical Intelligence 官方发布）</td>
+<td>关节状态与指令</td>
+<td>左臂 7 + 左夹爪 + 右臂 7 + 右夹爪 + 头部 2，共 18 维</td>
 </tr>
 <tr>
-<td>环境</td>
-<td>Python 3.11、JAX、LeRobot、ffmpeg 等全部依赖</td>
-</tr>
-<tr>
-<td>大小</td>
-<td>约 25 GB（压缩后），不含任何录像、标注、账号或内网地址</td>
-</tr>
-<tr>
-<td>代码仓库</td>
-<td><code>SCAU-Smart-Orchard-Lab-402/VLA</code>，分支 <code>VLA_wency</code></td>
+<td>时间戳</td>
+<td>每条消息自带，导入时按它对齐</td>
 </tr>
 </tbody>
 </table>
-<h3 id="6-1-版本">6.1 版本</h3>
+<p><img alt="示例录像同一时刻的三路相机：头部、左腕、右腕" src="img/record_3cam.jpg" /></p>
+<h2 id="导入">3. 第二步：导入平台</h2>
+<p>启动平台（<code>bash 启动标注.sh</code>），浏览器打开 <a href="http://127.0.0.1:8765">http://127.0.0.1:8765</a>，选择任务，点"＋ 导入 MCAP 到任务"，填 MCAP 文件路径、录像名称和任务指令。</p>
+<div class="figure-pair">
+<p><img alt="导入录像" src="img/import_dlg.png" /></p>
+<div>
+<p>导入在后台进行，平台会：</p>
+<ul>
+<li>按关节名字把数据整理成固定的 18 维顺序；</li>
+<li>以 30 fps 对齐三路相机和关节，关节取最近 100 ms 内的数据、相机取最近 50 ms 内的画面；</li>
+<li>数据有缺口直接报错，<strong>不补造数据</strong>；</li>
+<li>记录源文件指纹，防止同一条录像被重复导入、或同时进入训练集和验证集。</li>
+</ul>
+<p>批量导入（例如 #337 的 160 条）用脚本调用同样的接口完成。</p>
+</div>
+</div>
+<h2 id="标注">4. 第三步：标注</h2>
+<p><img alt="标注界面：三路视频同步播放，下方是左右臂两条时间轴" src="img/wsc_2.png" /></p>
+<p><strong>怎么标。</strong> 播放视频，某只手臂开始一个新阶段时，按对应的数字键，就从当前帧开始一段新的子任务。左右臂各一条时间轴，拖动色块边缘可以微调。</p>
 <table>
 <thead>
 <tr>
-<th>版本</th>
-<th>改动</th>
-<th>是否推荐</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>pi05-v4</code></td>
-<td>读数据提速，平台上每步约 1 秒</td>
-<td>可用</td>
-</tr>
-<tr>
-<td><code>pi05-v5</code></td>
-<td>可选：每帧子任务指令、跳过切断段的段尾样本、关节状态噪声</td>
-<td>可用</td>
-</tr>
-<tr>
-<td><code>pi05-v6</code></td>
-<td>可选：多卡分摊显存 <code>--fsdp-devices</code>、显存占用比例 <code>--mem-fraction</code></td>
-<td><strong>推荐</strong></td>
-</tr>
-</tbody>
-</table>
-<p>新增选项都默认关闭，不加时和 v4 完全一样。</p>
-<h3 id="6-2-常用启动参数">6.2 常用启动参数</h3>
-<table>
-<thead>
-<tr>
-<th>参数</th>
+<th>按键</th>
+<th>作用</th>
+<th>按键</th>
 <th>作用</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>--physical-dim 18</code></td>
-<td>荔枝数据必须加（左臂 7 + 左夹爪 + 右臂 7 + 右夹爪 + 头部 2）</td>
+<td><code>Space</code></td>
+<td>播放 / 暂停</td>
+<td><code>A</code> / <code>D</code></td>
+<td>切换左臂 / 右臂</td>
 </tr>
 <tr>
-<td><code>--prompt-from-task</code></td>
-<td>用数据集里的任务文本作为指令</td>
+<td><code>←</code> <code>→</code></td>
+<td>上一帧 / 下一帧</td>
+<td><code>P</code></td>
+<td>扰动空档起点 / 终点</td>
 </tr>
 <tr>
-<td><code>--steps</code> / <code>--save-interval</code></td>
-<td>总步数 / 每隔多少步存一个检查点</td>
+<td><code>1</code>～<code>9</code></td>
+<td>当前手臂开始对应子任务</td>
+<td><code>Ctrl</code> + <code>Z</code></td>
+<td>撤销</td>
 </tr>
 <tr>
-<td><code>--batch-size</code></td>
-<td>全局 batch，平分到各张卡</td>
+<td><code>Shift</code> + 数字</td>
+<td>另一只手臂开始对应子任务</td>
+<td><code>Delete</code></td>
+<td>删除选中的分段</td>
+</tr>
+</tbody>
+</table>
+<p><strong>子任务。</strong> 中文名用于标注，英文名会进入训练指令：</p>
+<table>
+<thead>
+<tr>
+<th>子任务</th>
+<th>英文</th>
+<th>子任务</th>
+<th>英文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>接近</td>
+<td>approach the lychee stem</td>
+<td>调整恢复</td>
+<td>adjust and retry</td>
 </tr>
 <tr>
-<td><code>--action-horizon 50</code></td>
-<td>每次预测 50 步动作；部署客户端要一致</td>
+<td>扶枝</td>
+<td>hold the branch steady</td>
+<td>空闲</td>
+<td>stay still</td>
 </tr>
+<tr>
+<td>抓取</td>
+<td>grasp the lychee stem</td>
+<td>复位</td>
+<td>return to the ready pose</td>
+</tr>
+<tr>
+<td>观察</td>
+<td>check that the lychee is held</td>
+<td>待确认</td>
+<td>uncertain（不进训练）</td>
+</tr>
+<tr>
+<td>放置</td>
+<td>place the lychee into the basket</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>每段还要标：</strong> 结果（成功 / 失败 / 不确定）、质量、用途（动作学习 / 仅分析 / 排除）、第几次尝试。整条录像标完后，选择总结果和数据划分（训练 / 验证），勾选人工确认，保存。</p>
+<p><strong>示例录像的左臂标注：</strong></p>
+<table>
+<thead>
+<tr>
+<th>帧</th>
+<th>子任务</th>
+<th>标法</th>
+<th>进不进训练</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>188–255</td>
+<td>接近</td>
+<td>第 1 次尝试</td>
+<td>进</td>
+</tr>
+<tr>
+<td>256–273</td>
+<td>抓取</td>
+<td>合错了位置：失败 · 排除</td>
+<td><strong>不进</strong></td>
+</tr>
+<tr>
+<td>274–353</td>
+<td>观察</td>
+<td>空着往回撤，确认没抓到（第 2 次）</td>
+<td>进</td>
+</tr>
+<tr>
+<td>354–461</td>
+<td>调整恢复</td>
+<td>重新张开、再靠近</td>
+<td>进</td>
+</tr>
+<tr>
+<td>462–479</td>
+<td>抓取</td>
+<td>又合错了：失败 · 排除</td>
+<td><strong>不进</strong></td>
+</tr>
+<tr>
+<td>480–661</td>
+<td>观察、调整恢复</td>
+<td>第 3 次</td>
+<td>进</td>
+</tr>
+<tr>
+<td>662–954</td>
+<td>抓取 → 观察 → 放置 → 复位</td>
+<td>成功</td>
+<td>进</td>
+</tr>
+</tbody>
+</table>
+<p>右臂：接近（27–59）→ 扶枝（60–828）→ 复位（829–954）。这样标，模型能学到"发现空抓 → 张开 → 重来"，但学不到"在错的位置合拢"。</p>
+<p><strong>扰动空档（v0.4 新增）。</strong> 录制时有人故意挪开果框或枝条、操作员跟着改道，可以教模型"边看边做"。从"目标开始被挪动"到"操作员开始改道"按两次 <code>P</code>，这一小段自动排除（下图橙色斜纹），改道后的动作照常学习。</p>
+<p><img alt="扰动空档" src="img/02_perturbation_timeline.png" /></p>
+<h2 id="清洗">5. 第四步：数据清洗</h2>
+<p>勾选录像，点"04 数据清理"，平台按规则算出每条录像能训练的连续片段：</p>
+<ul>
+<li>整条录像必须已人工确认，并划入训练集或验证集；</li>
+<li>一帧要进训练，必须被"有效 + 动作学习 + 成功"的分段覆盖（失败后的纠正动作可以单独授权学习）；</li>
+<li>排除、失败、不确定的地方一律切开，前后不拼接，不足 50 帧的碎片丢弃；</li>
+<li>核对每路视频的帧数；同一来源的录像不能同时出现在训练集和验证集。</li>
+</ul>
+<div class="figure-pair">
+<p><img alt="示例录像的清洗报告" src="img/clean_dlg.png" /></p>
+<div>
+<p><strong>示例录像的结果：</strong></p>
+<ul>
+<li>总 955 帧，<strong>保留 892 帧</strong>，剔除 63 帧；</li>
+<li>剔除的是两次合错位置（共 36 帧）和开头双臂都还没动的 27 帧；</li>
+<li>按尝试次数切成 3 段：第 1 次 [27, 255]、第 2 次 [274, 461]、第 3 次 [480, 954]。</li>
+</ul>
+<p>报告写明每一处剔除的原因，之后再修改标注，报告会自动失效、需要重新清洗。</p>
+</div>
+</div>
+<h2 id="导出">6. 第五步：导出 LeRobot</h2>
+<p>点"05 导出 LeRobot"，选"审核训练"模式。平台按清洗结果<strong>真正裁剪数据表和三路视频</strong>，每个片段单独成为一个 episode。</p>
+<p><img alt="导出 LeRobot" src="img/export_dlg.png" /></p>
+<table>
+<thead>
+<tr>
+<th>导出内容</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dataset/train</code>、<code>dataset/validation</code></td>
+<td>训练集、验证集，各是一个独立的 LeRobot v2.1 数据集</td>
+</tr>
+<tr>
+<td>每帧 <code>subtask_index_left</code> / <code>subtask_index_right</code></td>
+<td>左右臂各自的子任务，训练时可以加进指令</td>
+</tr>
+<tr>
+<td><code>meta/subtasks.jsonl</code></td>
+<td>子任务的中英文名称</td>
+</tr>
+<tr>
+<td><code>meta/datecollect_annotations.json</code></td>
+<td>每个 episode 来自哪条录像的哪几帧，以及完整标注</td>
+</tr>
+</tbody>
+</table>
+<p>目前的数据（v4 导出）：训练集 369 段、161,441 帧，验证集 52 段、21,809 帧。</p>
+<h2 id="训练">7. 第六步：加载 VLA 训练镜像</h2>
+<p>把 <code>dataset/train</code> 文件夹上传到 GPU 训练平台，选择"自定义镜像"，加载实验室训练镜像 <code>tron2_openpi_train:pi05-v6</code>，用 4 张 A100 训练。</p>
+<div class="figure-pair">
+<p><img alt="填写训练信息" src="img/train_dlg.png" /></p>
+<div>
+<p>点本平台顶部的"06 训练镜像与提交"：</p>
+<ol>
+<li>复制镜像地址和 Entrypoint；</li>
+<li>填实验名、总步数、存档间隔，勾选训练选项，复制自动生成的启动参数；</li>
+<li>在 GPU 训练平台上传数据集、新建训练，粘贴镜像地址、Entrypoint 和启动参数。镜像仓库的账号和密码向管理员索取。</li>
+</ol>
+<p><strong>镜像里有什么：</strong> 实验室基于 openpi 的训练代码（含 TRON2 18 维适配）、π0.5 基础权重、Python 环境。约 25 GB，不含任何数据或账号。</p>
+</div>
+</div>
+<p><strong>实验室镜像比通用训练多出的选项：</strong></p>
+<table>
+<thead>
+<tr>
+<th>选项</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td><code>--rtc-delay 10</code></td>
-<td>训练时加入 RTC；部署时客户端设 <code>trained_rtc_mode: true</code></td>
+<td>训练时模拟推理延迟（RTC），上机后动作衔接更顺</td>
 </tr>
 <tr>
 <td><code>--subtask-dropout 0.5</code></td>
@@ -584,58 +394,73 @@ bash 启动标注.sh
 </tr>
 <tr>
 <td><code>--state-noise 0.1</code></td>
-<td>关节状态加噪声，约等于手臂关节 0.05 rad，防止模型只靠关节值认位置</td>
+<td>关节状态加噪声，逼模型多看画面、少靠关节值背轨迹</td>
 </tr>
 <tr>
 <td><code>--trim-cut-tails</code></td>
-<td>被切断的片段不拿段尾 49 帧当样本起点</td>
+<td>被切断的片段不拿段尾 49 帧当样本，避免学到"在这里停"</td>
 </tr>
 <tr>
-<td><code>--fsdp-devices 4 --mem-fraction 0.75</code></td>
-<td>把训练状态分摊到 4 张卡（每卡从 50 GiB 降到 12.5 GiB）；卡被别的任务共用时必须加</td>
+<td><code>--fsdp-devices 4</code></td>
+<td>训练状态分摊到 4 张卡，每卡从 50 GiB 降到 12.5 GiB</td>
 </tr>
 </tbody>
 </table>
-<h3 id="6-3-常见问题">6.3 常见问题</h3>
+<h2 id="权重">8. 第七步：得到 checkpoint</h2>
+<p>提交后，日志里依次出现拉取镜像、归一化统计（约 26 分钟），然后是 <code>Step 0</code>、<code>Step 100</code>……每 100 步打印一次 loss，每 5000 步保存一个模型权重（checkpoint，约 12 GB）。</p>
+<p><img alt="训练 loss 曲线" src="img/loss_curve.png" /></p>
+<p>当前训练（275 条录像、16 万帧、3 万步）：13:20 已到第 24,300 步，loss 从 0.16 降到 0.0016，每步约 1 秒，预计 15:00 左右完成。</p>
+<p>下载 checkpoint 后，在本机 4090 上启动推理服务，真机客户端连上即可控制机器人。真机操作现场必须有人，急停在手边。</p>
+<h2 id="优势">9. 效果对比与我们的优势</h2>
+<p><img alt="同一准备姿态起步、原速对比：左为流畅升级版，右为上一原版" src="img/compare.jpg" /></p>
+<p>演示视频第 64～87 秒是这段对比的完整画面：两个版本从同一准备姿态起步，原速播放，左边的流畅升级版动作衔接更顺。</p>
 <table>
 <thead>
 <tr>
-<th>日志里看到</th>
-<th>原因和处理</th>
+<th></th>
+<th>常规做法</th>
+<th>我们的流程</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>unauthorized</code></td>
-<td>仓库用户名或密码填错</td>
+<td>失败录像</td>
+<td>整条标失败、整条丢弃</td>
+<td>只剔除失败那一下，空抓后的纠正动作照样学（示例：955 帧保留 892 帧）</td>
 </tr>
 <tr>
-<td>找不到 <code>meta/info.json</code></td>
-<td>上传的层级不对，要选 <code>dataset/train</code> 文件夹本身</td>
+<td>双臂标注</td>
+<td>一条时间轴</td>
+<td>左右臂各一条，播放时按数字键切分</td>
 </tr>
 <tr>
-<td><code>dimension mismatch</code></td>
-<td>忘了加 <code>--physical-dim 18</code></td>
+<td>子任务</td>
+<td>训练只用一句总任务</td>
+<td>每帧带左右臂子任务，与总任务混练</td>
 </tr>
 <tr>
-<td><code>Out of memory</code> / <code>RESOURCE_EXHAUSTED</code></td>
-<td>显存不够：加 <code>--fsdp-devices 4 --mem-fraction 0.75</code>，或换空闲的卡</td>
+<td>录像中的问题片段</td>
+<td>无法只去掉一小段</td>
+<td>标"排除"即可，导出时自动切开</td>
 </tr>
 <tr>
-<td>每步远慢于 1 秒</td>
-<td>卡被平台外的程序占用（12 月 3 日出现过，每步约 5 秒）；外部程序停止后会自动恢复，不用重新提交</td>
+<td>训练</td>
+<td>通用训练程序</td>
+<td>实验室镜像：RTC 训练、关节噪声、段尾裁剪、多卡分摊显存</td>
+</tr>
+<tr>
+<td>推理</td>
+<td>分块执行，块与块之间有停顿</td>
+<td>流畅升级版，动作衔接更顺</td>
+</tr>
+<tr>
+<td>可追溯</td>
+<td>—</td>
+<td>每次导出冻结当时的任务、标注和清洗报告</td>
 </tr>
 </tbody>
 </table>
-<h3 id="6-4-检查点与部署">6.4 检查点与部署</h3>
-<ul>
-<li>训练详情页"模型输出"里，每个步数一个文件夹（约 12 GB），下载后放在 <code>VLA/data/platform_ckpt/&lt;训练ID&gt;/&lt;步数&gt;/</code>。下载链接带有登录凭证，不要外传。</li>
-<li>推理服务：<code>VLA/data/infer_ioai/serve_lab_rtc.sh &lt;步数&gt;</code>，在本机 4090 上加载检查点，提供 RTC 推理。</li>
-<li>真机客户端：<code>examples/tron2/pi_client_rtc.py</code>。训练时加了 <code>--rtc-delay</code> 的模型，客户端设 <code>trained_rtc_mode: true</code>。</li>
-<li>真机操作现场必须有人，急停在手边；模式切换由现场人员操作。</li>
-</ul>
-<h2 id="进展">7. 当前数据与训练进展（截至 2026-12-04）</h2>
-<p><strong>数据。</strong> 主任务"荔枝采摘 · #333"共 275 条录像，约 1.9 小时（201,861 帧），3,113 个标注分段，全部人工审核：</p>
+<h2 id="数据">10. 当前数据</h2>
 <table>
 <thead>
 <tr>
@@ -666,57 +491,20 @@ bash 启动标注.sh
 </tr>
 <tr>
 <td>合计</td>
-<td></td>
+<td>275 条，约 1.9 小时，3,113 个标注分段</td>
 <td style="text-align: right;">243</td>
 <td style="text-align: right;">32</td>
 </tr>
 </tbody>
 </table>
-<p>最新的训练导出（v4）：训练集 369 段、161,441 帧；验证集 52 段、21,809 帧。</p>
-<p><strong>训练。</strong></p>
-<table>
-<thead>
-<tr>
-<th>训练</th>
-<th>数据</th>
-<th>配置</th>
-<th>状态</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>cef652c9</code>（12-02）</td>
-<td>#333 + #335</td>
-<td>RTC，2 万步</td>
-<td>已完成。上机测试第 5000 步和 10000 步：动作像固定轨迹，换画面测试显示模型几乎不看头部相机</td>
-</tr>
-<tr>
-<td><code>7ca93b16</code>（12-03）</td>
-<td>v4 四位置数据</td>
-<td>RTC + 子任务混练 + 关节噪声 + 段尾裁剪 + 4 卡分摊，3 万步</td>
-<td>进行中：12:40 到第 22,200 步，loss 0.0018，每步约 1 秒，预计 15:00 左右完成</td>
-</tr>
-</tbody>
-</table>
-<p>下一步：对 <code>7ca93b16</code> 的各个检查点做验证集评估和换画面测试，重点看模型是否更多地参考头部画面、空抓后能否主动张开重来，然后上机测试。</p>
-<h2 id="限制">8. 已知限制与下一步</h2>
-<p><strong>目前的限制：</strong></p>
+<h2 id="限制">11. 已知限制与下一步</h2>
+<p><strong>目前的限制：</strong> 平台只在本机运行、没有账号；界面一次导入一条；标注全人工；录像列表没有筛选和统计；训练要手动上传、手动提交，训练进度不在本平台显示。</p>
+<p><strong>下一步：</strong></p>
 <ol>
-<li>单机本地服务，没有账号和权限，只能在平台所在的电脑上使用。</li>
-<li>只支持 TRON2 18 维 + 三路相机的 MCAP；界面一次导入一条，批量导入要用脚本；关节数据有超过 100 ms 的间隙时整条拒绝（#337 有 9 条因此未导入）。</li>
-<li>标注完全靠人工；已有的自动预标注脚本（按夹爪开合、果柄判断抓取）还没接进界面。</li>
-<li>录像列表没有筛选、搜索和统计图表，录像多了以后查找不便。</li>
-<li>训练要手动上传数据、到逐际平台提交，训练进度和检查点不在本平台显示。</li>
-<li>离线评估、换画面测试是单独的脚本，结果没有在平台里展示。</li>
-<li>后台任务按顺序一个一个执行，不能取消；导出数据（目前约 33 GB）没有清理界面。</li>
-</ol>
-<p><strong>下一步计划：</strong></p>
-<ol>
-<li>接入逐际训练平台的接口：在本平台直接提交训练、查看日志和 loss 曲线、下载检查点，把采集、标注、训练连成一个完整流程。</li>
-<li>部署到实验室服务器，加账号和权限，多人同时标注。</li>
-<li>录像筛选与数据统计（各子任务时长、成功率、各位置的数据量）。</li>
-<li>自动预标注接入界面，人工只需核对。</li>
-<li>评估结果页面：每个检查点在验证集上的误差和换画面测试结果。</li>
+<li>在本平台直接提交训练、查看日志和 loss 曲线、下载 checkpoint，把采集、标注、训练连成一条线；</li>
+<li>部署到实验室服务器，多人同时标注；</li>
+<li>自动预标注（按夹爪开合、果柄判断抓取），人工只需核对；</li>
+<li>每个 checkpoint 的验证集评估结果在平台里展示。</li>
 </ol>
 <h2 id="文件">附录：文件位置</h2>
 <table>
@@ -728,16 +516,16 @@ bash 启动标注.sh
 </thead>
 <tbody>
 <tr>
-<td>平台代码</td>
-<td><code>/media/limx/SSD/wency_project/datecollect</code>（GitHub <code>SCAU-Smart-Orchard-Lab-402.github.io</code> 仓库的 <code>platform</code> 分支）</td>
+<td>数据平台代码</td>
+<td><code>wency_project/datecollect</code></td>
 </tr>
 <tr>
-<td>工作数据（标注、清理报告、导出）</td>
-<td><code>/media/limx/SSD/wency_project/datecollect/工作数据</code></td>
+<td>平台工作数据（标注、清洗报告、导出）</td>
+<td><code>wency_project/datecollect/工作数据</code></td>
 </tr>
 <tr>
-<td>本手册源文件</td>
-<td><code>datecollect/docs/平台使用手册.md</code>；平台内网页版在顶部"使用手册"</td>
+<td>本文源文件</td>
+<td><code>datecollect/docs/平台使用介绍.md</code>；平台顶部"使用手册"是网页版</td>
 </tr>
 <tr>
 <td>扰动录制规范</td>
@@ -745,19 +533,11 @@ bash 启动标注.sh
 </tr>
 <tr>
 <td>训练代码</td>
-<td><code>VLA工程部署/VLA</code>（GitHub <code>SCAU-Smart-Orchard-Lab-402/VLA</code>，分支 <code>VLA_wency</code>）</td>
+<td>实验室 VLA 仓库，分支 <code>VLA_wency</code></td>
 </tr>
 <tr>
-<td>训练镜像完整说明</td>
-<td><code>VLA/data/实验室训练镜像使用说明.md</code></td>
-</tr>
-<tr>
-<td>原始 MCAP 录像</td>
-<td><code>VLA/data/platform_mcap/</code></td>
-</tr>
-<tr>
-<td>上传到逐际平台的数据集</td>
-<td><code>VLA/data/platform_upload/</code></td>
+<td>演示视频</td>
+<td><code>vlavideo/自己训练/演示_从录制到推理_20261204.mp4</code></td>
 </tr>
 </tbody>
 </table>

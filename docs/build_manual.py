@@ -12,7 +12,7 @@ import markdown
 
 DOCS = Path(__file__).resolve().parent
 OUT = DOCS.parent / "datecollect/static/manual"
-PAGES = {"平台使用手册.md": "index.html", "扰动录制规范.md": "perturbation.html"}
+PAGES = {"平台使用介绍.md": "index.html", "扰动录制规范.md": "perturbation.html"}
 
 STYLE = """
 @page { size: A4; margin: 16mm 15mm 18mm; }
@@ -41,7 +41,7 @@ p:has(> img) { text-align: center; }
 .toc { background: #f7faf8; border: 1px solid var(--line); border-radius: 10px; padding: 12px 20px; margin: 18px 0; }
 .toc ul { margin: 2px 0; padding-left: 20px; }
 .toc > ul { padding-left: 4px; list-style: none; }
-.flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 14px 0 18px; break-inside: avoid; }
+.flow { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; margin: 14px 0 18px; break-inside: avoid; }
 .flow div { position: relative; border: 1px solid #b9dccb; background: var(--soft); border-radius: 10px;
   padding: 10px; text-align: center; }
 .flow div:not(:last-child)::after { content: "→"; position: absolute; right: -11px; top: 50%;
@@ -56,7 +56,7 @@ p:has(> img) { text-align: center; }
   h2 { margin-top: 26px; } img { max-height: 200mm; width: auto; } a { text-decoration: none; }
   .figure-pair { grid-template-columns: 62mm 1fr; } .figure-pair img { max-height: 150mm; }
   .flow { gap: 8px; } .flow div { padding: 8px 5px; } .flow span { font-size: 10.5px; } }
-@media screen and (max-width: 760px) { .flow, .figure-pair { grid-template-columns: 1fr; }
+@media screen and (max-width: 760px) { .flow { grid-auto-flow: row; } .figure-pair { grid-template-columns: 1fr; }
   .flow div:not(:last-child)::after { content: "↓"; right: 50%; top: auto; bottom: -15px; transform: none; } }
 """
 
@@ -86,7 +86,7 @@ def main():
         (OUT / target).write_text(render(name), encoding="utf-8")
         print(f"写入 {OUT / target}")
     if "--pdf" in sys.argv:
-        pdf = DOCS / "平台使用手册.pdf"
+        pdf = DOCS / "平台使用介绍.pdf"
         subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer",
                         f"--print-to-pdf={pdf}", (OUT / "index.html").as_uri()], check=True,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
