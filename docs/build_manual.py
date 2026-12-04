@@ -12,7 +12,8 @@ import markdown
 
 DOCS = Path(__file__).resolve().parent
 OUT = DOCS.parent / "datecollect/static/manual"
-PAGES = {"平台使用介绍.md": "index.html", "扰动录制规范.md": "perturbation.html"}
+PAGES = {"平台使用介绍.md": "index.html", "Platform_Guide_EN.md": "index_en.html", "扰动录制规范.md": "perturbation.html"}
+PDFS = {"index.html": "平台使用介绍.pdf", "index_en.html": "Platform_Guide_EN.pdf"}
 
 STYLE = """
 @page { size: A4; margin: 16mm 15mm 18mm; }
@@ -70,12 +71,14 @@ def render(name):
     text = text.replace("../datecollect/static/manual/img/", "img/")
     for source, target in PAGES.items():
         text = text.replace(f"]({source})", f"]({target})")
+    english = name.endswith("_EN.md")
     md = markdown.Markdown(extensions=["tables", "fenced_code", "attr_list", "md_in_html", "toc"],
-                           extension_configs={"toc": {"slugify": slugify, "toc_depth": "2-3", "title": "目录"}})
+                           extension_configs={"toc": {"slugify": slugify, "toc_depth": "2-3", "title": "Contents" if english else "目录"}})
     body = md.convert(text)
     title = re.search(r"^# (.+)$", text, re.MULTILINE).group(1)
-    back = "" if PAGES[name] == "index.html" else '<a class="back" href="index.html">← 使用手册</a>'
-    return (f'<!doctype html>\n<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n'
+    back = '<a class="back" href="index.html">← 使用手册</a>' if PAGES[name] == "perturbation.html" else ""
+    lang = "en" if english else "zh-CN"
+    return (f'<!doctype html>\n<html lang="{lang}">\n<head>\n<meta charset="utf-8">\n'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>{title}</title>\n'
             f"<style>{STYLE}</style>\n</head>\n<body>\n{back}\n{body}\n</body>\n</html>\n")
 
@@ -86,11 +89,12 @@ def main():
         (OUT / target).write_text(render(name), encoding="utf-8")
         print(f"写入 {OUT / target}")
     if "--pdf" in sys.argv:
-        pdf = DOCS / "平台使用介绍.pdf"
-        subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer",
-                        f"--print-to-pdf={pdf}", (OUT / "index.html").as_uri()], check=True,
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        print(f"写入 {pdf}")
+        for page, name in PDFS.items():
+            pdf = DOCS / name
+            subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer",
+                            f"--print-to-pdf={pdf}", (OUT / page).as_uri()], check=True,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            print(f"写入 {pdf}")
 
 
 if __name__ == "__main__":

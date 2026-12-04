@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRON2 Dual-Arm Lychee Picking VLA · Platform Guide</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 18mm; }
+:root { --ink: #193b35; --muted: #61786f; --line: #dfe8e3; --accent: #17765e; --soft: #eef7f2; }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 960px; padding: 32px 28px 64px; color: var(--ink);
+  font: 15px/1.75 "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif; }
+h1 { font-size: 30px; margin: 0 0 6px; color: var(--accent); }
+h2 { font-size: 22px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
+h3 { font-size: 17px; margin: 26px 0 8px; }
+h2, h3 { break-after: avoid; }
+a { color: var(--accent); }
+.doc-meta { color: var(--muted); margin: 0 0 18px; }
+code { font-family: "Noto Sans Mono CJK SC", ui-monospace, monospace; font-size: 0.88em; background: var(--soft);
+  padding: 1px 5px; border-radius: 4px; word-break: break-all; }
+pre { background: #f4f7f6; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; overflow-x: auto;
+  white-space: pre-wrap; word-break: break-all; break-inside: avoid; }
+pre code { background: none; padding: 0; }
+table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 13.5px; break-inside: avoid; }
+th, td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; vertical-align: top; }
+th { background: var(--soft); white-space: nowrap; }
+td:first-child { white-space: nowrap; }
+img { max-width: 100%; border: 1px solid var(--line); border-radius: 8px; display: block; margin: 10px auto;
+  break-inside: avoid; }
+p:has(> img) { text-align: center; }
+.toc { background: #f7faf8; border: 1px solid var(--line); border-radius: 10px; padding: 12px 20px; margin: 18px 0; }
+.toc ul { margin: 2px 0; padding-left: 20px; }
+.toc > ul { padding-left: 4px; list-style: none; }
+.flow { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; margin: 14px 0 18px; break-inside: avoid; }
+.flow div { position: relative; border: 1px solid #b9dccb; background: var(--soft); border-radius: 10px;
+  padding: 10px; text-align: center; }
+.flow div:not(:last-child)::after { content: "→"; position: absolute; right: -11px; top: 50%;
+  transform: translateY(-50%); color: var(--accent); font-weight: 700; }
+.flow b { display: block; color: var(--accent); }
+.flow span { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.figure-pair { display: grid; grid-template-columns: 300px 1fr; gap: 22px; align-items: start; break-inside: avoid; }
+.figure-pair img { margin: 0; }
+.back { position: fixed; top: 14px; right: 18px; background: white; border: 1px solid var(--line);
+  border-radius: 999px; padding: 4px 12px; font-size: 13px; text-decoration: none; }
+@media print { body { max-width: none; padding: 0; font-size: 13px; } .back { display: none; }
+  h2 { margin-top: 26px; } img { max-height: 200mm; width: auto; } a { text-decoration: none; }
+  .figure-pair { grid-template-columns: 62mm 1fr; } .figure-pair img { max-height: 150mm; }
+  .flow { gap: 8px; } .flow div { padding: 8px 5px; } .flow span { font-size: 10.5px; } }
+@media screen and (max-width: 760px) { .flow { grid-auto-flow: row; } .figure-pair { grid-template-columns: 1fr; }
+  .flow div:not(:last-child)::after { content: "↓"; right: 50%; top: auto; bottom: -15px; transform: none; } }
+</style>
+</head>
+<body>
+
+<h1 id="tron2-dual-arm-lychee-picking-vla-platform-guide">TRON2 Dual-Arm Lychee Picking VLA · Platform Guide</h1>
+<p class="doc-meta">Version 0.4 · 4 December 2026 · SCAU Smart Orchard Lab 402</p>
+
+<p>This guide follows the data through the pipeline, from robot recording to trained model weights, using one real recording as the running example. Companion video: <code>Demo_Recording_to_Inference_20261204_EN.mp4</code> (1080p, 110 s). A Chinese edition of both is also available.</p>
+<div class="toc"><span class="toctitle">Contents</span><ul>
+<li><a href="#pipeline">1. Pipeline</a></li>
+<li><a href="#record">2. Step 1: Record on the robot (MCAP)</a></li>
+<li><a href="#import">3. Step 2: Import into the platform</a></li>
+<li><a href="#label">4. Step 3: Label</a></li>
+<li><a href="#clean">5. Step 4: Clean the data</a></li>
+<li><a href="#export">6. Step 5: Export LeRobot</a></li>
+<li><a href="#training">7. Step 6: Load the VLA training image</a></li>
+<li><a href="#checkpoint">8. Step 7: Get the checkpoints</a></li>
+<li><a href="#advantages">9. Results and advantages</a></li>
+<li><a href="#data">10. Current data</a></li>
+<li><a href="#limits">11. Known limitations and next steps</a></li>
+<li><a href="#files">Appendix: file locations</a></li>
+</ul>
+</div>
+<h2 id="pipeline">1. Pipeline</h2>
+<div class="flow">
+<div><b>① Record</b><span>Teleoperation<br>3 cameras + 18-D joints</span></div>
+<div><b>② MCAP</b><span>Raw recording file</span></div>
+<div><b>③ Import & label</b><span>In-house data platform<br>per-arm subtasks</span></div>
+<div><b>④ Clean</b><span>Keep valid segments</span></div>
+<div><b>⑤ Export LeRobot</b><span>Train / validation</span></div>
+<div><b>⑥ Training image</b><span>π0.5 + RTC<br>4 × A100</span></div>
+<div><b>⑦ Checkpoint</b><span>Model weights<br>on-robot inference</span></div>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Where</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① Record</td>
+<td>TRON2 robot, teleoperation</td>
+<td>One recording per pick</td>
+</tr>
+<tr>
+<td>② MCAP</td>
+<td>Saved and downloaded from the capture platform</td>
+<td><code>.mcap</code> file: three camera streams, joint states and commands</td>
+</tr>
+<tr>
+<td>③ Import &amp; label</td>
+<td>In-house data platform (this platform)</td>
+<td>Per-frame subtask for each arm, success / failure, whether it may be learned</td>
+</tr>
+<tr>
+<td>④ Clean</td>
+<td>This platform</td>
+<td>Cleaning report: which frames of each recording can be trained on, and why</td>
+</tr>
+<tr>
+<td>⑤ Export LeRobot</td>
+<td>This platform</td>
+<td>LeRobot v2.1 dataset, with training and validation splits in separate folders</td>
+</tr>
+<tr>
+<td>⑥ Load training image</td>
+<td>GPU training platform (4 × A100)</td>
+<td>Training job</td>
+</tr>
+<tr>
+<td>⑦ Checkpoint</td>
+<td>GPU training platform → local inference server</td>
+<td>Model weights every 5,000 steps, deployed to the robot</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Running example:</strong> recording <code>#337 · Tron2_2026-12-02_11-54-35_0</code>, 955 frames (31.8 s). The left arm misses twice, grasps on the third try and places the lychee in the basket; the right arm holds the branch throughout. Recordings with a failure followed by a recovery are exactly the data that the usual approach throws away and that we can use.</p>
+<h2 id="record">2. Step 1: Record on the robot (MCAP)</h2>
+<p>The operator teleoperates TRON2 through one pick, starting and ending at the ready pose. After a miss the operator simply tries again without stopping the recording.</p>
+<p>Each recording is one MCAP file containing, for the same moments in time:</p>
+<table>
+<thead>
+<tr>
+<th>Content</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Three cameras</td>
+<td>Head, left wrist, right wrist; 640×480</td>
+</tr>
+<tr>
+<td>Joint states and commands</td>
+<td>Left arm 7 + left gripper + right arm 7 + right gripper + head 2 = 18 dimensions</td>
+</tr>
+<tr>
+<td>Timestamps</td>
+<td>On every message; used for alignment at import</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="The example recording, same moment on the head, left-wrist and right-wrist cameras" src="img/record_3cam.jpg" /></p>
+<h2 id="import">3. Step 2: Import into the platform</h2>
+<p>Start the platform (<code>bash 启动标注.sh</code>), open <a href="http://127.0.0.1:8765">http://127.0.0.1:8765</a>, choose a task and click "Import MCAP into task". Enter the MCAP path, a recording name and the task instruction.</p>
+<div class="figure-pair">
+<p><img alt="Import dialog" src="img/import_dlg.png" /></p>
+<div>
+<p>The import runs in the background. The platform:</p>
+<ul>
+<li>reorders the joints by name into the fixed 18-D layout;</li>
+<li>aligns the three cameras and the joints at 30 fps, using joint data no older than 100 ms and camera frames within 50 ms;</li>
+<li>rejects recordings with gaps instead of <strong>inventing data</strong>;</li>
+<li>records a fingerprint of the source file, so the same recording cannot be imported twice or end up in both the training and validation sets.</li>
+</ul>
+<p>Bulk imports (for example the 160 recordings of #337) call the same interface from a script.</p>
+</div>
+</div>
+<h2 id="label">4. Step 3: Label</h2>
+<p><img alt="Labeling view: three synced videos with one timeline per arm below" src="img/wsc_2.png" /></p>
+<p><strong>How to label.</strong> Play the video; when an arm starts a new phase, press the matching number key and a new subtask segment begins at the current frame. Each arm has its own timeline, and segment edges can be dragged to fine-tune.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Space</code></td>
+<td>Play / pause</td>
+<td><code>A</code> / <code>D</code></td>
+<td>Switch to left / right arm</td>
+</tr>
+<tr>
+<td><code>←</code> <code>→</code></td>
+<td>Previous / next frame</td>
+<td><code>P</code></td>
+<td>Perturbation gap start / end</td>
+</tr>
+<tr>
+<td><code>1</code>–<code>9</code></td>
+<td>Start that subtask on the current arm</td>
+<td><code>Ctrl</code> + <code>Z</code></td>
+<td>Undo</td>
+</tr>
+<tr>
+<td><code>Shift</code> + number</td>
+<td>Start that subtask on the other arm</td>
+<td><code>Delete</code></td>
+<td>Delete the selected segment</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Subtasks.</strong> The Chinese names are used for labeling; the English names go into the training instruction:</p>
+<table>
+<thead>
+<tr>
+<th>Subtask</th>
+<th>English</th>
+<th>Subtask</th>
+<th>English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>接近</td>
+<td>approach the lychee stem</td>
+<td>调整恢复</td>
+<td>adjust and retry</td>
+</tr>
+<tr>
+<td>扶枝</td>
+<td>hold the branch steady</td>
+<td>空闲</td>
+<td>stay still</td>
+</tr>
+<tr>
+<td>抓取</td>
+<td>grasp the lychee stem</td>
+<td>复位</td>
+<td>return to the ready pose</td>
+</tr>
+<tr>
+<td>观察</td>
+<td>check that the lychee is held</td>
+<td>待确认</td>
+<td>uncertain (never trained on)</td>
+</tr>
+<tr>
+<td>放置</td>
+<td>place the lychee into the basket</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Each segment also records</strong> its outcome (success / failure / uncertain), quality, use (learn / analysis only / exclude) and attempt number. When the whole recording is labeled, choose its overall outcome and split (training / validation), tick the human-review box and save.</p>
+<p><strong>Left-arm labels of the example recording:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Frames</th>
+<th>Subtask</th>
+<th>Label</th>
+<th>Trained on?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>188–255</td>
+<td>approach</td>
+<td>attempt 1</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>256–273</td>
+<td>grasp</td>
+<td>closed at the wrong spot: failure · excluded</td>
+<td><strong>no</strong></td>
+</tr>
+<tr>
+<td>274–353</td>
+<td>check</td>
+<td>pulls back empty, confirms the miss (attempt 2)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>354–461</td>
+<td>adjust and retry</td>
+<td>opens and re-approaches</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>462–479</td>
+<td>grasp</td>
+<td>wrong spot again: failure · excluded</td>
+<td><strong>no</strong></td>
+</tr>
+<tr>
+<td>480–661</td>
+<td>check, adjust and retry</td>
+<td>attempt 3</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>662–954</td>
+<td>grasp → check → place → reset</td>
+<td>success</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p>Right arm: approach (27–59) → hold the branch (60–828) → reset (829–954). Labeled this way, the model learns "notice the miss → open → try again" but never learns "close at the wrong spot".</p>
+<p><strong>Perturbation gap (new in v0.4).</strong> In some recordings a person deliberately moves the basket or the branch and the operator redirects, which teaches the model to watch the scene instead of replaying a memorized path. Pressing <code>P</code> once when the target starts moving and again when the operator starts redirecting excludes that short reaction gap (orange hatching below); the redirected motion afterwards is learned as usual.</p>
+<p><img alt="Perturbation gap" src="img/02_perturbation_timeline.png" /></p>
+<h2 id="clean">5. Step 4: Clean the data</h2>
+<p>Select recordings and click "04 Data cleaning". The platform computes the continuous segments of each recording that may be trained on:</p>
+<ul>
+<li>the recording must be human-reviewed and assigned to the training or validation split;</li>
+<li>a frame is trained on only if it is covered by a "valid + learn + success" segment (a recovery after a failure can be explicitly authorized);</li>
+<li>anything excluded, failed or uncertain cuts the recording; pieces are never spliced together, and pieces shorter than 50 frames are dropped;</li>
+<li>every camera's frame count is verified, and recordings from the same source cannot appear in both the training and validation sets.</li>
+</ul>
+<div class="figure-pair">
+<p><img alt="Cleaning report for the example recording" src="img/clean_dlg.png" /></p>
+<div>
+<p><strong>Result for the example recording:</strong></p>
+<ul>
+<li>955 frames in total, <strong>892 kept</strong>, 63 removed;</li>
+<li>the removed frames are the two closes at the wrong spot (36 frames) and the first 27 frames, where neither arm has started moving;</li>
+<li>the rest is split by attempt into 3 segments: attempt 1 [27, 255], attempt 2 [274, 461], attempt 3 [480, 954].</li>
+</ul>
+<p>The report gives the reason for every cut. Editing the labels afterwards invalidates the report, and the data must be cleaned again.</p>
+</div>
+</div>
+<h2 id="export">6. Step 5: Export LeRobot</h2>
+<p>Click "05 Export LeRobot" and choose the reviewed training mode. The platform <strong>actually trims the data tables and all three videos</strong> according to the cleaning result, and every segment becomes its own episode.</p>
+<p><img alt="Export LeRobot" src="img/export_dlg.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Exported content</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dataset/train</code>, <code>dataset/validation</code></td>
+<td>Training and validation sets, each a standalone LeRobot v2.1 dataset</td>
+</tr>
+<tr>
+<td>Per-frame <code>subtask_index_left</code> / <code>subtask_index_right</code></td>
+<td>Each arm's subtask, which training can add to the instruction</td>
+</tr>
+<tr>
+<td><code>meta/subtasks.jsonl</code></td>
+<td>Chinese and English subtask names</td>
+</tr>
+<tr>
+<td><code>meta/datecollect_annotations.json</code></td>
+<td>Which recording frames each episode came from, plus the full labels</td>
+</tr>
+</tbody>
+</table>
+<p>Current data (v4 export): 369 training episodes with 161,441 frames; 52 validation episodes with 21,809 frames.</p>
+<h2 id="training">7. Step 6: Load the VLA training image</h2>
+<p>Upload the <code>dataset/train</code> folder to the GPU training platform, choose "custom image", load the lab training image <code>tron2_openpi_train:pi05-v6</code> and train on 4 A100 GPUs.</p>
+<div class="figure-pair">
+<p><img alt="Training settings" src="img/train_dlg.png" /></p>
+<div>
+<p>Click "06 Training image &amp; submission" at the top of the platform:</p>
+<ol>
+<li>copy the image address and the entrypoint;</li>
+<li>fill in the experiment name, total steps and checkpoint interval, tick the training options, and copy the generated launch arguments;</li>
+<li>on the GPU training platform, upload the dataset, create a training job and paste the image address, entrypoint and launch arguments. Ask the administrator for the image registry account.</li>
+</ol>
+<p><strong>What the image contains:</strong> the lab's openpi-based training code (with the TRON2 18-D adaptation), the π0.5 base weights and the Python environment. About 25 GB, with no data or accounts inside.</p>
+</div>
+</div>
+<p><strong>Options the lab image adds over a generic trainer:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--rtc-delay 10</code></td>
+<td>Simulates inference delay during training (RTC), so chunks join smoothly on the robot</td>
+</tr>
+<tr>
+<td><code>--subtask-dropout 0.5</code></td>
+<td>Adds each arm's current subtask to the instruction; half of the samples get only the overall task</td>
+</tr>
+<tr>
+<td><code>--state-noise 0.1</code></td>
+<td>Adds noise to the joint state, so the model relies more on the images and less on memorized joint values</td>
+</tr>
+<tr>
+<td><code>--trim-cut-tails</code></td>
+<td>Does not use the last 49 frames of a cut segment as samples, so the model does not learn to "stop here"</td>
+</tr>
+<tr>
+<td><code>--fsdp-devices 4</code></td>
+<td>Shards the training state across 4 GPUs, from 50 GiB to 12.5 GiB per GPU</td>
+</tr>
+</tbody>
+</table>
+<h2 id="checkpoint">8. Step 7: Get the checkpoints</h2>
+<p>After submission the log shows the image pull, then normalization statistics (about 26 minutes), then <code>Step 0</code>, <code>Step 100</code> and so on. The loss is printed every 100 steps and a checkpoint (about 12 GB) is saved every 5,000 steps.</p>
+<p><img alt="Training loss" src="img/loss_curve.png" /></p>
+<p>Current run (275 recordings, 160k frames, 30,000 steps): at 13:20 it had reached step 24,300, with the loss down from 0.16 to 0.0016 at about 1 second per step; it is expected to finish around 15:00.</p>
+<p>After downloading a checkpoint, start the inference server on the local RTX 4090 and connect the robot client. An operator must be present at the robot with the emergency stop at hand.</p>
+<h2 id="advantages">9. Results and advantages</h2>
+<p><img alt="Smooth inference: approach the stem → grasp → place into the basket (real time, at 8, 16 and 24 s)" src="img/infer_smooth.jpg" /></p>
+<p>Seconds 64–96 of the demo video show one complete pick on the robot: the trained checkpoint drives TRON2 with smooth inference, which computes the next chunk while the current one executes, so there is no pause between chunks. The right arm holds the branch; the left arm approaches the stem, grasps, places the lychee into the basket, and both arms return to the ready pose.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Usual approach</th>
+<th>Our pipeline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Failed recordings</td>
+<td>Whole recording marked failed and dropped</td>
+<td>Only the failed close is removed; the recovery after a miss is still learned (example: 892 of 955 frames kept)</td>
+</tr>
+<tr>
+<td>Dual-arm labels</td>
+<td>One timeline</td>
+<td>One timeline per arm, split with number keys during playback</td>
+</tr>
+<tr>
+<td>Subtasks</td>
+<td>Training sees only the overall task</td>
+<td>Per-arm subtask on every frame, mixed with the overall task</td>
+</tr>
+<tr>
+<td>Problem moments inside a recording</td>
+<td>Cannot remove just a short piece</td>
+<td>Mark it "exclude"; the export cuts it out automatically</td>
+</tr>
+<tr>
+<td>Training</td>
+<td>Generic trainer</td>
+<td>Lab image: RTC training, joint-state noise, tail trimming, multi-GPU sharding</td>
+</tr>
+<tr>
+<td>Inference</td>
+<td>Chunks run one by one with pauses</td>
+<td>Smooth inference, continuous motion</td>
+</tr>
+<tr>
+<td>Traceability</td>
+<td>—</td>
+<td>Every export freezes the task, labels and cleaning report used</td>
+</tr>
+</tbody>
+</table>
+<h2 id="data">10. Current data</h2>
+<table>
+<thead>
+<tr>
+<th>Capture task</th>
+<th>Content</th>
+<th style="text-align: right;">Train</th>
+<th style="text-align: right;">Validation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#333</td>
+<td>One position, mostly first-try successes</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>#335</td>
+<td>Includes misses and recoveries</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>#337</td>
+<td>Four different positions, includes misses</td>
+<td style="text-align: right;">131</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>275 recordings, about 1.9 hours, 3,113 labeled segments</td>
+<td style="text-align: right;">243</td>
+<td style="text-align: right;">32</td>
+</tr>
+</tbody>
+</table>
+<h2 id="limits">11. Known limitations and next steps</h2>
+<p><strong>Current limitations:</strong> the platform runs on one local machine without user accounts; recordings are imported one at a time in the interface; labeling is fully manual; the recording list has no filters or statistics; training data must be uploaded and jobs submitted by hand, and training progress is not shown in the platform.</p>
+<p><strong>Next steps:</strong></p>
+<ol>
+<li>Submit training, follow logs and loss curves, and download checkpoints directly from this platform, joining capture, labeling and training into one flow;</li>
+<li>deploy on a lab server so several people can label at once;</li>
+<li>automatic pre-labeling (grasp detection from gripper opening and the lychee stem), with people only checking the result;</li>
+<li>show each checkpoint's validation results in the platform.</li>
+</ol>
+<h2 id="files">Appendix: file locations</h2>
+<table>
+<thead>
+<tr>
+<th>Content</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data platform code</td>
+<td><code>wency_project/datecollect</code></td>
+</tr>
+<tr>
+<td>Platform working data (labels, cleaning reports, exports)</td>
+<td><code>wency_project/datecollect/工作数据</code></td>
+</tr>
+<tr>
+<td>Source of this guide</td>
+<td><code>datecollect/docs/Platform_Guide_EN.md</code>; Chinese edition <code>平台使用介绍.md</code></td>
+</tr>
+<tr>
+<td>Perturbation recording guide (Chinese)</td>
+<td><code>datecollect/docs/扰动录制规范.md</code></td>
+</tr>
+<tr>
+<td>Training code</td>
+<td>Lab VLA repository, branch <code>VLA_wency</code></td>
+</tr>
+<tr>
+<td>Demo videos</td>
+<td><code>vlavideo/自己训练/Demo_Recording_to_Inference_20261204_EN.mp4</code> and the Chinese edition</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>
