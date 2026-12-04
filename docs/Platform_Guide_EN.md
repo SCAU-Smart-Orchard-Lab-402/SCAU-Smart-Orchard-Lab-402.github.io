@@ -1,8 +1,8 @@
-# TRON2 Dual-Arm Lychee Picking VLA · Platform Guide
+# Any Robot Arm, Embodied Intelligence · Platform Guide
 
 <p class="doc-meta">Version 0.4 · 4 December 2026 · SCAU Smart Orchard Lab 402</p>
 
-This guide follows the data through the pipeline, from robot recording to trained model weights, using one real recording as the running example. Companion video: `Demo_Recording_to_Inference_20261204_EN.mp4` (1080p, 132 s). A Chinese edition of both is also available.
+The platform is not tied to a robot brand or a training recipe: any robot arm that provides URDF, state feedback, control and camera interfaces goes through the same capture → label → train → infer pipeline. Using lychee picking on the lab's own dual-arm robot as the example, this guide follows the data through the pipeline, from robot recording to trained model weights, using one real recording as the running example. Companion video: `Demo_Recording_to_Inference_20261204_EN.mp4` (1080p, 141 s). A Chinese edition of both is also available.
 
 [TOC]
 
@@ -20,7 +20,7 @@ This guide follows the data through the pipeline, from robot recording to traine
 
 | Step | Where | Output |
 |---|---|---|
-| ① Record | TRON2 robot, teleoperation | One recording per pick |
+| ① Record | Our own dual-arm robot, teleoperation | One recording per pick |
 | ② MCAP | Saved and downloaded from the capture platform | `.mcap` file: three camera streams, joint states and commands |
 | ③ Import & label | In-house data platform (this platform) | Per-frame subtask for each arm, success / failure, whether it may be learned |
 | ④ Clean | This platform | Cleaning report: which frames of each recording can be trained on, and why |
@@ -28,11 +28,22 @@ This guide follows the data through the pipeline, from robot recording to traine
 | ⑥ Load training image | GPU training platform (4 × A100) | Training job |
 | ⑦ Checkpoint | GPU training platform → local inference server | Model weights every 5,000 steps, deployed to the robot |
 
-**Running example:** recording `#337 · Tron2_2026-12-02_11-54-35_0`, 955 frames (31.8 s). The left arm misses twice, grasps on the third try and places the lychee in the basket; the right arm holds the branch throughout. Recordings with a failure followed by a recovery are exactly the data that the usual approach throws away and that we can use.
+**Running example:** recording `#337 · 2026-12-02 11:54:35`, 955 frames (31.8 s). The left arm misses twice, grasps on the third try and places the lychee in the basket; the right arm holds the branch throughout. Recordings with a failure followed by a recovery are exactly the data that the usual approach throws away and that we can use.
+
+### Any other robot arm works the same way
+
+Lychee picking is only the first case. For a different arm, provide the four interfaces below; labeling, cleaning, export, training and inference stay exactly the same:
+
+| Interface | What to provide |
+|---|---|
+| Robot description | URDF, degrees of freedom, joint names and frames |
+| State and control | Joint-state topics, plus joint, end-effector or velocity commands |
+| Vision | Number of cameras, resolution and timestamps |
+| Safety | Joint limits, timeouts and emergency stop |
 
 ## 2. Step 1: Record on the robot (MCAP) {#record}
 
-The operator teleoperates TRON2 through one pick, starting and ending at the ready pose. After a miss the operator simply tries again without stopping the recording.
+The operator teleoperates the dual-arm robot through one pick, starting and ending at the ready pose. After a miss the operator simply tries again without stopping the recording.
 
 Each recording is one MCAP file containing, for the same moments in time:
 
@@ -152,7 +163,7 @@ Current data (v4 export): 369 training episodes with 161,441 frames; 52 validati
 
 ## 7. Step 6: Load the VLA training image {#training}
 
-Upload the `dataset/train` folder to the GPU training platform, choose "custom image", load the lab training image `tron2_openpi_train:pi05-v6` and train on 4 A100 GPUs.
+Upload the `dataset/train` folder to the GPU training platform, choose "custom image", load the lab VLA training image `pi05-v6` and train on 4 A100 GPUs.
 
 <div class="figure-pair" markdown="1">
 
@@ -166,7 +177,7 @@ Click "06 Training image & submission" at the top of the platform:
 2. fill in the experiment name, total steps and checkpoint interval, tick the training options, and copy the generated launch arguments;
 3. on the GPU training platform, upload the dataset, create a training job and paste the image address, entrypoint and launch arguments. Ask the administrator for the image registry account.
 
-**What the image contains:** the lab's openpi-based training code (with the TRON2 18-D adaptation), the π0.5 base weights and the Python environment. About 25 GB, with no data or accounts inside.
+**What the image contains:** the lab's openpi-based training code (with the 18-D dual-arm adaptation), the π0.5 base weights and the Python environment. About 25 GB, with no data or accounts inside.
 
 </div>
 </div>
@@ -195,7 +206,7 @@ After downloading a checkpoint, start the inference server on the local RTX 4090
 
 ![Smooth inference: approach the stem → grasp → place into the basket (real time, at 8, 16 and 24 s)](../datecollect/static/manual/img/infer_smooth.jpg)
 
-Seconds 79–111 of the demo video show one complete pick on the robot: the trained checkpoint drives TRON2 with smooth inference, which computes the next chunk while the current one executes, so there is no pause between chunks. The right arm holds the branch; the left arm approaches the stem, grasps, places the lychee into the basket, and both arms return to the ready pose.
+Seconds 79–111 of the demo video show one complete pick on the robot: the trained checkpoint drives the dual-arm robot with smooth inference, which computes the next chunk while the current one executes, so there is no pause between chunks. The right arm holds the branch; the left arm approaches the stem, grasps, places the lychee into the basket, and both arms return to the ready pose.
 
 | | Usual approach | Our pipeline |
 |---|---|---|
@@ -216,11 +227,21 @@ Seconds 79–111 of the demo video show one complete pick on the robot: the trai
 | #337 | Four different positions, includes misses | 131 | 20 |
 | Total | 275 recordings, about 1.9 hours, 3,113 labeled segments | 243 | 32 |
 
-## 11. Known limitations and next steps {#limits}
+## 11. Next: reinforcement learning and simulation {#next}
+
+Today the model learns only from human demonstrations. Next, a simulation platform and reinforcement learning join the same interfaces, so the model can practise and improve beyond the demonstrations:
+
+| | What | Why |
+|---|---|---|
+| Simulation platform | Digital twins of the arm and the tree; randomized lighting, leaves and fruit positions | Practice data at scale; risky motions are tried in simulation first |
+| Reinforcement learning | Autonomous rollouts with human correction; value / advantage learning | Knows which steps went well and which to fix; failures and recoveries become improvement signals |
+| Closed loop | Learn basics from demos → practise in simulation → fine-tune on the robot → new data returns to the data platform | Keeps improving with use; same interfaces for any robot arm |
+
+## 12. Known limitations and near-term plans {#limits}
 
 **Current limitations:** the platform runs on one local machine without user accounts; recordings are imported one at a time in the interface; labeling is fully manual; the recording list has no filters or statistics; training data must be uploaded and jobs submitted by hand, and training progress is not shown in the platform.
 
-**Next steps:**
+**Near-term plans:**
 
 1. Submit training, follow logs and loss curves, and download checkpoints directly from this platform, joining capture, labeling and training into one flow;
 2. deploy on a lab server so several people can label at once;

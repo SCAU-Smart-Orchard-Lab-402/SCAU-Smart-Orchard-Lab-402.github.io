@@ -101,7 +101,7 @@
   </div>
   <dialog id="import-dialog" aria-labelledby="import-title">
     <div class="section-heading"><h2 id="import-title">导入录像</h2><button id="close-import" type="button" aria-label="关闭导入窗口">✕</button></div>
-    <p id="import-owner" class="selection-summary"></p><p class="hint">固定 TRON2 夹爪 18D · 三路相机。导入后绑定当前任务；不会生成标签。</p>
+    <p id="import-owner" class="selection-summary"></p><p class="hint">固定 18 维双臂夹爪 · 三路相机。导入后绑定当前任务；不会生成标签。</p>
     <form id="import-form"><fieldset id="import-fields"><label for="import-source">MCAP 本地路径 / 云端 HTTPS 链接</label><input id="import-source" required autocomplete="off" placeholder="/绝对路径/录像.mcap 或 https://…"><p class="hint">本地路径指服务所在机器。支持公开直链及可提取 ds.url 的 studio 页面；不支持需要登录的数据页。</p><label for="import-name">录像名称</label><input id="import-name" required maxlength="160" placeholder="例如：荔枝采摘 · 第一次"><label for="import-prompt">全任务文本</label><textarea id="import-prompt" required rows="3" placeholder="填写这段录像的完整任务指令"></textarea><button id="import-submit" type="submit" class="primary wide">开始导入</button></fieldset></form>
     <div id="import-progress" class="job-progress" hidden><progress id="import-bar" max="100" value="0"></progress><p id="import-message" role="status" aria-live="polite"></p><button id="resume-import" type="button" hidden>继续查看任务</button></div>
     <details class="advanced"><summary>高级 · 注册已有 LeRobot 目录</summary><form id="register-form"><fieldset id="register-fields"><label for="register-path">本地目录</label><input id="register-path" required placeholder="/绝对路径/LeRobot"><label for="register-name">名称</label><input id="register-name" required maxlength="160"><button type="submit" class="secondary wide">注册目录</button></fieldset></form><p id="register-status" class="hint" role="status"></p></details>
@@ -121,7 +121,7 @@
     <div class="copy-row"><code id="training-image"></code><button type="button" class="text-button" data-copy="training-image">复制</button></div>
     <table class="info-table"><tbody>
       <tr><th>版本</th><td><b>pi05-v6</b>（推荐）：在 v5 基础上增加多卡分摊显存 <code>--fsdp-devices</code> 和显存比例 <code>--mem-fraction</code>。v5：子任务指令、段尾裁剪、关节状态噪声。v4：读数据提速。</td></tr>
-      <tr><th>镜像内容</th><td>实验室 tron2_openpi 训练代码、Python 环境、π0.5 基础权重 pi05_base、分词器。约 25 GB，不含任何数据或账号。</td></tr>
+      <tr><th>镜像内容</th><td>实验室 VLA 训练代码、Python 环境、π0.5 基础权重 pi05_base、分词器。约 25 GB，不含任何数据或账号。</td></tr>
       <tr><th>Entrypoint</th><td><div class="copy-row"><code id="training-entrypoint">bash /root/tron2_openpi/scripts/cloud_train_entrypoint_portable.sh</code><button type="button" class="text-button" data-copy="training-entrypoint">复制</button></div></td></tr>
     </tbody></table>
     <h3>2. 生成启动参数</h3>

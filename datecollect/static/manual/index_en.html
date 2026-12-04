@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TRON2 Dual-Arm Lychee Picking VLA · Platform Guide</title>
+<title>Any Robot Arm, Embodied Intelligence · Platform Guide</title>
 <style>
 @page { size: A4; margin: 16mm 15mm 18mm; }
 :root { --ink: #193b35; --muted: #61786f; --line: #dfe8e3; --accent: #17765e; --soft: #eef7f2; }
@@ -52,12 +52,15 @@ p:has(> img) { text-align: center; }
 </head>
 <body>
 
-<h1 id="tron2-dual-arm-lychee-picking-vla-platform-guide">TRON2 Dual-Arm Lychee Picking VLA · Platform Guide</h1>
+<h1 id="any-robot-arm-embodied-intelligence-platform-guide">Any Robot Arm, Embodied Intelligence · Platform Guide</h1>
 <p class="doc-meta">Version 0.4 · 4 December 2026 · SCAU Smart Orchard Lab 402</p>
 
-<p>This guide follows the data through the pipeline, from robot recording to trained model weights, using one real recording as the running example. Companion video: <code>Demo_Recording_to_Inference_20261204_EN.mp4</code> (1080p, 132 s). A Chinese edition of both is also available.</p>
+<p>The platform is not tied to a robot brand or a training recipe: any robot arm that provides URDF, state feedback, control and camera interfaces goes through the same capture → label → train → infer pipeline. Using lychee picking on the lab's own dual-arm robot as the example, this guide follows the data through the pipeline, from robot recording to trained model weights, using one real recording as the running example. Companion video: <code>Demo_Recording_to_Inference_20261204_EN.mp4</code> (1080p, 141 s). A Chinese edition of both is also available.</p>
 <div class="toc"><span class="toctitle">Contents</span><ul>
-<li><a href="#pipeline">1. Pipeline</a></li>
+<li><a href="#pipeline">1. Pipeline</a><ul>
+<li><a href="#any-other-robot-arm-works-the-same-way">Any other robot arm works the same way</a></li>
+</ul>
+</li>
 <li><a href="#record">2. Step 1: Record on the robot (MCAP)</a></li>
 <li><a href="#import">3. Step 2: Import into the platform</a></li>
 <li><a href="#label">4. Step 3: Label</a></li>
@@ -67,7 +70,8 @@ p:has(> img) { text-align: center; }
 <li><a href="#checkpoint">8. Step 7: Get the checkpoints</a></li>
 <li><a href="#advantages">9. Results and advantages</a></li>
 <li><a href="#data">10. Current data</a></li>
-<li><a href="#limits">11. Known limitations and next steps</a></li>
+<li><a href="#next">11. Next: reinforcement learning and simulation</a></li>
+<li><a href="#limits">12. Known limitations and near-term plans</a></li>
 <li><a href="#files">Appendix: file locations</a></li>
 </ul>
 </div>
@@ -93,7 +97,7 @@ p:has(> img) { text-align: center; }
 <tbody>
 <tr>
 <td>① Record</td>
-<td>TRON2 robot, teleoperation</td>
+<td>Our own dual-arm robot, teleoperation</td>
 <td>One recording per pick</td>
 </tr>
 <tr>
@@ -128,9 +132,37 @@ p:has(> img) { text-align: center; }
 </tr>
 </tbody>
 </table>
-<p><strong>Running example:</strong> recording <code>#337 · Tron2_2026-12-02_11-54-35_0</code>, 955 frames (31.8 s). The left arm misses twice, grasps on the third try and places the lychee in the basket; the right arm holds the branch throughout. Recordings with a failure followed by a recovery are exactly the data that the usual approach throws away and that we can use.</p>
+<p><strong>Running example:</strong> recording <code>#337 · 2026-12-02 11:54:35</code>, 955 frames (31.8 s). The left arm misses twice, grasps on the third try and places the lychee in the basket; the right arm holds the branch throughout. Recordings with a failure followed by a recovery are exactly the data that the usual approach throws away and that we can use.</p>
+<h3 id="any-other-robot-arm-works-the-same-way">Any other robot arm works the same way</h3>
+<p>Lychee picking is only the first case. For a different arm, provide the four interfaces below; labeling, cleaning, export, training and inference stay exactly the same:</p>
+<table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>What to provide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Robot description</td>
+<td>URDF, degrees of freedom, joint names and frames</td>
+</tr>
+<tr>
+<td>State and control</td>
+<td>Joint-state topics, plus joint, end-effector or velocity commands</td>
+</tr>
+<tr>
+<td>Vision</td>
+<td>Number of cameras, resolution and timestamps</td>
+</tr>
+<tr>
+<td>Safety</td>
+<td>Joint limits, timeouts and emergency stop</td>
+</tr>
+</tbody>
+</table>
 <h2 id="record">2. Step 1: Record on the robot (MCAP)</h2>
-<p>The operator teleoperates TRON2 through one pick, starting and ending at the ready pose. After a miss the operator simply tries again without stopping the recording.</p>
+<p>The operator teleoperates the dual-arm robot through one pick, starting and ending at the ready pose. After a miss the operator simply tries again without stopping the recording.</p>
 <p>Each recording is one MCAP file containing, for the same moments in time:</p>
 <table>
 <thead>
@@ -362,7 +394,7 @@ p:has(> img) { text-align: center; }
 </table>
 <p>Current data (v4 export): 369 training episodes with 161,441 frames; 52 validation episodes with 21,809 frames.</p>
 <h2 id="training">7. Step 6: Load the VLA training image</h2>
-<p>Upload the <code>dataset/train</code> folder to the GPU training platform, choose "custom image", load the lab training image <code>tron2_openpi_train:pi05-v6</code> and train on 4 A100 GPUs.</p>
+<p>Upload the <code>dataset/train</code> folder to the GPU training platform, choose "custom image", load the lab VLA training image <code>pi05-v6</code> and train on 4 A100 GPUs.</p>
 <div class="figure-pair">
 <p><img alt="Training settings" src="img/train_dlg.png" /></p>
 <div>
@@ -372,7 +404,7 @@ p:has(> img) { text-align: center; }
 <li>fill in the experiment name, total steps and checkpoint interval, tick the training options, and copy the generated launch arguments;</li>
 <li>on the GPU training platform, upload the dataset, create a training job and paste the image address, entrypoint and launch arguments. Ask the administrator for the image registry account.</li>
 </ol>
-<p><strong>What the image contains:</strong> the lab's openpi-based training code (with the TRON2 18-D adaptation), the π0.5 base weights and the Python environment. About 25 GB, with no data or accounts inside.</p>
+<p><strong>What the image contains:</strong> the lab's openpi-based training code (with the 18-D dual-arm adaptation), the π0.5 base weights and the Python environment. About 25 GB, with no data or accounts inside.</p>
 </div>
 </div>
 <p><strong>Options the lab image adds over a generic trainer:</strong></p>
@@ -413,7 +445,7 @@ p:has(> img) { text-align: center; }
 <p>After downloading a checkpoint, start the inference server on the local RTX 4090 and connect the robot client. An operator must be present at the robot with the emergency stop at hand.</p>
 <h2 id="advantages">9. Results and advantages</h2>
 <p><img alt="Smooth inference: approach the stem → grasp → place into the basket (real time, at 8, 16 and 24 s)" src="img/infer_smooth.jpg" /></p>
-<p>Seconds 79–111 of the demo video show one complete pick on the robot: the trained checkpoint drives TRON2 with smooth inference, which computes the next chunk while the current one executes, so there is no pause between chunks. The right arm holds the branch; the left arm approaches the stem, grasps, places the lychee into the basket, and both arms return to the ready pose.</p>
+<p>Seconds 79–111 of the demo video show one complete pick on the robot: the trained checkpoint drives the dual-arm robot with smooth inference, which computes the next chunk while the current one executes, so there is no pause between chunks. The right arm holds the branch; the left arm approaches the stem, grasps, places the lychee into the basket, and both arms return to the ready pose.</p>
 <table>
 <thead>
 <tr>
@@ -497,9 +529,37 @@ p:has(> img) { text-align: center; }
 </tr>
 </tbody>
 </table>
-<h2 id="limits">11. Known limitations and next steps</h2>
+<h2 id="next">11. Next: reinforcement learning and simulation</h2>
+<p>Today the model learns only from human demonstrations. Next, a simulation platform and reinforcement learning join the same interfaces, so the model can practise and improve beyond the demonstrations:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>What</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simulation platform</td>
+<td>Digital twins of the arm and the tree; randomized lighting, leaves and fruit positions</td>
+<td>Practice data at scale; risky motions are tried in simulation first</td>
+</tr>
+<tr>
+<td>Reinforcement learning</td>
+<td>Autonomous rollouts with human correction; value / advantage learning</td>
+<td>Knows which steps went well and which to fix; failures and recoveries become improvement signals</td>
+</tr>
+<tr>
+<td>Closed loop</td>
+<td>Learn basics from demos → practise in simulation → fine-tune on the robot → new data returns to the data platform</td>
+<td>Keeps improving with use; same interfaces for any robot arm</td>
+</tr>
+</tbody>
+</table>
+<h2 id="limits">12. Known limitations and near-term plans</h2>
 <p><strong>Current limitations:</strong> the platform runs on one local machine without user accounts; recordings are imported one at a time in the interface; labeling is fully manual; the recording list has no filters or statistics; training data must be uploaded and jobs submitted by hand, and training progress is not shown in the platform.</p>
-<p><strong>Next steps:</strong></p>
+<p><strong>Near-term plans:</strong></p>
 <ol>
 <li>Submit training, follow logs and loss curves, and download checkpoints directly from this platform, joining capture, labeling and training into one flow;</li>
 <li>deploy on a lab server so several people can label at once;</li>

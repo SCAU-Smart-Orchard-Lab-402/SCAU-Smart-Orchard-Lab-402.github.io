@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TRON2 双臂荔枝采摘 VLA · 平台使用介绍</title>
+<title>任何机械臂，接入具身智能 · 平台使用介绍</title>
 <style>
 @page { size: A4; margin: 16mm 15mm 18mm; }
 :root { --ink: #193b35; --muted: #61786f; --line: #dfe8e3; --accent: #17765e; --soft: #eef7f2; }
@@ -52,12 +52,15 @@ p:has(> img) { text-align: center; }
 </head>
 <body>
 
-<h1 id="tron2-双臂荔枝采摘-vla-平台使用介绍">TRON2 双臂荔枝采摘 VLA · 平台使用介绍</h1>
+<h1 id="任何机械臂-接入具身智能-平台使用介绍">任何机械臂，接入具身智能 · 平台使用介绍</h1>
 <p class="doc-meta">版本 v0.4 · 2026 年 12 月 4 日 · SCAU 智慧果园实验室 402</p>
 
-<p>本文按数据实际走过的顺序，介绍从机器人录制到训练出模型权重的完整流程，并用一条真实录像做例子。配套演示视频：<code>演示_从录制到推理_20261204.mp4</code>（1080p，132 秒）；英文版文档和视频见 <code>Platform_Guide_EN.pdf</code>、<code>Demo_Recording_to_Inference_20261204_EN.mp4</code>。</p>
+<p>本平台不绑定机器人品牌，也不锁定训练流程：任何机械臂只要提供 URDF、状态反馈、控制和相机接口，就能走通同一条"采集 → 标注 → 训练 → 推理"的链路。本文以实验室自研双臂机械臂采摘荔枝为例，按数据实际走过的顺序，介绍从机器人录制到训练出模型权重的完整流程，并用一条真实录像做例子。配套演示视频：<code>演示_从录制到推理_20261204.mp4</code>（1080p，141 秒）；英文版文档和视频见 <code>Platform_Guide_EN.pdf</code>、<code>Demo_Recording_to_Inference_20261204_EN.mp4</code>。</p>
 <div class="toc"><span class="toctitle">目录</span><ul>
-<li><a href="#流程">1. 整体流程</a></li>
+<li><a href="#流程">1. 整体流程</a><ul>
+<li><a href="#换一台机械臂也一样">换一台机械臂也一样</a></li>
+</ul>
+</li>
 <li><a href="#录制">2. 第一步：在机器上录制数据（MCAP）</a></li>
 <li><a href="#导入">3. 第二步：导入平台</a></li>
 <li><a href="#标注">4. 第三步：标注</a></li>
@@ -67,7 +70,8 @@ p:has(> img) { text-align: center; }
 <li><a href="#权重">8. 第七步：得到 checkpoint</a></li>
 <li><a href="#优势">9. 效果对比与我们的优势</a></li>
 <li><a href="#数据">10. 当前数据</a></li>
-<li><a href="#限制">11. 已知限制与下一步</a></li>
+<li><a href="#下一步">11. 下一步：接入强化学习与仿真平台</a></li>
+<li><a href="#限制">12. 已知限制与近期计划</a></li>
 <li><a href="#文件">附录：文件位置</a></li>
 </ul>
 </div>
@@ -93,7 +97,7 @@ p:has(> img) { text-align: center; }
 <tbody>
 <tr>
 <td>① 录制</td>
-<td>TRON2 机器人，遥操作</td>
+<td>自研双臂机械臂，遥操作</td>
 <td>每次采摘一条录像</td>
 </tr>
 <tr>
@@ -128,9 +132,37 @@ p:has(> img) { text-align: center; }
 </tr>
 </tbody>
 </table>
-<p><strong>本文的例子：</strong> 录像 <code>#337 · Tron2_2026-12-02_11-54-35_0</code>，共 955 帧（31.8 秒）。左臂前两次都抓空了，第三次抓到并放进果框；右臂全程扶住枝条。这类"失败后纠正"的录像，正是常规做法会整条丢掉、而我们能用上的数据。</p>
+<p><strong>本文的例子：</strong> 录像 <code>#337 · 2026-12-02 11:54:35</code>，共 955 帧（31.8 秒）。左臂前两次都抓空了，第三次抓到并放进果框；右臂全程扶住枝条。这类"失败后纠正"的录像，正是常规做法会整条丢掉、而我们能用上的数据。</p>
+<h3 id="换一台机械臂也一样">换一台机械臂也一样</h3>
+<p>荔枝采摘只是第一个案例。换成别的机械臂，只需要按下面四项提供接口，后面的标注、清洗、导出、训练和推理完全不用改：</p>
+<table>
+<thead>
+<tr>
+<th>接口</th>
+<th>需要提供</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>描述机器人</td>
+<td>URDF、自由度、关节名称和坐标系</td>
+</tr>
+<tr>
+<td>状态与控制</td>
+<td>关节状态的话题，以及关节、末端或速度控制指令</td>
+</tr>
+<tr>
+<td>视觉</td>
+<td>相机路数、分辨率和时间戳</td>
+</tr>
+<tr>
+<td>安全</td>
+<td>关节限位、超时和急停</td>
+</tr>
+</tbody>
+</table>
 <h2 id="录制">2. 第一步：在机器上录制数据（MCAP）</h2>
-<p>操作员遥操作 TRON2 完成一次采摘，从准备姿态开始录，回到准备姿态、停稳后停录。中途抓空就接着重试，不停录。</p>
+<p>操作员遥操作双臂机械臂完成一次采摘，从准备姿态开始录，回到准备姿态、停稳后停录。中途抓空就接着重试，不停录。</p>
 <p>每条录像保存为一个 MCAP 文件，同一时刻记录：</p>
 <table>
 <thead>
@@ -362,7 +394,7 @@ p:has(> img) { text-align: center; }
 </table>
 <p>目前的数据（v4 导出）：训练集 369 段、161,441 帧，验证集 52 段、21,809 帧。</p>
 <h2 id="训练">7. 第六步：加载 VLA 训练镜像</h2>
-<p>把 <code>dataset/train</code> 文件夹上传到 GPU 训练平台，选择"自定义镜像"，加载实验室训练镜像 <code>tron2_openpi_train:pi05-v6</code>，用 4 张 A100 训练。</p>
+<p>把 <code>dataset/train</code> 文件夹上传到 GPU 训练平台，选择"自定义镜像"，加载实验室 VLA 训练镜像 <code>pi05-v6</code>，用 4 张 A100 训练。</p>
 <div class="figure-pair">
 <p><img alt="填写训练信息" src="img/train_dlg.png" /></p>
 <div>
@@ -372,7 +404,7 @@ p:has(> img) { text-align: center; }
 <li>填实验名、总步数、存档间隔，勾选训练选项，复制自动生成的启动参数；</li>
 <li>在 GPU 训练平台上传数据集、新建训练，粘贴镜像地址、Entrypoint 和启动参数。镜像仓库的账号和密码向管理员索取。</li>
 </ol>
-<p><strong>镜像里有什么：</strong> 实验室基于 openpi 的训练代码（含 TRON2 18 维适配）、π0.5 基础权重、Python 环境。约 25 GB，不含任何数据或账号。</p>
+<p><strong>镜像里有什么：</strong> 实验室基于 openpi 的训练代码（含 18 维双臂适配）、π0.5 基础权重、Python 环境。约 25 GB，不含任何数据或账号。</p>
 </div>
 </div>
 <p><strong>实验室镜像比通用训练多出的选项：</strong></p>
@@ -413,7 +445,7 @@ p:has(> img) { text-align: center; }
 <p>下载 checkpoint 后，在本机 4090 上启动推理服务，真机客户端连上即可控制机器人。真机操作现场必须有人，急停在手边。</p>
 <h2 id="优势">9. 效果对比与我们的优势</h2>
 <p><img alt="流畅版推理：接近果梗 → 抓取 → 放进果框（原速，第 8、16、24 秒）" src="img/infer_smooth.jpg" /></p>
-<p>演示视频第 79～111 秒是完整的一次上机采摘：加载训练得到的 checkpoint，用流畅版推理控制 TRON2。流畅版在执行当前动作的同时计算下一段，衔接处不停顿；右臂扶住枝条，左臂接近果梗、抓取、放进果框后双臂复位。</p>
+<p>演示视频第 79～111 秒是完整的一次上机采摘：加载训练得到的 checkpoint，用流畅版推理控制双臂机械臂。流畅版在执行当前动作的同时计算下一段，衔接处不停顿；右臂扶住枝条，左臂接近果梗、抓取、放进果框后双臂复位。</p>
 <table>
 <thead>
 <tr>
@@ -497,9 +529,37 @@ p:has(> img) { text-align: center; }
 </tr>
 </tbody>
 </table>
-<h2 id="限制">11. 已知限制与下一步</h2>
+<h2 id="下一步">11. 下一步：接入强化学习与仿真平台</h2>
+<p>目前模型只从人的示范里学。下一步把仿真平台和强化学习接进同一套接口，让模型在示范之外自己练习、自己改进：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>做什么</th>
+<th>带来什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仿真平台</td>
+<td>机械臂和果树的数字孪生场景；域随机化光照、枝叶和果实位置</td>
+<td>大批量生成练习数据；危险动作先在仿真里试</td>
+</tr>
+<tr>
+<td>强化学习</td>
+<td>自主 rollout 加人工纠正；Value / Advantage 学习</td>
+<td>知道哪一步做得好、哪一步该改；失败和恢复都变成改进信号</td>
+</tr>
+<tr>
+<td>闭环</td>
+<td>示范学基础 → 仿真里大量练 → 真机上微调 → 新数据回到数据平台</td>
+<td>越用越好；同一套接口，任何机械臂都能用</td>
+</tr>
+</tbody>
+</table>
+<h2 id="限制">12. 已知限制与近期计划</h2>
 <p><strong>目前的限制：</strong> 平台只在本机运行、没有账号；界面一次导入一条；标注全人工；录像列表没有筛选和统计；训练要手动上传、手动提交，训练进度不在本平台显示。</p>
-<p><strong>下一步：</strong></p>
+<p><strong>近期计划：</strong></p>
 <ol>
 <li>在本平台直接提交训练、查看日志和 loss 曲线、下载 checkpoint，把采集、标注、训练连成一条线；</li>
 <li>部署到实验室服务器，多人同时标注；</li>
