@@ -2,7 +2,7 @@
 
 <p class="doc-meta">Version 0.4 · 4 December 2026 · SCAU Smart Orchard Lab 402</p>
 
-This guide follows the data through the pipeline, from robot recording to trained model weights, using one real recording as the running example. Companion video: `Demo_Recording_to_Inference_20261204_EN.mp4` (1080p, 110 s). A Chinese edition of both is also available.
+This guide follows the data through the pipeline, from robot recording to trained model weights, using one real recording as the running example. Companion video: `Demo_Recording_to_Inference_20261204_EN.mp4` (1080p, 132 s). A Chinese edition of both is also available.
 
 [TOC]
 
@@ -195,7 +195,7 @@ After downloading a checkpoint, start the inference server on the local RTX 4090
 
 ![Smooth inference: approach the stem → grasp → place into the basket (real time, at 8, 16 and 24 s)](../datecollect/static/manual/img/infer_smooth.jpg)
 
-Seconds 64–96 of the demo video show one complete pick on the robot: the trained checkpoint drives TRON2 with smooth inference, which computes the next chunk while the current one executes, so there is no pause between chunks. The right arm holds the branch; the left arm approaches the stem, grasps, places the lychee into the basket, and both arms return to the ready pose.
+Seconds 79–111 of the demo video show one complete pick on the robot: the trained checkpoint drives TRON2 with smooth inference, which computes the next chunk while the current one executes, so there is no pause between chunks. The right arm holds the branch; the left arm approaches the stem, grasps, places the lychee into the basket, and both arms return to the ready pose.
 
 | | Usual approach | Our pipeline |
 |---|---|---|
