@@ -154,7 +154,8 @@ def clean(projects, project_id, request, progress):
         frozen, rows = [], []
         for ref in selected:
             row = {**ref, "length": 0, "eligible_frames": 0, "excluded_frames": 0, "split": "review",
-                   "outcome": "uncertain", "reviewed": False, "segments": [], "reasons": [], "errors": []}
+                   "outcome": "uncertain", "reviewed": False, "perturbations": 0, "segments": [], "reasons": [],
+                   "errors": []}
             try:
                 key, episode = identity(ref)
                 source = projects.service.dataset(key, fresh=True)
@@ -163,6 +164,7 @@ def clean(projects, project_id, request, progress):
                 frozen.append(item)
                 doc = item["annotation"]
                 row.update({field: doc[field] for field in ("split", "outcome", "reviewed")})
+                row["perturbations"] = sum(1 for interval in doc["intervals"] if interval.get("perturbation"))
                 row["source_group"] = item["source_group"]
             except Exception as exc:  # noqa: BLE001 -- retain per-record failure in the report
                 row["errors"].append(f"读取失败：{exc}")
@@ -221,6 +223,7 @@ def clean(projects, project_id, request, progress):
               "eligible_frames": eligible, "total_frames": sum(row["length"] for row in rows),
               "excluded_frames": sum(row["excluded_frames"] for row in rows),
               "segment_count": sum(len(row["segments"]) for row in rows), "by_split": counts,
+              "perturbation_count": sum(row["perturbations"] for row in rows),
               "recordings": rows, "warnings": warnings,
               "can_export": eligible > 0 and not any(row["errors"] for row in rows)}
     with projects.lock(project_id):
@@ -280,6 +283,16 @@ def subtask_lanes(intervals, subtask_ids, begin, end):
                         np.where(passive["left"], right, np.where(passive["right"], left, -1)))
     combined[(counts["left"] == 0) & (counts["right"] == 0)] = -1
     return {"subtask_index": combined, "subtask_index_left": left, "subtask_index_right": right}
+
+
+def perturbation_edges(intervals, begin, end):
+    """Whether the source frame just before / after an exported segment lies in a perturbation gap."""
+    gaps = [item for item in intervals if item.get("perturbation")]
+
+    def covered(frame):
+        return any(item["start"] <= frame <= item["end"] for item in gaps)
+
+    return {"after_perturbation": covered(begin - 1), "before_perturbation": covered(end + 1)}
 
 
 def source_contract(source):
@@ -361,6 +374,7 @@ def write_dataset(projects, root, segments, snapshot, name, split, mode, progres
                          "source_global_indices": [int(scalar(x)) for x in table["index"].to_pylist()],
                          "source_task_indices": [int(scalar(x)) for x in table["task_index"].to_pylist()],
                          "source_timestamps": [float(scalar(x)) for x in table["timestamp"].to_pylist()],
+                         **perturbation_edges(annotation["intervals"], begin, end),
                          "annotation": annotation, "annotation_hash": item["annotation_hash"], "segment": segment})
         global_index += n
         progress(10 + 70 * (out_ep + 1) / len(segments), f"写入 {split or 'archive'} 独立 episode")
@@ -382,6 +396,8 @@ def write_dataset(projects, root, segments, snapshot, name, split, mode, progres
         "project": project, "report_id": snapshot.get("id"), "report_hash": snapshot.get("report_hash"),
         "policy": "training仅清理通过的独立连续段；archive完整保留，不表示人工训练许可。",
         "subtask_policy": "仅一个区间覆盖时赋索引，重叠/未知为-1；原区间未裁剪保存在annotation。",
+        "perturbation_policy": "扰动空档（perturbation=true）不进入训练；after_perturbation=true 的 episode "
+                               "从操作员开始改道处开始，before_perturbation=true 的 episode 在目标被移动前结束。",
         "episodes": mappings})
     check = Dataset(root)
     for ep in check.episodes:

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>荔枝采摘：扰动录制与标注规范（datecollect v0.4）</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 18mm; }
+:root { --ink: #193b35; --muted: #61786f; --line: #dfe8e3; --accent: #17765e; --soft: #eef7f2; }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 960px; padding: 32px 28px 64px; color: var(--ink);
+  font: 15px/1.75 "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif; }
+h1 { font-size: 30px; margin: 0 0 6px; color: var(--accent); }
+h2 { font-size: 22px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
+h3 { font-size: 17px; margin: 26px 0 8px; }
+h2, h3 { break-after: avoid; }
+a { color: var(--accent); }
+.doc-meta { color: var(--muted); margin: 0 0 18px; }
+code { font-family: "Noto Sans Mono CJK SC", ui-monospace, monospace; font-size: 0.88em; background: var(--soft);
+  padding: 1px 5px; border-radius: 4px; word-break: break-all; }
+pre { background: #f4f7f6; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; overflow-x: auto;
+  white-space: pre-wrap; word-break: break-all; break-inside: avoid; }
+pre code { background: none; padding: 0; }
+table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 13.5px; break-inside: avoid; }
+th, td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; vertical-align: top; }
+th { background: var(--soft); white-space: nowrap; }
+td:first-child { white-space: nowrap; }
+img { max-width: 100%; border: 1px solid var(--line); border-radius: 8px; display: block; margin: 10px auto;
+  break-inside: avoid; }
+p:has(> img) { text-align: center; }
+.toc { background: #f7faf8; border: 1px solid var(--line); border-radius: 10px; padding: 12px 20px; margin: 18px 0; }
+.toc ul { margin: 2px 0; padding-left: 20px; }
+.toc > ul { padding-left: 4px; list-style: none; }
+.flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 14px 0 18px; break-inside: avoid; }
+.flow div { position: relative; border: 1px solid #b9dccb; background: var(--soft); border-radius: 10px;
+  padding: 10px; text-align: center; }
+.flow div:not(:last-child)::after { content: "→"; position: absolute; right: -11px; top: 50%;
+  transform: translateY(-50%); color: var(--accent); font-weight: 700; }
+.flow b { display: block; color: var(--accent); }
+.flow span { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.figure-pair { display: grid; grid-template-columns: 300px 1fr; gap: 22px; align-items: start; break-inside: avoid; }
+.figure-pair img { margin: 0; }
+.back { position: fixed; top: 14px; right: 18px; background: white; border: 1px solid var(--line);
+  border-radius: 999px; padding: 4px 12px; font-size: 13px; text-decoration: none; }
+@media print { body { max-width: none; padding: 0; font-size: 13px; } .back { display: none; }
+  h2 { margin-top: 26px; } img { max-height: 200mm; width: auto; } a { text-decoration: none; }
+  .figure-pair { grid-template-columns: 62mm 1fr; } .figure-pair img { max-height: 150mm; }
+  .flow { gap: 8px; } .flow div { padding: 8px 5px; } .flow span { font-size: 10.5px; } }
+@media screen and (max-width: 760px) { .flow, .figure-pair { grid-template-columns: 1fr; }
+  .flow div:not(:last-child)::after { content: "↓"; right: 50%; top: auto; bottom: -15px; transform: none; } }
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← 使用手册</a>
+<h1 id="荔枝采摘-扰动录制与标注规范-datecollect-v0-4">荔枝采摘：扰动录制与标注规范（datecollect v0.4）</h1>
+<h2 id="1-为什么要录扰动">1. 为什么要录扰动</h2>
+<p>之前的换画面测试发现，模型主要看关节状态和腕部相机，几乎不看头部相机，上机像在走固定轨迹。原因是训练录像的场景几乎一样：知道手臂现在在哪，就能猜出下一步，不用看画面。</p>
+<p>扰动录像里，手臂走到半路时目标被人挪开，操作员接着把动作做到新位置。于是同一个手臂姿态之后，有的录像直走，有的左拐，有的右拐，取决于目标此刻在画面里的位置。模型要猜准动作，就必须看画面、跟着目标走。</p>
+<p>它和已经在做的"多位置采集""关节状态加噪声"是同一个方向：前两者只让每条录像的起点不同，扰动是在一条录像中途改变目标。</p>
+<h2 id="2-录哪几种扰动">2. 录哪几种扰动</h2>
+<table>
+<thead>
+<tr>
+<th>扰动</th>
+<th>什么时候做</th>
+<th>怎么做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>挪果框</td>
+<td>左臂夹着荔枝移向果框的途中，夹爪离框还有 15 cm 以上</td>
+<td>平移 10～30 cm，或原地转 15°～45°；一次挪到位，1 秒内放稳</td>
+</tr>
+<tr>
+<td>推枝条</td>
+<td>左臂接近果梗的途中，夹爪离果梗还有 10 cm 以上，右臂还没扶住枝条</td>
+<td>轻推枝条，让果串偏开 5～15 cm，然后松手</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>大约每 3～4 条录像里有 1 条加扰动，其余照常录。扰动太多，模型会学得犹豫。</li>
+<li>一条录像最多扰动 1～2 次。方向（左右前后）、距离和时机要轮换，不要每次都一样。</li>
+<li>建议在 tron2data 上为扰动录像单独建一个采集任务（例如"扰动"），并在现场表格记下每条的扰动内容。</li>
+</ul>
+<h2 id="3-现场怎么录">3. 现场怎么录</h2>
+<p><strong>操作员（遥操作）</strong></p>
+<ul>
+<li>看到目标被挪开后，直接从当前位置改道去新位置。不要停下来等，也不要退回起点重来。</li>
+<li>扰动后照常完成放置和复位。改道失败（比如没放进框）也照实录完，不要停录。</li>
+</ul>
+<p><strong>扰动的人</strong></p>
+<ul>
+<li>只动果框或枝条，不碰机器人；挪完手尽快离开画面。</li>
+<li>夹爪离目标很近（10 cm 以内）时不要扰动，避免碰撞和夹手。</li>
+<li>现场必须有人守在急停旁。</li>
+</ul>
+<h2 id="4-在-datecollect-里怎么标">4. 在 datecollect 里怎么标</h2>
+<ol>
+<li>先按平常的方法，用数字键标出各阶段。<strong>改道后的那段继续用原来的子任务</strong>（例如还是"放置"），不要标成"调整恢复"：阶段没变，只是目标挪了。"调整恢复"只留给空抓后的重试。</li>
+<li>定位到目标<strong>开始被移动</strong>的那一帧，按 <code>P</code>；再定位到操作员<strong>开始改道</strong>的那一帧，再按 <code>P</code>。平台会生成一段"扰动空档"：双臂、用途为排除、时间轴上显示为橙色斜纹。</li>
+<li>在这段的备注里补一句扰动内容，例如"扰动：果框右移 20 cm"。</li>
+<li>如果扰动后没完成（没放进框等），失败的那段照常标失败、排除，其余部分保留。</li>
+</ol>
+<p>扰动空档只能是"排除"或"仅分析"，平台不允许把它改成"动作学习"。</p>
+<p><img alt="扰动空档在时间轴上的样子" src="img/02_perturbation_timeline.png" /></p>
+<h2 id="5-为什么要排除扰动空档">5. 为什么要排除扰动空档</h2>
+<p>扰动那一刻前后有两小段数据有问题：</p>
+<ol>
+<li><strong>反应空档：</strong> 目标已经挪了，操作员还没反应过来，手臂还在往旧位置走。这时画面里目标在新位置，动作却朝着旧位置，等于教模型"看到目标挪了也先不管"。这段就是扰动空档，直接排除。</li>
+<li><strong>扰动前约 1.7 秒：</strong> 每一帧要学的答案是接下来 50 帧（约 1.7 秒）的动作，里面包含了扰动后的改道。可在这些时刻目标还没被挪，模型从画面里不可能预知，只能学成一个含糊的平均动作。</li>
+</ol>
+<p>清理时，录像在扰动空档处切成前后两段。训练时加 <code>--trim-cut-tails</code>（v5 及以后的镜像），前一段的最后 49 帧不作为样本起点，第二种问题也就去掉了。</p>
+<h2 id="6-导出后能看到什么">6. 导出后能看到什么</h2>
+<ul>
+<li>清理报告的统计卡片里有"扰动空档"数量，每条录像也会记录各自的扰动次数。</li>
+<li>导出的 <code>meta/datecollect_annotations.json</code> 里，每个 episode 带两个标记，可以用 <code>after_perturbation</code> 把"扰动后改道"的片段单独挑出来，做专门的验证：<ul>
+<li><code>before_perturbation: true</code>：这一段在目标被移动之前结束；</li>
+<li><code>after_perturbation: true</code>：这一段从操作员开始改道处开始。</li>
+</ul>
+</li>
+</ul>
+<h2 id="7-训练后怎么验收">7. 训练后怎么验收</h2>
+<ul>
+<li><strong>离线：</strong> 在验证集里 <code>after_perturbation</code> 的片段上，看模型预测的动作是不是朝着新位置。</li>
+<li><strong>真机：</strong> 现场挪一下果框，看机器人能不能改道放进去。现场必须有人守在急停旁。</li>
+</ul>
+</body>
+</html>

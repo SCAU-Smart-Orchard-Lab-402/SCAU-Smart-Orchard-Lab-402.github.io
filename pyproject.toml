@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "datecollect"
-version = "0.3.0"
+version = "0.4.0"
 description = "SCAU embodied data platform: task annotation, audited cleaning and LeRobot export"
 requires-python = ">=3.11"
 dependencies = [

@@ -170,6 +170,18 @@ body.zoomed { overflow: hidden; }
 .subtask-editor-row { padding: 4px 16px 14px; margin: 12px 0; border: 1px solid var(--line); border-radius: 12px; background: #f7faf8; }
 .subtask-editor-row small { display: block; overflow-wrap: anywhere; }
 #project-dialog, #bind-dialog { width: min(720px, 94vw); }
+#training-dialog { width: min(860px, 94vw); }
+#training-dialog h3 { margin: 18px 0 8px; font-size: 15px; }
+#training-command { font-family: ui-monospace, "Noto Sans Mono CJK SC", monospace; font-size: 12px; margin-bottom: 8px; }
+.copy-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.copy-row code, .training-steps code, .info-table code { word-break: break-all; font-size: 12px; background: var(--soft); padding: 1px 5px; border-radius: 5px; }
+.info-table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 13px; }
+.info-table th { width: 88px; text-align: left; vertical-align: top; color: var(--muted); font-weight: 600; padding: 6px 8px 6px 0; }
+.info-table td { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.training-form .check-label { margin: 4px 0; }
+.training-steps { padding-left: 20px; margin: 0; display: grid; gap: 6px; font-size: 13px; }
+.header-link { color: var(--accent); font-weight: 600; text-decoration: none; font-size: 13px; }
+.header-link:hover { text-decoration: underline; }
 #clean-dialog, #export-dialog { width: min(830px, 94vw); }
 .report-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
 .report-stats > div { display: grid; gap: 6px; padding: 18px; background: #edf6ef; border: 1px solid #d5e7db; border-radius: 12px; }
@@ -229,6 +241,9 @@ body.zoomed { overflow: hidden; }
 .segment.blocked { background: repeating-linear-gradient(135deg, var(--seg) 0 6px, color-mix(in srgb, var(--seg) 55%, white) 6px 12px); }
 .segment.shared { outline: 1px dashed #0006; outline-offset: -3px; }
 .segment.selected { box-shadow: 0 0 0 2px var(--ink), inset 0 0 0 1px #fff8; z-index: 2; }
+.segment.perturbation { top: 0; bottom: 0; z-index: 1; color: #6b3a00; background: repeating-linear-gradient(45deg, #f6a03c 0 5px, #ffe2bd 5px 10px); box-shadow: inset 0 0 0 1px #c46c00; }
+.segment.perturbation.selected { z-index: 2; }
+.perturb-marker { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px dashed #d46b00; pointer-events: none; z-index: 4; }
 .segment-handle { position: absolute; top: 0; bottom: 0; width: 8px; cursor: ew-resize; z-index: 3; }
 .segment-handle.handle-start { left: 0; }
 .segment-handle.handle-end { right: 0; }

@@ -280,6 +280,25 @@ def test_gap_training_exact_values_videos_sidecar_source_unchanged(setup):
     assert not service.annotation_path(key, 0).exists()
 
 
+def test_perturbation_gap_blocks_training_and_marks_neighbours(setup):
+    _, app, _, key = setup
+    projects = app.state.projects
+    p = new_project(projects, key)
+    for bad in (mark(perturbation=True), mark(perturbation=True, usage="review")):
+        with pytest.raises(ValueError, match="扰动空档"):
+            annotation([bad])
+    gap = mark(40, 49, id="gap", label="扰动空档", usage="exclude", perturbation=True)
+    projects.save_annotation(p["id"], key, 0, annotation([mark(0, 119), gap]))
+    report = clean_one(projects, p, key)
+    assert report["perturbation_count"] == 1 and report["recordings"][0]["perturbations"] == 1
+    assert [(s["start"], s["end"]) for s in report["recordings"][0]["segments"]] == [(0, 39), (50, 119)]
+    result = export_task(projects, p["id"], TaskExportRequest(name="扰动切段", mode="training", report_id=report["id"]),
+                         lambda *_: None)
+    sidecar = load_json(Path(result["directory"]) / "train/meta/datecollect_annotations.json")
+    edges = [(item["before_perturbation"], item["after_perturbation"]) for item in sidecar["episodes"]]
+    assert edges == [(True, False), (False, True)]
+
+
 def test_split_isolation_and_same_source_leakage(setup, tmp_path):
     _, app, service, key = setup
     projects = app.state.projects

@@ -6,7 +6,6 @@ from pydantic import Field, model_validator
 
 from .schema import RecordingSelection, StrictModel
 
-
 IDLE_SUBTASK = "idle"
 ARMS = ("left", "right")
 
@@ -73,6 +72,9 @@ class TaskInterval(StrictModel):
     role: Literal["normal", "recovery"] = "normal"
     quality: Literal["valid", "invalid", "review"] = "review"
     allow_failure_learning: bool = Field(default=False, strict=True)
+    # From the moment a person moves the target until the operator starts redirecting: images already
+    # show the new target while actions still head for the old one, so these frames must block training.
+    perturbation: bool = Field(default=False, strict=True)
 
     @model_validator(mode="after")
     def validate_interval(self):
@@ -80,6 +82,8 @@ class TaskInterval(StrictModel):
             raise ValueError("结束帧不能小于开始帧，标签不能为空")
         if self.allow_failure_learning and (self.role != "recovery" or not self.note.strip()):
             raise ValueError("允许失败学习必须指定 recovery 并填写非空说明")
+        if self.perturbation and (self.usage not in ("exclude", "analysis") or self.allow_failure_learning):
+            raise ValueError("扰动空档只能标为排除或仅分析，不能参与动作学习")
         return self
 
 

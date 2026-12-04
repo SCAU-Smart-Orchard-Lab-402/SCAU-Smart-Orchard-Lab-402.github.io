@@ -11,9 +11,9 @@
 <body>
   <header class="topbar" id="topbar">
     <a class="brand" href="#workspace"><span class="brand-icon" aria-hidden="true">荔</span><span>SCAU-具身智能数据采集平台<small>具身数据工作台 · 水果类型：荔枝</small></span></a>
-    <div class="header-actions"><span class="fruit-badge">荔枝</span><button type="button" disabled title="云端训练暂未开放">云端训练 · 暂未开放</button></div>
+    <div class="header-actions"><span class="fruit-badge">荔枝</span><a class="header-link" href="/static/manual/index.html" target="_blank" rel="noopener">使用手册</a><button id="open-training" type="button" class="secondary">06 训练镜像与提交</button></div>
   </header>
-  <nav class="steps" aria-label="操作步骤"><span>01 创建训练任务</span><span>02 导入 MCAP</span><b>03 有效 / 成功 / 失败标注</b><span>04 数据清理</span><span>05 导出 LeRobot</span></nav>
+  <nav class="steps" aria-label="操作步骤"><span>01 创建训练任务</span><span>02 导入 MCAP</span><b>03 有效 / 成功 / 失败标注</b><span>04 数据清理</span><span>05 导出 LeRobot</span><span>06 平台训练</span></nav>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar" aria-label="录像列表">
       <label for="project-select">当前训练任务</label><select id="project-select"><option value="">请选择任务</option></select>
@@ -56,7 +56,7 @@
             </div>
             <div class="hotkey-bar" id="hotkey-bar" aria-label="子任务快捷键"></div>
           </section>
-          <div class="keyboard-help" id="keyboard-help"><span><kbd>Space</kbd> 播放 / 暂停</span><span><kbd>←</kbd> <kbd>→</kbd> 逐帧</span><span><kbd>1</kbd>–<kbd>9</kbd> 当前手臂切分</span><span><kbd>Shift</kbd>+数字 另一只手臂</span><span><kbd>A</kbd> / <kbd>D</kbd> 切换左 / 右臂</span><span><kbd>Delete</kbd> 删除选中段</span><span><kbd>Ctrl</kbd>+<kbd>Z</kbd> 撤销</span><span><kbd>Esc</kbd> 取消选中</span><span><kbd>I</kbd> / <kbd>O</kbd> 手动起止</span></div>
+          <div class="keyboard-help" id="keyboard-help"><span><kbd>Space</kbd> 播放 / 暂停</span><span><kbd>←</kbd> <kbd>→</kbd> 逐帧</span><span><kbd>1</kbd>–<kbd>9</kbd> 当前手臂切分</span><span><kbd>Shift</kbd>+数字 另一只手臂</span><span><kbd>A</kbd> / <kbd>D</kbd> 切换左 / 右臂</span><span><kbd>P</kbd> 扰动空档起点 / 终点</span><span><kbd>Delete</kbd> 删除选中段</span><span><kbd>Ctrl</kbd>+<kbd>Z</kbd> 撤销</span><span><kbd>Esc</kbd> 取消选中</span><span><kbd>I</kbd> / <kbd>O</kbd> 手动起止</span></div>
           <details id="technical-details" class="advanced"><summary>高级 · 数据详情</summary><pre id="dataset-detail">尚未选择录像</pre><button id="load-sample" type="button" disabled>读取当前帧 state / action</button><pre id="sample-content">按需读取，不影响播放。</pre></details>
         </section>
         <aside class="annotation-panel" id="annotation-panel" aria-label="分段标注">
@@ -85,6 +85,7 @@
                 <label for="interval-label">分段标签</label><input id="interval-label" required maxlength="200" autocomplete="off" placeholder="默认使用子任务名称">
                 <div class="two-fields"><div><label for="interval-attempt">第几次尝试</label><input id="interval-attempt" type="number" min="1" step="1" value="1" required></div><div><label for="interval-role">动作角色</label><select id="interval-role"><option value="normal">常规</option><option value="recovery">调整恢复</option></select></div></div>
                 <label class="check-label"><input id="interval-failure-learning" type="checkbox">显式允许此失败恢复段参与动作学习</label>
+                <label class="check-label"><input id="interval-perturbation" type="checkbox">扰动空档：目标被人为移动起，到操作员开始改道为止（只能排除或仅分析）</label>
                 <label for="interval-note">备注 / 失败恢复学习说明</label><textarea id="interval-note" rows="2" maxlength="4000"></textarea>
                 <p class="policy-note">失败段要参与训练，需要：动作角色为调整恢复、勾选上面的授权、填写说明。不确定、待审核、仅分析、排除的分段都不进入训练。</p>
               </details>
@@ -113,6 +114,46 @@
   <dialog id="project-dialog" aria-labelledby="project-dialog-title"><div class="section-heading"><h2 id="project-dialog-title">创建训练任务</h2><button id="close-project" type="button" aria-label="关闭任务编辑">✕</button></div><p class="hint">水果：荔枝 · 仅组织数据，不启动模型训练。</p><form id="project-form"><fieldset id="project-fields"><label for="project-name">任务名称</label><input id="project-name" required maxlength="200"><label for="project-instruction">总任务 prompt</label><textarea id="project-instruction" required rows="3" maxlength="4000" placeholder="例如：摘取成熟荔枝并放入收集容器"></textarea><h3>子任务模板与判定标准</h3><p id="template-hint" class="hint">不添加自定义模板时使用默认 10 项：接近、扶枝、抓取、摘取、观察、搬运、放置、调整恢复、空闲、待确认（均带英文）。</p><div id="subtask-editor"></div><button id="add-subtask" type="button" class="secondary">＋ 添加子任务模板</button><p class="hint">改名保留原 ID。已引用的模板不删除；模板不会自动产生录像标签。</p><button type="submit" class="primary wide">保存任务</button></fieldset></form><p id="project-form-status" class="hint" role="status"></p></dialog>
   <dialog id="bind-dialog" aria-labelledby="bind-title"><div class="section-heading"><h2 id="bind-title">加入已注册录像</h2><button id="close-bind" type="button" aria-label="关闭加入录像窗口">✕</button></div><p id="bind-owner" class="selection-summary"></p><p class="policy-note">来自全局录像库，默认全部不勾选。仅建立任务关联，任务标注初始为空白；旧 v0.2 标签独立存储且不会复制或修改。</p><form id="bind-form"><fieldset id="bind-fields"><div id="bind-recordings" class="binding-list"></div><button id="bind-submit" type="submit" class="primary wide">将勾选录像加入当前任务</button></fieldset></form><p id="bind-status" class="hint" role="status"></p></dialog>
   <dialog id="clean-dialog" aria-labelledby="clean-title"><div class="section-heading"><h2 id="clean-title">04 数据清理</h2><button id="close-clean" type="button" aria-label="关闭清理窗口">✕</button></div><p class="policy-note">清理生成可审计报告，不删除源文件或标注。仅保留人工审核通过的有效连续动作段；阻断区间优先，不跨间隙或尝试拼接。</p><p id="clean-selection" class="selection-summary"></p><form id="clean-form"><fieldset id="clean-fields"><label for="clean-horizon">最短连续片段帧数（horizon）</label><input id="clean-horizon" type="number" required min="1" max="10000" step="1" value="50"><button type="submit" class="primary wide">开始清理选中录像</button></fieldset></form><div id="clean-progress" class="job-progress" hidden><progress id="clean-bar" max="100" value="0"></progress><p id="clean-message" role="status" aria-live="polite"></p><button id="resume-clean" type="button" hidden>继续查看任务</button></div><div id="clean-result" role="status"><p class="empty">尚无报告。保存草稿并勾选录像后开始清理。</p></div></dialog>
+  <dialog id="training-dialog" aria-labelledby="training-title">
+    <div class="section-heading"><h2 id="training-title">06 训练镜像与平台提交</h2><button id="close-training" type="button" aria-label="关闭训练说明">✕</button></div>
+    <p class="policy-note">本平台不直接启动训练：把 05 导出的 <code>dataset/train</code> 文件夹上传到逐际训练平台，用实验室镜像提交。训练用的是逐际平台的 A100 显卡。</p>
+    <h3>1. 实验室训练镜像</h3>
+    <div class="copy-row"><code id="training-image"></code><button type="button" class="text-button" data-copy="training-image">复制</button></div>
+    <table class="info-table"><tbody>
+      <tr><th>版本</th><td><b>pi05-v6</b>（推荐）：在 v5 基础上增加多卡分摊显存 <code>--fsdp-devices</code> 和显存比例 <code>--mem-fraction</code>。v5：子任务指令、段尾裁剪、关节状态噪声。v4：读数据提速。</td></tr>
+      <tr><th>镜像内容</th><td>实验室 tron2_openpi 训练代码、Python 环境、π0.5 基础权重 pi05_base、分词器。约 25 GB，不含任何数据或账号。</td></tr>
+      <tr><th>Entrypoint</th><td><div class="copy-row"><code id="training-entrypoint">bash /root/tron2_openpi/scripts/cloud_train_entrypoint_portable.sh</code><button type="button" class="text-button" data-copy="training-entrypoint">复制</button></div></td></tr>
+    </tbody></table>
+    <h3>2. 生成启动参数</h3>
+    <form id="training-form" class="training-form">
+      <div class="three-fields">
+        <div><label for="train-exp">实验名</label><input id="train-exp" value="lychee_v4_mix" pattern="[A-Za-z0-9_\-]+" required></div>
+        <div><label for="train-steps">总步数</label><input id="train-steps" type="number" min="100" step="100" value="30000" required></div>
+        <div><label for="train-save">每隔多少步存检查点</label><input id="train-save" type="number" min="100" step="100" value="5000" required></div>
+      </div>
+      <div class="three-fields">
+        <div><label for="train-batch">batch（4 卡平分）</label><input id="train-batch" type="number" min="4" step="4" value="32" required></div>
+        <div><label for="train-subtask-p">只给总任务的比例</label><input id="train-subtask-p" type="number" min="0" max="1" step="0.05" value="0.5"></div>
+        <div><label for="train-noise">关节状态噪声</label><input id="train-noise" type="number" min="0" max="1" step="0.05" value="0.1"></div>
+      </div>
+      <label class="check-label"><input id="train-rtc" type="checkbox" checked>训练时加 RTC（<code>--rtc-delay 10</code>，部署设 <code>trained_rtc_mode: true</code>）</label>
+      <label class="check-label"><input id="train-subtask" type="checkbox" checked>总任务和子任务混练（<code>--subtask-dropout</code>）</label>
+      <label class="check-label"><input id="train-use-noise" type="checkbox" checked>关节状态加噪声（<code>--state-noise</code>）</label>
+      <label class="check-label"><input id="train-trim" type="checkbox" checked>跳过切断段的段尾样本（<code>--trim-cut-tails</code>）</label>
+      <label class="check-label"><input id="train-fsdp" type="checkbox" checked>4 卡分摊显存（<code>--fsdp-devices 4 --mem-fraction 0.75</code>，卡被别人共用时必须开）</label>
+    </form>
+    <label for="training-command">启动参数（粘贴到平台表单的"启动参数"）</label>
+    <textarea id="training-command" rows="5" readonly></textarea>
+    <button type="button" class="primary wide" data-copy="training-command">复制启动参数</button>
+    <h3>3. 逐际平台表单怎么填</h3>
+    <ol class="training-steps">
+      <li>打开<a href="https://tron2data.limxdynamics.com/train" target="_blank" rel="noopener">逐际训练平台</a>，页面顶部切到实验室自己的项目（不要用共享的 OUTSIDE，它没有上传权限）。</li>
+      <li>"数据 → 上传 → LeRobot文件夹"：选导出目录里的 <code>dataset/train</code> 文件夹（里面直接有 <code>meta/info.json</code>），不要选 zip。</li>
+      <li>"模型 → 训练 → 创建训练"：训练位置任选一台服务器，GPU 选 4 张；选择模型选 <b>自定义镜像</b>；填上面的镜像地址，以及阿里云镜像仓库的用户名和固定密码（向管理员要，不要写进任何文档）；Entrypoint 和启动参数用上面复制的内容；数据集在"已上传LeRobot"里勾选刚上传的。</li>
+      <li>提交后看"实时日志"：拉镜像 → 归一化统计（v4 数据约 26 分钟）→ <code>Step 0</code>、<code>Step 100</code> 出现即训练正常。每 5000 步在"模型输出"里出一个检查点。</li>
+    </ol>
+    <p class="hint">完整说明、常见报错和部署注意事项见<a href="/static/manual/index.html#训练" target="_blank" rel="noopener">使用手册</a>。</p>
+  </dialog>
   <div id="zoom-backdrop" class="zoom-backdrop" hidden></div>
 </body>
 </html>

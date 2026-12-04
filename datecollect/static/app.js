@@ -12,7 +12,7 @@
   const DEFAULTS_KEY = "datecollect.interval-defaults";
   const storedDefaults = (() => { try { return JSON.parse(localStorage.getItem(DEFAULTS_KEY)) || {}; } catch { return {}; } })();
   const state = {
-    lane: "left", history: [], editPushed: false, drag: null,
+    lane: "left", history: [], editPushed: false, drag: null, perturbStart: null,
     defaults: { outcome: "success", quality: "valid", usage: "keep", ...storedDefaults },
     projects: [], project: null, projectContext: 0, projectBusy: false, projectLoading: false,
     projectEditor: null, projectFormBaseline: "", projectsLoading: false, bindRows: [], bindContext: null,
@@ -106,8 +106,9 @@
   // Explicit task PUT whitelist; keep server identity/revision guards, never echo arbitrary fields.
   function payload(doc) {
     return { prompt_override: doc.prompt_override, split: doc.split, outcome: doc.outcome, reviewed: doc.reviewed,
-      intervals: doc.intervals.map(({ id, start, end, label, outcome, usage, note, subtask_id, arm, attempt, role, quality, allow_failure_learning }) =>
-        ({ id, start, end, label, outcome, usage, note, subtask_id, arm, attempt, role, quality, allow_failure_learning })) };
+      intervals: doc.intervals.map(({ id, start, end, label, outcome, usage, note, subtask_id, arm, attempt, role, quality, allow_failure_learning, perturbation }) =>
+        // Sent only when set, so annotations saved before the field existed keep their canonical form.
+        ({ id, start, end, label, outcome, usage, note, subtask_id, arm, attempt, role, quality, allow_failure_learning, ...(perturbation ? { perturbation } : {}) })) };
   }
   function canonical(doc) {
     const value = payload(doc);
@@ -116,7 +117,8 @@
   }
   function normalizeDocument(raw, recording = state.recording) {
     if (!raw || raw.project_id !== state.project?.id || String(raw.dataset_id) !== String(recording.dataset_id) || raw.episode_index !== recording.episode_index || !Number.isSafeInteger(raw.revision) || raw.revision < 0 || !Number.isSafeInteger(raw.task_revision) || !Array.isArray(raw.intervals)) throw new Error("任务标注标识或 revision 无效；已阻止载入，避免覆盖标注。");
-    const doc = { ...raw, prompt_override: raw.prompt_override ?? "", intervals: raw.intervals.map(item => ({ ...item, note: item.note ?? "", arm: item.arm ?? "both" })) };
+    if (raw.intervals.some(item => item.perturbation !== undefined && typeof item.perturbation !== "boolean")) throw new Error("分段扰动字段无效，不会自动改写。");
+    const doc = { ...raw, prompt_override: raw.prompt_override ?? "", intervals: raw.intervals.map(item => ({ ...item, note: item.note ?? "", arm: item.arm ?? "both", perturbation: item.perturbation ?? false })) };
     if (doc.intervals.some(item => !Object.hasOwn(ARMS, item.arm))) throw new Error("分段手臂字段无效，不会自动改写。");
     if (typeof doc.prompt_override !== "string" || !["review", "train", "validation", "test"].includes(doc.split)) throw new Error("旧标注任务文本或 split 无效，不会自动替换。");
     const ids = new Set();
@@ -135,8 +137,9 @@
   function formValue() {
     return { start: boundaryFrame("interval-start"), end: boundaryFrame("interval-end"), label: ui["interval-label"].value, outcome: ui["interval-outcome"].value, usage: ui["interval-usage"].value, note: ui["interval-note"].value,
       subtask_id: ui["interval-subtask"].value, arm: ui["interval-arm"].value, attempt: ui["interval-attempt"].valueAsNumber, role: ui["interval-role"].value,
-      quality: ui["interval-quality"].value, allow_failure_learning: ui["interval-failure-learning"].checked };
+      quality: ui["interval-quality"].value, allow_failure_learning: ui["interval-failure-learning"].checked, perturbation: ui["interval-perturbation"].checked };
   }
+  const perturbationInvalid = value => value.perturbation && (!["exclude", "analysis"].includes(value.usage) || value.allow_failure_learning);
   const formDirty = () => Boolean(state.doc && JSON.stringify(formValue()) !== state.formBaseline);
   const docDirty = () => Boolean(state.doc && canonical(state.doc) !== state.baseline);
   const isDirty = () => docDirty() || formDirty() || state.uncertainSave;
@@ -211,6 +214,7 @@
     ui["interval-label"].value = state.labelDefault;
     ui["interval-attempt"].value = "1"; ui["interval-role"].value = "normal";
     ui["interval-failure-learning"].checked = false;
+    ui["interval-perturbation"].checked = false;
     ui["interval-arm"].value = state.lane;
     showCriterion();
     ui["interval-outcome"].value = state.defaults.outcome;
@@ -223,6 +227,8 @@
     rangeSummary();
   }
   const laneItems = lane => (state.doc?.intervals || []).filter(item => item.arm === lane || item.arm === "both");
+  // Perturbation gaps overlay the phase lanes; cutting and edge dragging only consider phases.
+  const phaseItems = lane => laneItems(lane).filter(item => !item.perturbation);
   const subtaskOf = id => state.project?.subtasks.find(s => s.id === id);
   const subtaskColor = id => {
     const index = state.project?.subtasks.findIndex(s => s.id === id) ?? -1;
@@ -261,7 +267,7 @@
   function cutAt(lane, subtask, frame) {
     if (!canEdit() || !state.recording?.length || !subtask) return;
     pushHistory();
-    const items = laneItems(lane).filter(item => item.start <= frame && frame <= item.end).sort((a, b) => b.start - a.start);
+    const items = phaseItems(lane).filter(item => item.start <= frame && frame <= item.end).sort((a, b) => b.start - a.start);
     let cover = items[0];
     if (cover?.arm === "both") cover = splitBoth(cover)[lane];
     let target;
@@ -269,16 +275,41 @@
       Object.assign(cover, { subtask_id: subtask.id, label: subtask.label, role: subtask.id === "recovery" ? "recovery" : cover.role });
       target = cover;
     } else {
-      const later = laneItems(lane).filter(item => item.start > frame).sort((a, b) => a.start - b.start)[0];
+      const later = phaseItems(lane).filter(item => item.start > frame).sort((a, b) => a.start - b.start)[0];
       const end = cover ? cover.end : later ? later.start - 1 : lastFrame();
       target = { id: crypto.randomUUID(), start: frame, end, label: subtask.label, subtask_id: subtask.id, arm: lane,
         outcome: state.defaults.outcome, quality: state.defaults.quality, usage: state.defaults.usage, note: "",
-        attempt: cover?.attempt ?? 1, role: subtask.id === "recovery" ? "recovery" : "normal", allow_failure_learning: false };
+        attempt: cover?.attempt ?? 1, role: subtask.id === "recovery" ? "recovery" : "normal", allow_failure_learning: false, perturbation: false };
       if (cover) cover.end = frame - 1;
       state.doc.intervals.push(target);
     }
     changed(`${ARMS[lane]}：从帧 ${frame} 开始「${subtask.label}」。可继续播放并按下一个数字键。`, "success");
     selectInterval(target.id, false);
+  }
+  function markPerturbation(frame) {
+    if (!canEdit() || !state.recording?.length) return;
+    if (state.perturbStart === null) {
+      state.perturbStart = frame;
+      notify(`扰动空档起点：帧 ${frame}（目标开始被移动）。播放到操作员开始改道时再按 P；Esc 取消。`, "info");
+      renderTimeline();
+      return;
+    }
+    const start = Math.min(state.perturbStart, frame), end = Math.max(state.perturbStart, frame);
+    state.perturbStart = null;
+    pushHistory();
+    const cover = phaseItems(state.lane).find(item => item.start <= start && start <= item.end);
+    const subtask = subtaskOf(cover?.subtask_id) || state.project.subtasks.find(s => s.id !== IDLE) || state.project.subtasks[0];
+    const gap = { id: crypto.randomUUID(), start, end, label: "扰动空档", subtask_id: subtask.id, arm: "both",
+      outcome: "success", quality: "valid", usage: "exclude", note: "扰动：目标被移动，操作员尚未改道",
+      attempt: cover?.attempt ?? 1, role: "normal", allow_failure_learning: false, perturbation: true };
+    state.doc.intervals.push(gap);
+    changed(`已标扰动空档：帧 ${start}–${end}。这段不进训练，导出时从这里切开；改道后的阶段继续沿用原子任务。`, "success");
+    selectInterval(gap.id, false);
+  }
+  function cancelPerturbation() {
+    state.perturbStart = null;
+    notify("已取消扰动空档标记。", "info");
+    renderTimeline();
   }
   function deleteSelected() {
     if (!canEdit() || !state.editingId) return;
@@ -339,7 +370,7 @@
       const title = node("button", undefined, "interval-title"); title.type = "button";
       title.append(node("span", ARMS[item.arm], `arm-tag arm-${item.arm}`), node("strong", item.label), node("small", subtask?.label_en || ""));
       title.addEventListener("click", () => { selectInterval(item.id); void seekFrame(item.start); });
-      row.append(title, node("p", `${item.start} — ${item.end} 帧 · ${OUTCOMES[item.outcome]} · ${QUALITIES[item.quality]} · ${USAGES[item.usage]}${item.attempt > 1 ? ` · 第 ${item.attempt} 次尝试` : ""}${item.role === "recovery" ? " · 调整恢复" : ""}`));
+      row.append(title, node("p", `${item.start} — ${item.end} 帧 · ${item.perturbation ? "扰动空档 · " : ""}${OUTCOMES[item.outcome]} · ${QUALITIES[item.quality]} · ${USAGES[item.usage]}${item.attempt > 1 ? ` · 第 ${item.attempt} 次尝试` : ""}${item.role === "recovery" ? " · 调整恢复" : ""}`));
       if (item.note) row.append(node("p", item.note));
       const remove = node("button", "删除", "text-button danger"); remove.type = "button";
       remove.addEventListener("click", () => deleteInterval(item.id));
@@ -359,9 +390,10 @@
     for (const field of ["attempt", "role", "quality"]) ui[`interval-${field}`].value = item[field];
     ui["interval-subtask"].value = item.subtask_id;
     ui["interval-failure-learning"].checked = item.allow_failure_learning;
+    ui["interval-perturbation"].checked = Boolean(item.perturbation);
     // Follow subtask renames only while the label is still the subtask's own name.
     state.labelDefault = item.label === subtaskOf(item.subtask_id)?.label ? item.label : null;
-    ui["interval-more"].open = item.role === "recovery" || item.outcome === "failure" || Boolean(item.note) || item.attempt > 1;
+    ui["interval-more"].open = item.role === "recovery" || item.outcome === "failure" || Boolean(item.note) || item.attempt > 1 || Boolean(item.perturbation);
     showCriterion();
     state.formBaseline = JSON.stringify(formValue());
     ui["interval-heading"].textContent = `编辑分段 · ${ARMS[item.arm]}`;
@@ -377,8 +409,8 @@
     if (index < 0) return;
     const invalid = !value.label || !state.project.subtasks.some(s => s.id === value.subtask_id) || !Number.isSafeInteger(value.attempt) || value.attempt < 1
       || !Number.isSafeInteger(value.start) || !Number.isSafeInteger(value.end) || value.start < 0 || value.end < value.start || value.end > lastFrame()
-      || (value.allow_failure_learning && (value.role !== "recovery" || !value.note.trim()));
-    if (invalid) { ui["save-hint"].textContent = "当前输入无效（起止帧、标签或失败授权），修正后自动生效。"; return; }
+      || (value.allow_failure_learning && (value.role !== "recovery" || !value.note.trim())) || perturbationInvalid(value);
+    if (invalid) { ui["save-hint"].textContent = "当前输入无效（起止帧、标签、失败授权，或扰动空档未设为排除 / 仅分析），修正后自动生效。"; return; }
     const before = JSON.stringify(state.doc.intervals[index]), next = { ...state.doc.intervals[index], ...value };
     if (JSON.stringify(next) === before) return;
     if (!state.editPushed) { pushHistory(); state.editPushed = true; }
@@ -401,10 +433,11 @@
     const value = formValue(); value.label = value.label.trim();
     if (!state.project.subtasks.some(s => s.id === value.subtask_id) || !Number.isSafeInteger(value.attempt) || value.attempt < 1) { notify("请选择当前任务的子任务，并填写正整数尝试次数。", "warning"); return; }
     if (value.allow_failure_learning && (value.role !== "recovery" || !value.note.trim())) { notify("失败学习授权必须指定调整恢复 recovery，并填写非空说明。", "warning"); return; }
+    if (perturbationInvalid(value)) { notify("扰动空档只能标为排除或仅分析，不能参与动作学习。", "warning"); return; }
     if (!value.label || !Number.isSafeInteger(value.start) || !Number.isSafeInteger(value.end) || value.start < 0 || value.end < value.start || value.end > lastFrame()) { notify("请填写阶段文本和有效闭区间；时间按最近帧取整。", "warning"); return; }
     pushHistory();
     state.doc.intervals.push({ id: crypto.randomUUID(), ...value });
-    const overlap = laneItems(value.arm).some(item => item.start <= value.end && value.start <= item.end && item !== state.doc.intervals.at(-1));
+    const overlap = !value.perturbation && phaseItems(value.arm).some(item => item.start <= value.end && value.start <= item.end && item !== state.doc.intervals.at(-1));
     resetForm();
     changed(overlap ? "已添加，但与同一手臂已有分段重叠：重叠帧的子任务会记为无效，请拖动边缘调整。" : "分段已添加到草稿，请核对后保存。");
   }
@@ -416,8 +449,8 @@
       const track = ui[`lane-${lane}`]; track.replaceChildren();
       track.classList.toggle("active", lane === state.lane);
       if (!length) continue;
-      for (const item of laneItems(lane)) {
-        const block = node("div", undefined, `segment${item.id === state.editingId ? " selected" : ""}${trainable(item) ? "" : " blocked"}${item.subtask_id === IDLE ? " idle" : ""}${item.arm === "both" ? " shared" : ""}`);
+      for (const item of [...phaseItems(lane), ...laneItems(lane).filter(entry => entry.perturbation)]) {
+        const block = node("div", undefined, `segment${item.id === state.editingId ? " selected" : ""}${trainable(item) ? "" : " blocked"}${item.subtask_id === IDLE ? " idle" : ""}${item.arm === "both" ? " shared" : ""}${item.perturbation ? " perturbation" : ""}`);
         block.style.left = `${(item.start / length) * 100}%`;
         block.style.width = `${((item.end - item.start + 1) / length) * 100}%`;
         block.style.setProperty("--seg", subtaskColor(item.subtask_id));
@@ -428,6 +461,12 @@
           const handle = node("span", undefined, `segment-handle handle-${edge}`); handle.dataset.edge = edge; block.append(handle);
         }
         track.append(block);
+      }
+      if (state.perturbStart !== null) {
+        const marker = node("div", undefined, "perturb-marker");
+        marker.style.left = `${((state.perturbStart + 0.5) / length) * 100}%`;
+        marker.title = `扰动空档起点：帧 ${state.perturbStart}`;
+        track.append(marker);
       }
     }
     const ruler = ui["timeline-ruler"]; ruler.replaceChildren();
@@ -465,7 +504,7 @@
     const item = state.doc.intervals.find(entry => entry.id === block.dataset.id);
     if (!item) return;
     pushHistory();
-    const edge = handle.dataset.edge, others = laneItems(lane).filter(entry => entry !== item);
+    const edge = handle.dataset.edge, others = item.perturbation ? [] : phaseItems(lane).filter(entry => entry !== item);
     const neighbor = others.find(entry => edge === "start" ? entry.end === item.start - 1 : entry.start === item.end + 1);
     let min, max;
     if (edge === "start") {
@@ -553,7 +592,7 @@
     if (force) invalidateReport();
     state.contextAbort?.abort(); state.previewAbort?.abort(); disposeMedia();
     const context = ++state.context, controller = new AbortController();
-    state.contextAbort = controller; state.recording = { ...recording }; state.dataset = state.doc = null;
+    state.contextAbort = controller; state.recording = { ...recording }; state.dataset = state.doc = null; state.perturbStart = null;
     ui.workspace.classList.add("has-recording");
     state.uncertainSave = false; state.frame = state.targetFrame = 0; state.loading = true; state.previewBusy = false; state.history = [];
     ui["preview-progress"].hidden = true;
@@ -906,7 +945,7 @@
   }
   function clearRecordingContext() {
     state.contextAbort?.abort(); state.previewAbort?.abort(); disposeMedia(); ++state.context;
-    state.recording = state.dataset = state.doc = null;
+    state.recording = state.dataset = state.doc = null; state.perturbStart = null;
     ui.workspace.classList.remove("has-recording");
     state.baseline = state.formBaseline = ""; state.editingId = null; state.uncertainSave = false; state.history = [];
     state.loading = state.previewBusy = false; state.frame = state.targetFrame = 0;
@@ -1035,7 +1074,7 @@
     if (report.project_revision !== state.project.revision || selectionKey(report.selection) !== selectionKey(selectedRecordings()) || isDirty()) throw new Error("报告所属版本 / 选集已变化，请重新清理。");
     state.report = report;
     const stats = node("div", undefined, "report-stats");
-    for (const [title, value] of [["总帧数", report.total_frames], ["保留帧", report.eligible_frames], ["剔除帧", report.excluded_frames], ["连续段", report.segment_count]]) {
+    for (const [title, value] of [["总帧数", report.total_frames], ["保留帧", report.eligible_frames], ["剔除帧", report.excluded_frames], ["连续段", report.segment_count], ["扰动空档", report.perturbation_count ?? 0]]) {
       const card = node("div"); card.append(node("span", title), node("strong", value)); stats.append(card);
     }
     const contents = [node("h3", report.can_export ? "清理完成 · 可审核训练导出" : "清理完成 · 暂不可训练导出"), stats,
@@ -1201,6 +1240,13 @@
     showCriterion(); invalidateReport(); liveApply(); controls();
   });
   ui["interval-label"].addEventListener("input", () => { state.labelDefault = null; });
+  // Runs before the fieldset's live apply, so a checked gap is never briefly trainable.
+  ui["interval-perturbation"].addEventListener("input", () => {
+    if (!ui["interval-perturbation"].checked) return;
+    ui["interval-usage"].value = "exclude";
+    ui["interval-failure-learning"].checked = false;
+    if (!ui["interval-label"].value.trim() || ui["interval-label"].value === state.labelDefault) { ui["interval-label"].value = "扰动空档"; state.labelDefault = null; }
+  });
   ui["refresh-recordings"].addEventListener("click", () => { void refreshRecordings(); });
   ui["select-all"].addEventListener("change", () => { state.selected = ui["select-all"].checked ? new Set(state.recordings.map(keyOf)) : new Set(); invalidateReport(); renderRecordings(); });
   ui["reload-button"].addEventListener("click", () => { if (state.recording) void selectRecording(state.recording, true); });
@@ -1293,6 +1339,37 @@
     const recordings = refs(state.exportSnapshot);
     ui["export-result"].hidden = true; void startTask("export", `${projectPath()}/exports`, { name, mode, recordings, ...(mode === "training" ? { report_id: state.report.id } : {}) });
   });
+  const TRAIN_IMAGE = "crpi-7jrjbol4njy0bha6.cn-wulanchabu.personal.cr.aliyuncs.com/scau-lab402/tron2_openpi_train:pi05-v6";
+  function trainingCommand() {
+    const number = (id, fallback) => { const value = ui[id].valueAsNumber; return Number.isFinite(value) ? value : fallback; };
+    const exp = /^[A-Za-z0-9_-]+$/.test(ui["train-exp"].value.trim()) ? ui["train-exp"].value.trim() : "lychee_exp";
+    const args = ["--data-dir /data --repo-id input --weight /models/openpi-assets/checkpoints/pi_base/params --output-dir /data/output",
+      `--exp ${exp} --physical-dim 18 --prompt-from-task`];
+    if (ui["train-subtask"].checked) args.push(`--subtask-dropout ${number("train-subtask-p", 0.5)}`);
+    if (ui["train-use-noise"].checked) args.push(`--state-noise ${number("train-noise", 0.1)}`);
+    if (ui["train-trim"].checked) args.push("--trim-cut-tails");
+    if (ui["train-fsdp"].checked) args.push("--fsdp-devices 4 --mem-fraction 0.75");
+    args.push(`--steps ${number("train-steps", 30000)} --save-interval ${number("train-save", 5000)} --batch-size ${number("train-batch", 32)} --action-horizon 50`);
+    if (ui["train-rtc"].checked) args.push("--rtc-delay 10");
+    args.push("--overwrite");
+    return args.join(" ");
+  }
+  function renderTraining() {
+    ui["training-image"].textContent = TRAIN_IMAGE;
+    ui["train-subtask-p"].disabled = !ui["train-subtask"].checked;
+    ui["train-noise"].disabled = !ui["train-use-noise"].checked;
+    ui["training-command"].value = trainingCommand();
+  }
+  ui["open-training"].addEventListener("click", () => { renderTraining(); ui["training-dialog"].showModal(); });
+  ui["close-training"].addEventListener("click", () => ui["training-dialog"].close());
+  ui["training-form"].addEventListener("input", renderTraining);
+  ui["training-form"].addEventListener("submit", event => event.preventDefault());
+  ui["training-dialog"].querySelectorAll("[data-copy]").forEach(button => button.addEventListener("click", async () => {
+    const source = ui[button.dataset.copy], label = button.textContent;
+    try { await navigator.clipboard.writeText(source.value ?? source.textContent); button.textContent = "已复制"; }
+    catch { source.select?.(); button.textContent = "请手动复制"; }
+    setTimeout(() => { button.textContent = label; }, 1500);
+  }));
   document.addEventListener("keydown", event => {
     if (state.zoom && event.key === "Escape") { event.preventDefault(); closeZoom(); return; }
     if (state.zoom && event.key === "Tab") {
@@ -1314,7 +1391,9 @@
       cutAt(lane, subtask, state.playing ? currentClockFrame() : state.frame);
     }
     else if (["a", "d"].includes(event.key.toLowerCase())) { event.preventDefault(); setLane(event.key.toLowerCase() === "a" ? "left" : "right"); }
+    else if (event.key.toLowerCase() === "p") { event.preventDefault(); if (!event.repeat) markPerturbation(state.playing ? currentClockFrame() : state.frame); }
     else if (event.key === "Delete" || event.key === "Backspace") { if (state.editingId) { event.preventDefault(); deleteSelected(); } }
+    else if (event.key === "Escape" && state.perturbStart !== null) { event.preventDefault(); cancelPerturbation(); }
     else if (event.key === "Escape" && state.editingId) { event.preventDefault(); resetForm(); renderIntervals(); }
   });
   window.addEventListener("beforeunload", event => { if (isDirty() || projectFormDirty() || state.projectBusy) { event.preventDefault(); event.returnValue = ""; } });
