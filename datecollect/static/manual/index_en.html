@@ -55,7 +55,7 @@ p:has(> img) { text-align: center; }
 <h1 id="any-robot-arm-embodied-intelligence-platform-guide">Any Robot Arm, Embodied Intelligence · Platform Guide</h1>
 <p class="doc-meta">Version 0.4 · 4 December 2026 · SCAU Smart Orchard Lab 402</p>
 
-<p>The platform is not tied to a robot brand or a training recipe: any robot arm that provides URDF, state feedback, control and camera interfaces goes through the same capture → label → train → infer pipeline. Using lychee picking on the lab's own dual-arm robot as the example, this guide follows the data through the pipeline, from robot recording to trained model weights, using one real recording as the running example. Companion video: <code>Demo_Recording_to_Inference_20261204_EN.mp4</code> (1080p, 143 s). A Chinese edition of both is also available.</p>
+<p>The platform is not tied to a robot brand or a training recipe: any robot arm that provides URDF, state feedback, control and camera interfaces goes through the same capture → label → train → infer pipeline. Using lychee picking on the lab's own dual-arm robot as the example, this guide follows the data through the pipeline, from robot recording to trained model weights, using one real recording as the running example. Companion video: <code>Demo_Recording_to_Inference_20261204_EN.mp4</code> (1080p, 137 s). A Chinese edition of both is also available.</p>
 <div class="toc"><span class="toctitle">Contents</span><ul>
 <li><a href="#pipeline">1. Pipeline</a><ul>
 <li><a href="#any-other-robot-arm-works-the-same-way">Any other robot arm works the same way</a></li>
@@ -445,7 +445,7 @@ p:has(> img) { text-align: center; }
 <p>After downloading a checkpoint, start the inference server on the local RTX 4090 and connect the robot client. An operator must be present at the robot with the emergency stop at hand.</p>
 <h2 id="advantages">9. Results and advantages</h2>
 <p><img alt="Smooth inference: approach the stem → grasp → place into the basket (real time, at 8, 16 and 24 s)" src="img/infer_smooth.jpg" /></p>
-<p>Seconds 78–113 of the demo video show one complete pick on the robot, starting from the ready pose so the two arms can be seen working together: the trained checkpoint drives the dual-arm robot with smooth inference, which computes the next chunk while the current one executes, so there is no pause between chunks. The right arm holds the branch; the left arm approaches the stem, grasps, places the lychee into the basket, and both arms return to the ready pose.</p>
+<p>Seconds 83–107 of the demo video (at 1.5× speed) show one complete pick on the robot, starting from the ready pose so the two arms can be seen working together: the trained checkpoint drives the dual-arm robot with smooth inference, which computes the next chunk while the current one executes, so there is no pause between chunks. The right arm holds the branch; the left arm approaches the stem, grasps, places the lychee into the basket, and both arms return to the ready pose.</p>
 <table>
 <thead>
 <tr>
