@@ -26,6 +26,7 @@
       <div class="section-heading list-heading"><h2>当前任务录像 <span id="recording-count" class="badge">0</span></h2><button id="refresh-recordings" type="button" class="text-button">刷新</button></div>
       <button id="open-import" class="secondary" type="button" disabled>＋ 导入 MCAP 到任务</button>
       <button id="open-bind" type="button" disabled>从已注册录像中勾选加入</button>
+      <button id="open-autolabel" type="button" class="secondary" disabled>AI 标注 · 规则 / 示范 / 草稿确认</button>
       <p class="hint">点击查看，勾选参与清理 / 导出。不会自动绑定录像。</p>
       <label class="check-label"><input id="select-all" type="checkbox">全选录像</label>
       <div id="recording-list" class="recording-list"><p class="empty">正在读取录像…</p></div>
@@ -122,6 +123,44 @@
   <dialog id="project-dialog" aria-labelledby="project-dialog-title"><div class="section-heading"><h2 id="project-dialog-title">创建训练任务</h2><button id="close-project" type="button" aria-label="关闭任务编辑">✕</button></div><p class="hint">水果：荔枝 · 仅组织数据，不启动模型训练。</p><form id="project-form"><fieldset id="project-fields"><label for="project-name">任务名称</label><input id="project-name" required maxlength="200"><label for="project-instruction">总任务 prompt</label><textarea id="project-instruction" required rows="3" maxlength="4000" placeholder="例如：摘取成熟荔枝并放入收集容器"></textarea><h3>子任务模板与判定标准</h3><p id="template-hint" class="hint">不添加自定义模板时使用默认 10 项：接近、扶枝、抓取、摘取、观察、搬运、放置、调整恢复、空闲、待确认（均带英文）。</p><div id="subtask-editor"></div><button id="add-subtask" type="button" class="secondary">＋ 添加子任务模板</button><p class="hint">改名保留原 ID。已引用的模板不删除；模板不会自动产生录像标签。</p><button type="submit" class="primary wide">保存任务</button></fieldset></form><p id="project-form-status" class="hint" role="status"></p></dialog>
   <dialog id="bind-dialog" aria-labelledby="bind-title"><div class="section-heading"><h2 id="bind-title">加入已注册录像</h2><button id="close-bind" type="button" aria-label="关闭加入录像窗口">✕</button></div><p id="bind-owner" class="selection-summary"></p><p class="policy-note">来自全局录像库，默认全部不勾选。仅建立任务关联，任务标注初始为空白；旧 v0.2 标签独立存储且不会复制或修改。</p><form id="bind-form"><fieldset id="bind-fields"><div id="bind-recordings" class="binding-list"></div><button id="bind-submit" type="submit" class="primary wide">将勾选录像加入当前任务</button></fieldset></form><p id="bind-status" class="hint" role="status"></p></dialog>
   <dialog id="clean-dialog" aria-labelledby="clean-title"><div class="section-heading"><h2 id="clean-title">04 数据清理</h2><button id="close-clean" type="button" aria-label="关闭清理窗口">✕</button></div><p class="policy-note">清理生成可审计报告，不删除源文件或标注。仅保留人工审核通过的有效连续动作段；阻断区间优先，不跨间隙或尝试拼接。</p><p id="clean-selection" class="selection-summary"></p><form id="clean-form"><fieldset id="clean-fields"><label for="clean-horizon">最短连续片段帧数（horizon）</label><input id="clean-horizon" type="number" required min="1" max="10000" step="1" value="50"><button type="submit" class="primary wide">开始清理选中录像</button></fieldset></form><div id="clean-progress" class="job-progress" hidden><progress id="clean-bar" max="100" value="0"></progress><p id="clean-message" role="status" aria-live="polite"></p><button id="resume-clean" type="button" hidden>继续查看任务</button></div><div id="clean-result" role="status"><p class="empty">尚无报告。保存草稿并勾选录像后开始清理。</p></div></dialog>
+  <dialog id="autolabel-dialog" class="autolabel-dialog" aria-labelledby="autolabel-title">
+    <div class="section-heading"><h2 id="autolabel-title">AI 标注</h2><button id="close-autolabel" type="button" aria-label="关闭 AI 标注">✕</button></div>
+    <p class="policy-note">写规则 → 选示范 → 在示范上考试 → 批量生成草稿 → 人逐条确认。AI 写的只是草稿（未审核），不会覆盖人工标注或已审核的录像；只有人点「接受」才算审核通过。</p>
+    <p id="autolabel-status" class="selection-summary" role="status" aria-live="polite"></p>
+    <form id="autolabel-form"><fieldset id="autolabel-fields">
+      <h3>1. 规则</h3>
+      <label for="autolabel-text">规则说明（写清楚怎么标，也会传给脚本）</label>
+      <textarea id="autolabel-text" rows="6" maxlength="20000" placeholder="例如：每次左夹爪合拢算一次抓取尝试，最后一次算抓到；空抓后在树前就地张开时，回撤记为观察、重新接近记为调整恢复……"></textarea>
+      <label for="autolabel-script">标注脚本（平台自带，或放在工作数据/标注脚本/ 下的 .py）</label><select id="autolabel-script"></select>
+      <p id="autolabel-script-doc" class="hint"></p>
+      <label for="autolabel-params">脚本参数（JSON，可留空）</label><textarea id="autolabel-params" rows="3" spellcheck="false" placeholder='{"release_joint_tol": 0.25}'></textarea>
+      <div class="three-fields">
+        <div><label for="autolabel-frame">逐帧阶段一致率 ≥</label><input id="autolabel-frame" type="number" min="0" max="1" step="0.01" required></div>
+        <div><label for="autolabel-usage">逐帧用途一致率 ≥</label><input id="autolabel-usage" type="number" min="0" max="1" step="0.01" required></div>
+        <div><label for="autolabel-boundary">边界平均偏差 ≤ 帧</label><input id="autolabel-boundary" type="number" min="0" step="1" required></div>
+      </div>
+      <label class="check-label"><input id="autolabel-outcome" type="checkbox">整条录像的结果必须和示范一致</label>
+      <label for="autolabel-every">验证集：每 N 条草稿抽 1 条（0 = 用脚本给的划分）</label><input id="autolabel-every" type="number" min="0" max="100" step="1" required>
+      <h3>2. 示范（人工标好并审核过的录像，当标准答案）</h3>
+      <ul id="autolabel-demos" class="autolabel-list"></ul>
+      <button id="autolabel-add-demo" type="button">把当前打开的录像设为示范</button>
+      <button type="submit" class="primary wide">保存规则与示范</button>
+    </fieldset></form>
+    <h3>3. 在示范上考试</h3>
+    <p class="hint">脚本在每条示范上跑一遍，和人标的答案逐帧对比。规则、脚本或示范标注改过，都要重新考试。</p>
+    <button id="autolabel-exam" type="button" class="secondary">开始考试</button>
+    <div id="autolabel-exam-progress" class="job-progress" hidden><progress id="autolabel-exam-bar" max="100" value="0"></progress><p id="autolabel-exam-message" role="status" aria-live="polite"></p></div>
+    <div id="autolabel-exam-result" class="autolabel-result"></div>
+    <h3>4. 批量生成草稿</h3>
+    <p id="autolabel-run-gate" class="hint"></p>
+    <button id="autolabel-run" type="button" class="primary">对左侧勾选的录像生成 AI 草稿</button>
+    <div id="autolabel-run-progress" class="job-progress" hidden><progress id="autolabel-run-bar" max="100" value="0"></progress><p id="autolabel-run-message" role="status" aria-live="polite"></p></div>
+    <div id="autolabel-run-result" class="autolabel-result"></div>
+    <h3>5. 人工确认</h3>
+    <div class="section-heading"><p id="autolabel-counts" class="hint"></p><label class="sr-only" for="autolabel-filter">显示</label><select id="autolabel-filter"><option value="open">待确认</option><option value="all">全部</option><option value="accepted">已接受</option><option value="rejected">已驳回</option></select></div>
+    <p class="hint">展开一条，看核对图（夹爪合拢、张开等关键时刻）。没问题点「接受」；需要改就「在编辑器打开」，改完保存后再回来接受；整条不对就「驳回」，草稿会被清空。</p>
+    <div id="autolabel-drafts" class="autolabel-drafts"></div>
+  </dialog>
   <dialog id="training-dialog" aria-labelledby="training-title">
     <div class="section-heading"><h2 id="training-title">06 训练镜像与平台提交</h2><button id="close-training" type="button" aria-label="关闭训练说明">✕</button></div>
     <section class="handoff" aria-label="当前导出的训练交接"><strong>本次训练交接</strong><p id="handoff-status"></p><button type="button" id="handoff-download" hidden>下载交接清单</button></section>

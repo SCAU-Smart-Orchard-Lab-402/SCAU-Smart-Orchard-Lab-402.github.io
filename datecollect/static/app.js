@@ -198,7 +198,7 @@
     ui["create-project"].disabled = state.projectBusy || state.saving || state.projectLoading;
     ui["refresh-projects"].disabled = state.projectsLoading || state.projectBusy || state.projectLoading || state.saving;
     ui["edit-project"].disabled = !state.project || state.projectBusy || state.saving || state.loading || state.projectLoading;
-    ui["open-import"].disabled = ui["open-bind"].disabled = !state.project || state.projectBusy || state.saving || state.projectLoading;
+    ui["open-import"].disabled = ui["open-bind"].disabled = ui["open-autolabel"].disabled = !state.project || state.projectBusy || state.saving || state.projectLoading;
     ui["project-fields"].disabled = ui["bind-fields"].disabled = state.projectBusy;
     ui["clean-fields"].disabled = !state.project || dirty || !state.selected.size || Boolean(state.tasks.clean?.active) || state.loading;
     ui["clean-status"].textContent = state.report ? `保留 ${state.report.eligible_frames} / ${state.report.total_frames} 帧 · ${state.report.can_export ? "可训练导出" : "不可训练导出"}` : "尚无有效清理报告 · 更改后须重新清理";
@@ -1416,6 +1416,197 @@
     catch { source.select?.(); button.textContent = "请手动复制"; }
     setTimeout(() => { button.textContent = label; }, 1500);
   }));
+  // AI labelling. The server enforces every gate (exam, no overwrite, human accept); the dialog mirrors them.
+  const DRAFT_STATUS = { pending: "待确认", edited: "人工改过 · 待确认", edited_reviewed: "人工改过 · 已审核", accepted: "已接受", rejected: "已驳回" };
+  const auto = { status: null, demos: [], dirty: false, busy: false, controller: null };
+  const autoPath = () => `${projectPath()}/autolabel`;
+  function autoMessage(text, type = "info") { ui["autolabel-status"].textContent = text; ui["autolabel-status"].dataset.type = type; }
+  function autoControls() {
+    const ready = Boolean(auto.status?.ready);
+    ui["autolabel-fields"].disabled = auto.busy;
+    ui["autolabel-exam"].disabled = auto.busy || auto.dirty || !auto.status?.rule.script || !auto.status?.rule.demos.length;
+    ui["autolabel-run"].disabled = auto.busy || auto.dirty || !ready || !state.selected.size;
+    ui["autolabel-add-demo"].disabled = auto.busy || !state.recording;
+    ui["autolabel-run-gate"].textContent = auto.dirty ? "规则有未保存的修改：先保存，再考试和生成草稿。"
+      : ready ? `已通过考试。左侧已勾选 ${state.selected.size} 条录像；已有人工标注或已审核的会自动跳过。` : `暂不能生成草稿：${auto.status?.reason || "请先完成规则、示范和考试"}`;
+  }
+  function renderDemos() {
+    ui["autolabel-demos"].replaceChildren();
+    if (!auto.demos.length) ui["autolabel-demos"].append(node("li", "还没有示范。先在编辑器里亲手标好一条录像、勾选「已人工确认」并保存，再把它设为示范。建议 3 条以上，覆盖不同情况。", "empty"));
+    for (const demo of auto.demos) {
+      const info = auto.status?.demos.find(d => keyOf(d) === keyOf(demo));
+      const li = node("li"), remove = node("button", "移除", "text-button"); remove.type = "button";
+      remove.addEventListener("click", () => { auto.demos = auto.demos.filter(d => keyOf(d) !== keyOf(demo)); auto.dirty = true; renderDemos(); autoControls(); });
+      const label = !info ? "未保存" : info.problem ? `不可用：${info.problem}` : `${info.intervals} 段 · ${OUTCOMES[info.outcome]} · 已审核`;
+      li.append(node("strong", demo.name), node("span", label, info?.problem ? "warn" : "hint"), remove);
+      ui["autolabel-demos"].append(li);
+    }
+  }
+  function renderExam(exam) {
+    ui["autolabel-exam-result"].replaceChildren();
+    if (!exam) { ui["autolabel-exam-result"].append(node("p", "还没有考试记录。", "empty")); return; }
+    const rule = auto.status?.rule;
+    const stale = rule && (exam.rule_revision !== rule.revision || exam.script !== rule.script);
+    ui["autolabel-exam-result"].append(node("p", `${exam.passed ? "通过" : "没有通过"} · 规则 r${exam.rule_revision} · ${exam.script} · ${new Date(exam.created_at).toLocaleString()}${stale ? "（规则已改，需要重新考试）" : ""}`, exam.passed && !stale ? "pass" : "warn"));
+    const table = node("table"), head = node("tr");
+    for (const title of ["示范", "阶段一致", "用途一致", "边界偏差（平均 / 最大，帧）", "整体结果", "结论"]) head.append(node("th", title));
+    table.append(head);
+    for (const row of exam.demos) {
+      const tr = node("tr"), pct = v => v === undefined ? "—" : `${(v * 100).toFixed(1)}%`;
+      tr.append(node("td", row.name), node("td", pct(row.frame_agreement)), node("td", pct(row.usage_agreement)),
+        node("td", row.boundary_mean === undefined ? "—" : `${row.boundary_mean} / ${row.boundary_max}`),
+        node("td", row.outcome_draft ? `示范 ${OUTCOMES[row.outcome_gold]} · 脚本 ${OUTCOMES[row.outcome_draft]}` : "—"),
+        node("td", row.passed ? "通过" : row.failures.join("；"), row.passed ? "pass" : "warn"));
+      table.append(tr);
+    }
+    ui["autolabel-exam-result"].append(table);
+  }
+  function renderRun(result) {
+    ui["autolabel-run-result"].replaceChildren();
+    if (!result) return;
+    ui["autolabel-run-result"].append(node("p", `写入草稿 ${result.written.length} 条 · 跳过 ${result.skipped.length} 条 · 出错 ${result.errors.length} 条`, result.errors.length ? "warn" : "pass"));
+    const list = node("ul");
+    for (const row of [...result.errors, ...result.skipped].slice(0, 30)) list.append(node("li", `${row.name}：${row.why}`));
+    if (list.childElementCount) ui["autolabel-run-result"].append(list);
+  }
+  function renderDrafts() {
+    const drafts = auto.status?.drafts || [], filter = ui["autolabel-filter"].value;
+    const counts = auto.status?.counts || {};
+    ui["autolabel-counts"].textContent = Object.keys(counts).length ? Object.entries(counts).map(([k, v]) => `${DRAFT_STATUS[k]} ${v}`).join(" · ") : "还没有草稿。";
+    const shown = drafts.filter(d => filter === "all" || (filter === "open" ? ["pending", "edited"].includes(d.status) : d.status === filter));
+    ui["autolabel-drafts"].replaceChildren();
+    if (!shown.length) ui["autolabel-drafts"].append(node("p", "没有符合条件的草稿。", "empty"));
+    for (const draft of shown.slice(0, 200)) {
+      const box = node("details", undefined, "autolabel-draft"), summary = node("summary");
+      summary.append(node("strong", draft.name), node("span", DRAFT_STATUS[draft.status], `badge ${draft.status}`), node("small", draft.summary));
+      box.append(summary);
+      box.addEventListener("toggle", () => {
+        if (!box.open || box.querySelector(".draft-body")) return;
+        const body = node("div", undefined, "draft-body");
+        body.append(node("p", `${draft.intervals} 段 · 整体 ${OUTCOMES[draft.outcome]} · 划分 ${draft.split} · 规则 r${draft.rule_revision} · revision ${draft.revision}`, "hint"));
+        if (draft.sheet) { const img = node("img"); img.alt = `${draft.name} 核对图`; img.src = sameOrigin(draft.sheet); body.append(img); }
+        else body.append(node("p", "没有核对图，请在编辑器里看视频确认。", "warn"));
+        const actions = node("div", undefined, "button-group");
+        const open = node("button", "在编辑器打开"); open.type = "button";
+        open.addEventListener("click", () => {
+          const recording = state.recordings.find(r => keyOf(r) === keyOf(draft));
+          if (!recording) { autoMessage("这条录像不在当前任务列表里，请刷新录像。", "error"); return; }
+          ui["autolabel-dialog"].close(); void selectRecording(recording);
+        });
+        actions.append(open);
+        if (["pending", "edited", "edited_reviewed"].includes(draft.status)) {
+          const accept = node("button", "接受", "primary"), reject = node("button", "驳回"); accept.type = reject.type = "button";
+          accept.addEventListener("click", () => void decideDraft(draft, "accept"));
+          reject.addEventListener("click", () => { if (confirm(`驳回会清空「${draft.name}」的 AI 草稿，确定吗？`)) void decideDraft(draft, "reject"); });
+          actions.prepend(accept, reject);
+        }
+        body.append(actions); box.append(body);
+      });
+      ui["autolabel-drafts"].append(box);
+    }
+    if (shown.length > 200) ui["autolabel-drafts"].append(node("p", `只显示前 200 条，共 ${shown.length} 条。`, "hint"));
+  }
+  function renderAutolabel(full) {
+    const { rule, scripts, exam } = auto.status;
+    if (full) {
+      ui["autolabel-text"].value = rule.text;
+      const none = node("option", "请选择脚本"); none.value = "";
+      ui["autolabel-script"].replaceChildren(none, ...scripts.map(s => { const o = node("option", `${s.kind === "bundled" ? "平台自带" : "本机"} · ${s.name}`); o.value = s.id; return o; }));
+      ui["autolabel-script"].value = rule.script;
+      ui["autolabel-params"].value = Object.keys(rule.params).length ? JSON.stringify(rule.params, null, 2) : "";
+      ui["autolabel-frame"].value = rule.thresholds.frame_agreement; ui["autolabel-usage"].value = rule.thresholds.usage_agreement;
+      ui["autolabel-boundary"].value = rule.thresholds.boundary_frames; ui["autolabel-outcome"].checked = rule.thresholds.outcome_match;
+      ui["autolabel-every"].value = rule.validation_every;
+      auto.demos = rule.demos.map(d => ({ ...d, name: auto.status.demos.find(x => keyOf(x) === keyOf(d))?.name || d.dataset_id }));
+      auto.dirty = false;
+    }
+    ui["autolabel-script-doc"].textContent = scripts.find(s => s.id === ui["autolabel-script"].value)?.description || "";
+    renderDemos(); renderExam(exam); renderDrafts(); autoControls();
+  }
+  async function loadAutolabel(full) {
+    const project = state.project;
+    if (!project) return;
+    try {
+      const data = await api(autoPath());
+      if (project !== state.project) return;
+      auto.status = data; renderAutolabel(full || !auto.dirty);
+    } catch (error) { autoMessage(`读取 AI 标注设置失败：${error.message}`, "error"); }
+  }
+  async function autoJob(kind, path, body, done) {
+    auto.busy = true; auto.controller = new AbortController(); autoControls();
+    try {
+      const job = await api(path, { method: "POST", body, signal: auto.controller.signal });
+      const result = await pollJob(job.id, auto.controller.signal, (p, m, failed) => jobProgress(kind, p, m, failed));
+      jobProgress(kind, 100, "已完成"); await done(result);
+    } catch (error) {
+      if (error.name !== "AbortError") { jobProgress(kind, 0, `失败：${error.message}`, true); autoMessage(error.message, "error"); }
+    } finally { auto.busy = false; auto.controller = null; await loadAutolabel(false); }
+  }
+  async function reloadIfShown(rows) {
+    await refreshRecordings();
+    const current = state.recording && rows.some(r => keyOf(r) === keyOf(state.recording));
+    if (!current) return;
+    const fresh = state.recordings.find(r => keyOf(r) === keyOf(state.recording));
+    if (isDirty()) notify("当前打开的录像有 AI 草稿或确认结果更新，但你有未保存的修改；保存前请先重新载入核对。", "warning");
+    else if (fresh) await selectRecording(fresh, true);
+  }
+  async function decideDraft(draft, decision) {
+    auto.busy = true; autoControls();
+    try {
+      await api(`${autoPath()}/decisions`, { method: "POST", body: { dataset_id: draft.dataset_id, episode_index: draft.episode_index, decision, revision: draft.revision } });
+      autoMessage(`${draft.name}：${decision === "accept" ? "已接受，标为人工审核" : "已驳回，草稿已清空"}`, "success");
+      await reloadIfShown([draft]);
+    } catch (error) { autoMessage(`${draft.name}：${error.message}`, "error"); }
+    finally { auto.busy = false; await loadAutolabel(false); }
+  }
+  ui["open-autolabel"].addEventListener("click", () => {
+    if (!state.project) return;
+    autoMessage(""); ui["autolabel-exam-progress"].hidden = ui["autolabel-run-progress"].hidden = true; renderRun(null);
+    ui["autolabel-dialog"].showModal(); void loadAutolabel(true);
+  });
+  ui["close-autolabel"].addEventListener("click", () => {
+    if (auto.dirty && !confirm("规则有未保存的修改，关闭后会丢失，确定吗？")) return;
+    ui["autolabel-dialog"].close();
+  });
+  ui["autolabel-dialog"].addEventListener("cancel", event => { if (auto.dirty && !confirm("规则有未保存的修改，关闭后会丢失，确定吗？")) event.preventDefault(); });
+  ui["autolabel-dialog"].addEventListener("close", () => { auto.dirty = false; });
+  ui["autolabel-form"].addEventListener("input", () => { auto.dirty = true; ui["autolabel-script-doc"].textContent = auto.status?.scripts.find(s => s.id === ui["autolabel-script"].value)?.description || ""; autoControls(); });
+  ui["autolabel-add-demo"].addEventListener("click", () => {
+    const r = state.recording;
+    if (!r) return;
+    if (!auto.demos.some(d => keyOf(d) === keyOf(r))) auto.demos.push({ dataset_id: r.dataset_id, episode_index: r.episode_index, name: r.name });
+    if (!state.doc?.reviewed || isDirty()) autoMessage("提醒：这条录像需要人工标好、勾选「已人工确认」并保存后，才能当示范。", "warning");
+    auto.dirty = true; renderDemos(); autoControls();
+  });
+  ui["autolabel-form"].addEventListener("submit", async event => {
+    event.preventDefault();
+    let params;
+    try { params = ui["autolabel-params"].value.trim() ? JSON.parse(ui["autolabel-params"].value) : {}; }
+    catch { autoMessage("脚本参数不是合法的 JSON。", "error"); return; }
+    if (!params || typeof params !== "object" || Array.isArray(params)) { autoMessage("脚本参数必须是 JSON 对象，例如 {\"a\": 1}。", "error"); return; }
+    const rule = auto.status.rule;
+    const body = { revision: rule.revision, text: ui["autolabel-text"].value, script: ui["autolabel-script"].value, params,
+      thresholds: { frame_agreement: ui["autolabel-frame"].valueAsNumber, usage_agreement: ui["autolabel-usage"].valueAsNumber,
+        boundary_frames: ui["autolabel-boundary"].valueAsNumber, outcome_match: ui["autolabel-outcome"].checked },
+      validation_every: ui["autolabel-every"].valueAsNumber, demos: refs(auto.demos) };
+    auto.busy = true; autoControls();
+    try {
+      await api(autoPath(), { method: "PUT", body }); auto.dirty = false;
+      autoMessage(`已保存规则 r${rule.revision + 1}。改过规则后需要重新考试。`, "success");
+    } catch (error) { autoMessage(`保存失败：${error.message}`, "error"); }
+    finally { auto.busy = false; await loadAutolabel(!auto.dirty); }
+  });
+  ui["autolabel-exam"].addEventListener("click", () => void autoJob("autolabel-exam", `${autoPath()}/exam`, undefined,
+    async exam => autoMessage(exam.passed ? "考试通过，可以批量生成草稿。" : "考试没有通过：看下表哪里不一致，改脚本、参数或示范后再考。", exam.passed ? "success" : "warning")));
+  ui["autolabel-run"].addEventListener("click", () => {
+    const rows = refs(selectedRecordings());
+    if (!rows.length || !confirm(`对 ${rows.length} 条勾选录像生成 AI 草稿？已有人工标注、已审核的录像和示范会自动跳过。`)) return;
+    void autoJob("autolabel-run", `${autoPath()}/run`, { recordings: rows }, async result => {
+      renderRun(result); autoMessage(`写入 ${result.written.length} 条草稿，请在下方逐条确认。`, "success");
+      await reloadIfShown(result.written);
+    });
+  });
+  ui["autolabel-filter"].addEventListener("change", renderDrafts);
   document.addEventListener("keydown", event => {
     if (state.zoom && event.key === "Escape") { event.preventDefault(); closeZoom(); return; }
     if (state.zoom && event.key === "Tab") {
@@ -1444,7 +1635,7 @@
   });
   window.addEventListener("beforeunload", event => { if (isDirty() || projectFormDirty() || state.projectBusy) { event.preventDefault(); event.returnValue = ""; } });
   document.addEventListener("visibilitychange", () => { if (document.hidden && (state.playing || state.starting)) void seekFrame(currentClockFrame()); });
-  window.addEventListener("pagehide", () => { state.contextAbort?.abort(); state.previewAbort?.abort(); for (const kind of ["import", "export", "clean"]) stopTaskWatcher(kind); disposeMedia(); });
+  window.addEventListener("pagehide", () => { state.contextAbort?.abort(); state.previewAbort?.abort(); auto.controller?.abort(); for (const kind of ["import", "export", "clean"]) stopTaskWatcher(kind); disposeMedia(); });
   async function initialize() {
     emptyCameras(); resetForm(); renderIntervals(); controls();
     // Startup is read-only; import, annotation writes and exports require user action.

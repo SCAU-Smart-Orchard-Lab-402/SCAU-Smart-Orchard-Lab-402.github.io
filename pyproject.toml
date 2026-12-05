@@ -20,7 +20,7 @@ dev = ["pytest>=8,<10", "httpx>=0.28,<1", "ruff>=0.11,<1"]
 datecollect = "datecollect.cli:main"
 
 [tool.setuptools.package-data]
-datecollect = ["static/*"]
+datecollect = ["static/*", "autolabel_scripts/*.py"]
 
 [tool.setuptools.packages.find]
 include = ["datecollect*"]

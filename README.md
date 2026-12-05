@@ -93,6 +93,33 @@ uv run datecollect serve --storage ./工作数据
 v0.3 任务导出默认使用总任务 prompt；录像 `prompt_override` 可覆盖。原任务索引仍用于边界检查并保留在来源映射中。
 阶段标签按帧写入 `subtask_index_left` / `subtask_index_right`；实验室训练镜像 v5 起可用 `--subtask-dropout` 把它们加进训练指令。平台本身不是成功检测器的训练实现。
 
+### AI 标注：规则、示范、考试、草稿、人工确认
+
+左侧「AI 标注」窗口按任务保存一套规则：
+
+1. **规则**：文字说明怎么标，并选一个标注脚本。脚本只能来自平台自带的 `datecollect/autolabel_scripts/` 或本机 `工作数据/标注脚本/`，网页不能上传代码。
+2. **示范**：几条人工标好、已审核的录像，当标准答案。
+3. **考试**：脚本在每条示范上运行，与人工标注逐帧比较阶段一致率、用途一致率、分段边界偏差和整体结果；阈值可调。考试结果绑定规则版本、脚本内容（SHA256）和示范标注，三者任一变化都要重新考试，没通过不能生成草稿。
+4. **草稿**：对勾选录像运行脚本，写成未审核的普通标注，每段备注以「AI 草稿（规则 rN）」开头，同时生成核对图（脚本指定的关键帧）。只写入没有标注的录像或尚未被人动过的旧草稿；人工标注、已审核录像和示范都会跳过。
+5. **人工确认**：看核对图后「接受」才变为已审核；「驳回」清空草稿；也可以在编辑器里修改后再接受。接受前数据划分必须是训练 / 验证 / 测试。
+
+记录在 `工作数据/任务项目/<任务ID>/AI标注/`：`规则.json`（及历史）、`考试/`、`草稿记录/`（每条草稿的规则版本、脚本哈希、考试 ID、写入版本和确认结果）、`核对图/`、`运行记录/`。
+
+平台自带 `lychee_two_arm.py`（荔枝双臂：左臂接近 → 抓取 → 观察 → 放置 → 复位，多次合拢时前几次按空抓处理；右臂接近 → 扶枝 → 复位）。在 #337、#1203 的 79 条多次合拢录像上，与原有标注的空抓处理方式 78 条一致。它判断不了夹爪里有没有果柄，所以核对图截取每次合拢后和张开前的左腕画面，由人确认。
+
+**自己写脚本**：从 stdin 读一个 JSON，向 stdout 写一个 JSON，退出码非零视为出错（超时 600 秒）。
+
+```text
+输入：format, dataset_root, episode_index, length, fps, cameras, state_names, action_names,
+      state[length][state_dim], action[length][action_dim], subtasks[{id,label,criterion}], prompt, rule, params
+输出：{"outcome": "success|failure|uncertain", "split": "train|validation|test|review",
+       "summary": "一句话", "evidence": [{"frame": 120, "camera": "observation.images.cam_left_wrist", "caption": "合紧后"}],
+       "intervals": [{"arm": "left|right|both", "subtask_id": "grasp", "start": 100, "end": 140,
+                      "outcome": "success", "usage": "keep", "quality": "valid", "attempt": 1, "role": "normal", "why": "依据"}]}
+```
+
+子任务 ID 必须属于当前任务；区间、核对帧和相机都会校验。
+
 ## 高级：训练窗口过滤规则（保留原 API）
 
 以下仅适用于原训练窗口 API 和 `ReviewedWindowDataset`，**不适用于 v0.3 任务清理及导出**。

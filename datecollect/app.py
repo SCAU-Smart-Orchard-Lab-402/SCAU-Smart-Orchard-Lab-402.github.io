@@ -10,6 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from . import __version__
+from .autolabel import AutoLabel, Decision, Rule, RunRequest
 from .jobs import Jobs
 from .lerobot_export import export_lerobot
 from .mcap_import import import_recording
@@ -37,6 +38,8 @@ def create_app(storage: Path | None = None) -> FastAPI:
     app.state.jobs = jobs
     projects = Projects(service)
     app.state.projects = projects
+    autolabel = AutoLabel(projects)
+    app.state.autolabel = autolabel
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "[::1]"])
 
     @app.middleware("http")
@@ -238,6 +241,44 @@ def create_app(storage: Path | None = None) -> FastAPI:
         with projects.lock(project_id):
             export_snapshot(projects, project_id, body)
         return jobs.submit(lambda progress: export_task(projects, project_id, body, progress))
+
+    @app.get("/api/projects/{project_id}/autolabel")
+    def autolabel_status(project_id: str):
+        return autolabel.status(project_id)
+
+    @app.put("/api/projects/{project_id}/autolabel")
+    def autolabel_save(project_id: str, body: Rule):
+        return autolabel.save_rule(project_id, body)
+
+    @app.post("/api/projects/{project_id}/autolabel/exam")
+    def autolabel_exam(project_id: str):
+        rule = autolabel.rule(project_id)
+        autolabel.script_path(rule["script"])
+        if not rule["demos"]:
+            raise ValueError("请先设置至少一条示范录像")
+        return jobs.submit(lambda progress: autolabel.exam(project_id, progress))
+
+    @app.post("/api/projects/{project_id}/autolabel/run")
+    def autolabel_run(project_id: str, body: RunRequest):
+        project = projects.get(project_id)
+        projects.selection(project, body.recordings)
+        with projects.lock(project_id):
+            exam, why = autolabel.ready(project_id, project, autolabel.rule(project_id))
+        if not exam:
+            raise ValueError(why)
+        return jobs.submit(lambda progress: autolabel.run(project_id, body.recordings, progress))
+
+    @app.get("/api/projects/{project_id}/autolabel/sheets/{dataset_id}/{episode}")
+    def autolabel_sheet(project_id: str, dataset_id: str, episode: int):
+        projects.selection(projects.get(project_id), [{"dataset_id": dataset_id, "episode_index": episode}])
+        path = autolabel.sheet_path(project_id, dataset_id, episode)
+        if not path.is_file():
+            raise ValueError("核对图不存在")
+        return FileResponse(path, media_type="image/jpeg")
+
+    @app.post("/api/projects/{project_id}/autolabel/decisions")
+    def autolabel_decide(project_id: str, body: Decision):
+        return autolabel.decide(project_id, body)
 
     app.mount("/static", StaticFiles(directory=Path(__file__).parent / "static"), name="assets")
     app.mount("/", StaticFiles(directory=Path(__file__).parent / "static", html=True), name="ui")
