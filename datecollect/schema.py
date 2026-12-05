@@ -61,4 +61,4 @@ class RecordingSelection(StrictModel):
 
 class LeRobotExportRequest(StrictModel):
     name: str = Field(min_length=1, max_length=200)
-    recordings: list[RecordingSelection] = Field(min_length=1, max_length=500)
+    recordings: list[RecordingSelection] = Field(min_length=1, max_length=2000)

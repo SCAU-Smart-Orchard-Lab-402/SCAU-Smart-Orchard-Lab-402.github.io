@@ -55,7 +55,7 @@ class ProjectUpdate(ProjectCreate):
 
 class BindRequest(StrictModel):
     revision: int = Field(ge=1, strict=True)
-    recordings: list[RecordingSelection] = Field(min_length=1, max_length=500)
+    recordings: list[RecordingSelection] = Field(min_length=1, max_length=2000)
 
 
 class TaskInterval(StrictModel):
@@ -112,14 +112,14 @@ class TaskAnnotation(StrictModel):
 
 
 class CleanRequest(StrictModel):
-    recordings: list[RecordingSelection] = Field(min_length=1, max_length=500)
+    recordings: list[RecordingSelection] = Field(min_length=1, max_length=2000)
     horizon: int = Field(default=50, ge=1, le=10000, strict=True)
 
 
 class TaskExportRequest(StrictModel):
     name: str = Field(min_length=1, max_length=200)
     mode: Literal["archive", "training"]
-    recordings: list[RecordingSelection] | None = Field(default=None, min_length=1, max_length=500)
+    recordings: list[RecordingSelection] | None = Field(default=None, min_length=1, max_length=2000)
     report_id: str | None = Field(default=None, pattern=r"^[a-f0-9]{32}$")
 
     @model_validator(mode="after")
