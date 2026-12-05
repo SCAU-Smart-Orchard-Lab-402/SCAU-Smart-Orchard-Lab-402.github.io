@@ -146,8 +146,20 @@
   const canEdit = () => Boolean(state.doc && !state.loading && !state.saving && !state.uncertainSave);
   const selectedRecordings = () => state.recordings.filter(r => state.selected.has(keyOf(r)));
   const currentClockFrame = () => clampFrame((state.videos[0]?.currentTime ?? state.frame / fps()) * fps());
+  function renderPassport(dirty) {
+    if (!ui.passport.open) return;
+    const doc = state.doc, rec = state.recording;
+    const loaded = doc && rec && !state.loading && doc.project_id === state.project?.id &&
+      String(doc.dataset_id) === String(rec.dataset_id) && doc.episode_index === rec.episode_index;
+    ui["pass-project"].textContent = state.project?.id ?? "—";
+    ui["pass-source"].textContent = loaded ? `${rec.dataset_id} / ${rec.episode_index}` : "—";
+    ui["pass-version"].textContent = loaded ? `r${doc.revision} / ${doc.split}${dirty ? "（草稿）" : ""}` : "—";
+    ui["pass-review"].textContent = !loaded ? "尚未载入" : state.uncertainSave ? "保存结果待核对" : state.saving ? "正在核验" : dirty ? "有未保存修改" : doc.reviewed ? "已人工审核" : "未人工审核";
+  }
+  ui.passport.addEventListener("toggle", () => renderPassport(isDirty()));
   function controls() {
     const ready = canEdit(), dirty = isDirty();
+    renderPassport(dirty);
     const media = Boolean(state.recording?.length && (state.videos.length || state.jpegMode));
     ui["episode-fields"].disabled = !ready;
     ui["interval-fields"].disabled = !ready || !state.recording?.length;
@@ -1160,6 +1172,11 @@
     if (result.mode === "training") {
       ui["export-result"].append(node("p", "请分别加载 split 子目录，不要将下载包根目录作为单个 LeRobot 数据集。"));
       for (const [split, directory] of Object.entries(result.split_directories || {})) ui["export-result"].append(node("p", `${split}：${directory}`));
+      if (result.split_directories?.train) {
+        const next = node("button", "下一步：训练交接", "secondary"); next.type = "button";
+        next.addEventListener("click", () => { ui["export-dialog"].close(); ui["open-training"].click(); });
+        ui["export-result"].append(next);
+      }
     } else ui["export-result"].append(node("p", "完整归档，不代表这些帧已获动作训练许可。"));
   }
   function exportBlocked(recordings = selectedRecordings()) {
@@ -1360,7 +1377,36 @@
     ui["train-noise"].disabled = !ui["train-use-noise"].checked;
     ui["training-command"].value = trainingCommand();
   }
-  ui["open-training"].addEventListener("click", () => { renderTraining(); ui["training-dialog"].showModal(); });
+  function handoff() {
+    const task = state.tasks.export, result = task?.result;
+    if (!task || !currentTask("export", task) || task.active || !task.id || !task.request.report_id || task.request.mode !== "training" || result?.mode !== "training" || !result.id || !result.split_directories?.train) return null;
+    return { format: "scau402-training-handoff-v1", status: "not_submitted", project_id: task.projectId, project_name: task.projectName,
+      report_id: task.request.report_id, export_id: result.id, export_job: task.id, recordings: task.request.recordings,
+      train_directory: result.split_directories.train, image: TRAIN_IMAGE, entrypoint: ui["training-entrypoint"].textContent, arguments: trainingCommand() };
+  }
+  ui["open-training"].addEventListener("click", () => {
+    renderTraining(); const data = handoff();
+    ui["handoff-status"].textContent = data ? `${data.project_name} · 已审核导出 ${data.export_id}\n上传训练分区：${data.train_directory}\n尚未提交 GPU 作业。` : "当前会话尚无此任务可交接的训练分区。可先查看指南；要生成清单，请完成 04 清理、05 审核训练导出，并包含 train 划分。完整归档不用于交接。";
+    ui["handoff-download"].hidden = !data; ui["training-dialog"].showModal();
+  });
+  ui["handoff-download"].addEventListener("click", () => {
+    const data = handoff(); if (!data || !ui["training-form"].reportValidity()) return;
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type:"application/json"}));
+    const link = node("a"); link.href = url; link.download = `训练交接_${data.export_id}.json`; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  ui.workflow.addEventListener("click", event => {
+    const button = event.target.closest("button[data-step]"); if (!button) return;
+    const step = Number(button.dataset.step);
+    const hint = message => { notify(message, "warning"); ui.notice.scrollIntoView({block:"center"}); };
+    if (step >= 2 && step <= 5 && !state.project) { hint("请先在左侧选择任务，或点 01 定义任务。"); return; }
+    if (step === 3 && (!state.doc || state.loading)) { hint("请先点击左侧一条录像并等待载入；没有录像时，点 02 导入。"); return; }
+    if (step === 5 && !state.tasks.export?.active && exportBlocked()) { hint(exportBlocked()); return; }
+    const target = ui[["", "create-project", "open-import", "annotation-panel", "open-clean", "open-export", "open-training"][step]];
+    if (target.disabled) { hint("当前操作尚在进行，请等待完成后再打开这一步。"); return; }
+    ui.workflow.querySelector("[aria-current]")?.removeAttribute("aria-current"); button.setAttribute("aria-current", "step");
+    if (step === 3) { target.scrollIntoView({block:"start"}); ui["interval-subtask"].focus({preventScroll:true}); }
+    else target.click();
+  });
   ui["close-training"].addEventListener("click", () => ui["training-dialog"].close());
   ui["training-form"].addEventListener("input", renderTraining);
   ui["training-form"].addEventListener("submit", event => event.preventDefault());

@@ -4,16 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>SCAU-具身智能数据采集平台</title>
+  <title>SCAU402实验室 · 具身数据工作台</title>
+  <link rel="icon" href="/static/lychee.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/studio.css">
   <script src="/static/app.js" defer></script>
 </head>
 <body>
   <header class="topbar" id="topbar">
-    <a class="brand" href="#workspace"><span class="brand-icon" aria-hidden="true">荔</span><span>SCAU-具身智能数据采集平台<small>具身数据工作台 · 水果类型：荔枝</small></span></a>
-    <div class="header-actions"><span class="fruit-badge">荔枝</span><a class="header-link" href="/static/manual/index.html" target="_blank" rel="noopener">使用手册</a><button id="open-training" type="button" class="secondary">06 训练镜像与提交</button></div>
+    <a class="brand" href="#workspace"><img src="/static/lychee.svg" width="48" height="48" alt=""><span><small>LYCHEE FIELD NOTES</small>SCAU402实验室<span class="brand-divider"> / </span><span class="brand-desk">具身数据工作台</span></span></a>
+    <div class="header-actions"><span class="lab-edition">FIELD SERIES <b>01</b>　荔枝采摘</span><a class="header-link" href="/static/manual/index.html" target="_blank" rel="noopener">使用手册</a><button id="open-training" type="button" class="secondary">训练镜像与提交指南</button></div>
   </header>
-  <nav class="steps" aria-label="操作步骤"><span>01 创建训练任务</span><span>02 导入 MCAP</span><b>03 有效 / 成功 / 失败标注</b><span>04 数据清理</span><span>05 导出 LeRobot</span><span>06 平台训练</span></nav>
+  <nav class="steps" id="workflow" aria-label="工作流程入口">
+    <button type="button" data-step="1">01　定义任务</button><button type="button" data-step="2">02　导入录像</button><button type="button" data-step="3">03　标注与审核</button><button type="button" data-step="4">04　数据清理</button><button type="button" data-step="5">05　导出数据集</button><button type="button" data-step="6">06　训练交接</button>
+  </nav>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar" aria-label="录像列表">
       <label for="project-select">当前训练任务</label><select id="project-select"><option value="">请选择任务</option></select>
@@ -35,6 +39,10 @@
         <section class="viewer" aria-label="三路同步视频">
           <div class="section-heading" id="viewer-heading"><div><span id="recording-profile" class="eyebrow">录像审阅</span><h1 id="recording-title">选择一段录像</h1><p id="recording-meta" class="hint">三视角同步播放 · 帧号从 0 开始</p></div><span id="frame-badge" class="badge">帧 —</span></div>
           <p id="task-text" class="task-text">全任务文本将在这里显示。</p>
+          <details class="passport" id="passport"><summary>数据身份卡 <small>FIELD RECORD</small></summary>
+            <dl><div><dt>任务 ID</dt><dd id="pass-project">—</dd></div><div><dt>数据集 ID / 录像序号</dt><dd id="pass-source">—</dd></div><div><dt>标注版本 / 划分</dt><dd id="pass-version">—</dd></div><div><dt>人工审核状态</dt><dd id="pass-review">尚未载入</dd></div></dl>
+            <p>身份来自当前记录。人工审核通过不等于已清理或已获准训练。</p>
+          </details>
           <div id="preview-progress" class="job-progress" hidden><progress id="preview-bar" max="100" value="0"></progress><p id="preview-message" role="status" aria-live="polite"></p></div>
           <div id="camera-grid" class="camera-grid"></div>
           <div class="video-status-row"><p id="frame-status" class="hint" role="status" aria-live="polite">选择录像后准备流畅预览。</p><button id="retry-preview" type="button" class="text-button" disabled>重试视频预览</button><button id="jpeg-fallback" type="button" class="text-button" disabled>单帧图像备用</button></div>
@@ -116,6 +124,7 @@
   <dialog id="clean-dialog" aria-labelledby="clean-title"><div class="section-heading"><h2 id="clean-title">04 数据清理</h2><button id="close-clean" type="button" aria-label="关闭清理窗口">✕</button></div><p class="policy-note">清理生成可审计报告，不删除源文件或标注。仅保留人工审核通过的有效连续动作段；阻断区间优先，不跨间隙或尝试拼接。</p><p id="clean-selection" class="selection-summary"></p><form id="clean-form"><fieldset id="clean-fields"><label for="clean-horizon">最短连续片段帧数（horizon）</label><input id="clean-horizon" type="number" required min="1" max="10000" step="1" value="50"><button type="submit" class="primary wide">开始清理选中录像</button></fieldset></form><div id="clean-progress" class="job-progress" hidden><progress id="clean-bar" max="100" value="0"></progress><p id="clean-message" role="status" aria-live="polite"></p><button id="resume-clean" type="button" hidden>继续查看任务</button></div><div id="clean-result" role="status"><p class="empty">尚无报告。保存草稿并勾选录像后开始清理。</p></div></dialog>
   <dialog id="training-dialog" aria-labelledby="training-title">
     <div class="section-heading"><h2 id="training-title">06 训练镜像与平台提交</h2><button id="close-training" type="button" aria-label="关闭训练说明">✕</button></div>
+    <section class="handoff" aria-label="当前导出的训练交接"><strong>本次训练交接</strong><p id="handoff-status"></p><button type="button" id="handoff-download" hidden>下载交接清单</button></section>
     <p class="policy-note">本平台不直接启动训练：把 05 导出的 <code>dataset/train</code> 文件夹上传到 GPU 训练平台，加载实验室训练镜像提交训练（4 张 A100）。</p>
     <h3>1. 实验室训练镜像</h3>
     <div class="copy-row"><code id="training-image"></code><button type="button" class="text-button" data-copy="training-image">复制</button></div>
