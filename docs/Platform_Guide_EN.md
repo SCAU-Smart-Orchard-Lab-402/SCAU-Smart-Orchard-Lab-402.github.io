@@ -81,6 +81,8 @@ Bulk imports (for example the 160 recordings of #337) call the same interface fr
 
 ![Labeling view: three synced videos with one timeline per arm below](../datecollect/static/manual/img/wsc_2.png)
 
+> **Labeling for the first time?** A step-by-step tutorial (in Chinese, with annotated screenshots) is in [人工标注教程](人工标注教程.md), also linked from the platform's top bar. It covers each screen area, where every subtask starts and ends, how to label missed grasps and retries, perturbation recordings, a pre-save checklist, and confirming AI drafts.
+
 **How to label.** Play the video; when an arm starts a new phase, press the matching number key and a new subtask segment begins at the current frame. Each arm has its own timeline, and segment edges can be dragged to fine-tune.
 
 | Key | Action | Key | Action |

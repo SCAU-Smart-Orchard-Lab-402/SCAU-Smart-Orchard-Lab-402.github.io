@@ -13,7 +13,7 @@
 <body>
   <header class="topbar" id="topbar">
     <a class="brand" href="#workspace"><img src="/static/lychee.svg" width="48" height="48" alt=""><span><small>LYCHEE FIELD NOTES</small>SCAU402实验室<span class="brand-divider"> / </span><span class="brand-desk">具身数据工作台</span></span></a>
-    <div class="header-actions"><span class="lab-edition">FIELD SERIES <b>01</b>　荔枝采摘</span><a class="header-link" href="/static/manual/index.html" target="_blank" rel="noopener">使用手册</a><button id="open-training" type="button" class="secondary">训练镜像与提交指南</button></div>
+    <div class="header-actions"><span class="lab-edition">FIELD SERIES <b>01</b>　荔枝采摘</span><a class="header-link" href="/static/manual/annotation.html" target="_blank" rel="noopener">标注教程</a><a class="header-link" href="/static/manual/index.html" target="_blank" rel="noopener">使用手册</a><button id="open-training" type="button" class="secondary">训练镜像与提交指南</button></div>
   </header>
   <nav class="steps" id="workflow" aria-label="工作流程入口">
     <button type="button" data-step="1">01　定义任务</button><button type="button" data-step="2">02　导入录像</button><button type="button" data-step="3">03　标注与审核</button><button type="button" data-step="4">04　数据清理</button><button type="button" data-step="5">05　导出数据集</button><button type="button" data-step="6">06　训练交接</button>
@@ -70,6 +70,7 @@
         </section>
         <aside class="annotation-panel" id="annotation-panel" aria-label="分段标注">
           <div class="section-heading"><h2 id="interval-heading">分段标注</h2><span id="dirty-status" class="badge" role="status">未载入</span></div>
+          <p class="hint">第一次标注？先看 <a href="/static/manual/annotation.html" target="_blank" rel="noopener">标注教程</a>（约 10 分钟）。</p>
           <div class="defaults-box">
             <span class="mini-title">新分段默认值 · 只需修改例外的分段</span>
             <div class="three-fields">
@@ -142,6 +143,7 @@
       <label class="check-label"><input id="autolabel-outcome" type="checkbox">整条录像的结果必须和示范一致</label>
       <label for="autolabel-every">验证集：每 N 条草稿抽 1 条（0 = 用脚本给的划分）</label><input id="autolabel-every" type="number" min="0" max="100" step="1" required>
       <h3>2. 示范（人工标好并审核过的录像，当标准答案）</h3>
+      <p class="hint">示范怎么标、草稿怎么确认，见 <a href="/static/manual/annotation.html#AI确认" target="_blank" rel="noopener">标注教程</a>。</p>
       <ul id="autolabel-demos" class="autolabel-list"></ul>
       <button id="autolabel-add-demo" type="button">把当前打开的录像设为示范</button>
       <button type="submit" class="primary wide">保存规则与示范</button>
